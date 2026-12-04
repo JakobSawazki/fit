@@ -20,8 +20,8 @@
   const icons = {
     book: '<path d="M3 5.5C6.5 4 9 4.5 12 7c3-2.5 5.5-3 9-1.5v13c-3.5-1.5-6-1-9 1.5-3-2.5-5.5-3-9-1.5zM12 7v13"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>',
-    save: '<path d="M4 3h13l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 3v6h10V3M7 21v-7h10v7"/>',
-    load: '<path d="M3 7V5a1 1 0 0 1 1-1h5l2 2h8a2 2 0 0 1 2 2v3M3 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3m-9-5v7m-3-3 3 3 3-3"/>',
+    save: '<path d="M4 3h12.5L21 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M7 3v6h10V3.5M14 5v2M6.5 21v-8h11v8M9 16h6"/>',
+    load: '<path d="M3 19V6a2 2 0 0 1 2-2h4l2.5 2.5H18a2 2 0 0 1 2 2V10M3 19l3-9h16l-3 9a1.5 1.5 0 0 1-1.4 1H4a1 1 0 0 1-1-1Z"/>',
     profile: '<circle cx="12" cy="8" r="3.3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
     check: '<path d="m5 12 4 4 10-10"/>',
     lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',

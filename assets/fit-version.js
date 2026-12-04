@@ -8,7 +8,8 @@
       { version: '1.0.0', text: 'Start mit sieben Kapiteln, Kapitelchecks, lokalen Profilen und Fortschrittsdateien.' },
       { version: '1.1.0', text: 'Vier Lernblöcke pro Kapitel, kurze Kartenübungen, Skizzenfeld, sieben Fotomotive und Tablet-Layout.' },
       { version: '1.2.0', text: 'Gesprächsbogen für Lehrkräfte mit gemeinsamer Ansicht und manuell eingetragener Note.' },
-      { version: '1.2.1', text: 'Wiedereinstieg am aktuellen Lernblock und verbessertes Lernpfad-Menü.' }
+      { version: '1.2.1', text: 'Wiedereinstieg am aktuellen Lernblock und verbessertes Lernpfad-Menü.' },
+      { version: '1.2.2', text: 'Gut erkennbare Symbole für Speichern und Laden.' }
     ];
     button.textContent = 'Version ' + versions.at(-1).version;
     const history = document.createElement('dialog');

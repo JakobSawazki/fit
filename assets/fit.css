@@ -54,6 +54,7 @@
 .fit-nav-toggle svg { width: 1rem; height: 1rem; }
 .fit-nav-toggle:hover, .fit-nav-toggle[aria-expanded="true"], .fit-icon-button:hover { background: var(--fit-mint); }
 .fit-tools { margin-inline-start: auto; display: flex; align-items: center; gap: .25rem; min-width: 0; }
+.fit-icon-button:is([data-fit-save], [data-fit-load]) svg { width: 1.4rem; height: 1.4rem; }
 .fit-icon-button span { font-size: .88rem; font-weight: 650; }
 .fit-profile { background: var(--fit-mint); margin-inline-start: .4rem; border-color: var(--fit-line); min-width: 0; }
 .fit-profile span { max-width: 14rem; text-overflow: ellipsis; overflow: hidden; }
