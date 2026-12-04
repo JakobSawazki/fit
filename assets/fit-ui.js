@@ -22,6 +22,7 @@
     chevron: '<path d="m6 9 6 6 6-6"/>',
     save: '<path d="M4 3h12.5L21 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M7 3v6h10V3.5M14 5v2M6.5 21v-8h11v8M9 16h6"/>',
     load: '<path d="M3 19V6a2 2 0 0 1 2-2h4l2.5 2.5H18a2 2 0 0 1 2 2V10M3 19l3-9h16l-3 9a1.5 1.5 0 0 1-1.4 1H4a1 1 0 0 1-1-1Z"/>',
+    notebook: '<rect x="6" y="3" width="14" height="18" rx="2"/><path d="M4 7h4m-4 5h4m-4 5h4m4-8h4m-4 4h4"/>',
     profile: '<circle cx="12" cy="8" r="3.3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
     check: '<path d="m5 12 4 4 10-10"/>',
     lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',
@@ -42,6 +43,7 @@
         <button type="button" class="fit-icon-button" data-fit-save aria-label="Fortschritt speichern" title="Fortschritt speichern">${icon('save')}<span>Speichern</span></button>
         <button type="button" class="fit-icon-button" data-fit-load aria-label="Fortschritt laden" title="Fortschritt laden">${icon('load')}<span>Laden</span></button>
         <div class="fit-theme-slot" data-fit-theme-slot></div>
+        <button type="button" class="fit-icon-button fit-theme-toggle fit-notebook-button" data-fit-notebook aria-label="Notizbuch" title="Notizbuch" aria-haspopup="dialog">${icon('notebook')}</button>
         <button type="button" class="fit-icon-button fit-profile" data-fit-profile aria-haspopup="dialog">${icon('profile')}<span>Profil</span></button>
         <input type="file" accept=".json,application/json" hidden data-fit-file aria-label="FiT-Fortschrittsdatei">
       </div>
@@ -65,6 +67,7 @@
   const marker = chapterId
     ? window.FitMarker.create(document.querySelector('[data-fit-lesson]'), storage, chapterId)
     : null;
+  const notebook = window.FitNotebook.create(header.querySelector('[data-fit-notebook]'), storage, store, fit, chapterId);
   let renderSignature;
   let flashTimer;
   let flashText = '';
@@ -188,6 +191,7 @@
 
     chapterPage?.render(profile);
     marker?.open(fit.keyOf(profile));
+    notebook.syncProfile();
     followHomeAnchor();
   }
 
@@ -268,7 +272,7 @@
       <button class="fit-secondary" type="button" data-fit-profile-file="save">${icon('save')} Sicherung speichern</button>
       <button class="fit-secondary" type="button" data-fit-profile-file="load">${icon('load')} Sicherung laden</button>
     </div>
-    <p class="fit-small">Dein Fortschritt bleibt in diesem Browser. Die Sicherungsdatei enthält Lernfortschritt und Punkte. Skizzen und Textmarkierungen bleiben im Browser.</p>`;
+    <p class="fit-small">Dein Fortschritt bleibt in diesem Browser. Die Sicherungsdatei enthält Lernfortschritt und Punkte. Notizbuch, Skizzen und Textmarkierungen bleiben im Browser.</p>`;
 
   document.body.append(dialog);
 
