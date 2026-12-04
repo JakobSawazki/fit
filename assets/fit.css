@@ -307,3 +307,5 @@ a.fit-card-body:hover { background: var(--fit-mint); }
   .fit-reference .fit-top, .fit-reference .fit-footer, .fit-version-dialog,
   .fit-block-actions, .fit-inline-actions { display: none !important; }
 }
+
+.fit-teacher-entry { margin-top: .9rem; }

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Lehrkraft · FiT</title>
+  <meta name="description" content="Gesprächsbogen für die Lernberatung in FiT.">
+  <link rel="stylesheet" href="assets/fit.css?v=1.2.0">
+  <link rel="stylesheet" href="assets/lehrkraft.css">
+  <script defer src="assets/fit-version.js"></script>
+  <script defer src="assets/lehrkraft.js"></script>
+</head>
+<body class="fit-page">
+  <a class="fit-skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="fit-top"><div class="fit-bar fit-width"><a class="fit-brand" href="index.html">FiT</a><a href="index.html#lernweg">Zum Lernpfad</a></div></header>
+  <main id="inhalt" class="fit-width fit-review">
+    <header class="fit-chapter-head">
+      <div>
+        <p class="fit-kicker">Lehrkraft</p>
+        <h1>Lernberatung und Bewertung</h1>
+        <p>Halte fest, was du beobachtet hast. Besprecht es anschließend gemeinsam in der Gesprächsansicht.</p>
+      </div>
+    </header>
+    <p class="fit-review-note">Die Eingaben bleiben bis zum Beenden oder Verlassen der Seite in diesem Tab. Halte die Note bei Bedarf im vorgesehenen Schulsystem fest.</p>
+    <noscript><p>Für den Gesprächsbogen muss JavaScript aktiviert sein.</p></noscript>
+    <div data-review-start hidden>
+      <button class="fit-primary" type="button" data-review-new>Gespräch starten</button>
+    </div>
+    <form data-review-form autocomplete="off" hidden>
+      <h2 tabindex="-1" data-review-edit-title>Beobachtungen eintragen</h2>
+      <p>Wähle die Einschätzung zu den Punkten aus, die ihr besprechen wollt.</p>
+      <div class="fit-review-groups">
+        <fieldset class="fit-panel fit-review-group">
+          <legend>Leistungsbereitschaft</legend>
+          <label class="fit-review-item"><span>Bleibt bei der Aufgabe</span><select data-review-rating>
+            <option value="">Auswählen</option><option>Sicher beobachtet</option><option>Teilweise beobachtet</option><option>Braucht noch Unterstützung</option><option>Nicht beobachtet</option>
+          </select></label>
+          <label class="fit-review-item"><span>Strengt sich auch bei Schwierigkeiten an</span><select data-review-rating>
+            <option value="">Auswählen</option><option>Sicher beobachtet</option><option>Teilweise beobachtet</option><option>Braucht noch Unterstützung</option><option>Nicht beobachtet</option>
+          </select></label>
+          <label class="fit-review-item"><span>Fragt bei Unklarheiten nach</span><select data-review-rating>
+            <option value="">Auswählen</option><option>Sicher beobachtet</option><option>Teilweise beobachtet</option><option>Braucht noch Unterstützung</option><option>Nicht beobachtet</option>
+          </select></label>
+          <label class="fit-review-item"><span>Fängt von sich aus an</span><select data-review-rating>
+            <option value="">Auswählen</option><option>Sicher beobachtet</option><option>Teilweise beobachtet</option><option>Braucht noch Unterstützung</option><option>Nicht beobachtet</option>
+          </select></label>
+        </fieldset>
+        <fieldset class="fit-panel fit-review-group">
+          <legend>Zuverlässigkeit</legend>
+          <label class="fit-review-item"><span>Kommt pünktlich</span><select data-review-rating>
+            <option value="">Auswählen</option><option>Sicher beobachtet</option><option>Teilweise beobachtet</option><option>Braucht noch Unterstützung</option><option>Nicht beobachtet</option>
+          </select></label>
+          <label class="fit-review-item"><span>Hat das Material dabei und geht sorgfältig damit um</span><select data-review-rating>
+            <option value="">Auswählen</option><option>Sicher beobachtet</option><option>Teilweise beobachtet</option><option>Braucht noch Unterstützung</option><option>Nicht beobachtet</option>
+          </select></label>
+        </fieldset>
+        <fieldset class="fit-panel fit-review-group">
+          <legend>Selbstständigkeit</legend>
+          <label class="fit-review-item"><span>Nimmt Hilfe an und nutzt sie</span><select data-review-rating>
+            <option value="">Auswählen</option><option>Sicher beobachtet</option><option>Teilweise beobachtet</option><option>Braucht noch Unterstützung</option><option>Nicht beobachtet</option>
+          </select></label>
+          <label class="fit-review-item"><span>Setzt sich eigene Ziele</span><select data-review-rating>
+            <option value="">Auswählen</option><option>Sicher beobachtet</option><option>Teilweise beobachtet</option><option>Braucht noch Unterstützung</option><option>Nicht beobachtet</option>
+          </select></label>
+          <label class="fit-review-item"><span>Führt Aufgaben zu Ende</span><select data-review-rating>
+            <option value="">Auswählen</option><option>Sicher beobachtet</option><option>Teilweise beobachtet</option><option>Braucht noch Unterstützung</option><option>Nicht beobachtet</option>
+          </select></label>
+        </fieldset>
+      </div>
+      <section class="fit-panel" aria-labelledby="review-talk">
+        <h2 id="review-talk">Portfolio und Gespräch</h2>
+        <label class="fit-review-field"><span>Was klappt schon gut?</span><textarea rows="2" maxlength="700" autocomplete="off" spellcheck="false" data-review-note></textarea></label>
+        <label class="fit-review-field"><span>Welches Beispiel aus dem Portfolio zeigt das?</span><textarea rows="2" maxlength="700" autocomplete="off" spellcheck="false" data-review-note></textarea></label>
+        <label class="fit-review-field"><span>Was ist der nächste Schritt?</span><textarea rows="2" maxlength="700" autocomplete="off" spellcheck="false" data-review-note></textarea></label>
+      </section>
+      <section class="fit-panel" aria-labelledby="review-grade-title">
+        <h2 id="review-grade-title">Note für die Arbeitsleistung</h2>
+        <p>Du legst die Note fest. Das Feld kann im Gespräch offen bleiben.</p>
+        <label class="fit-review-field"><span>Note</span><select data-review-note><option value="">Noch offen</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label class="fit-review-field"><span>Begründung zur Note</span><textarea rows="2" maxlength="700" autocomplete="off" spellcheck="false" data-review-note></textarea></label>
+      </section>
+      <div class="fit-inline-actions"><button class="fit-primary" type="submit">Gesprächsansicht öffnen</button><button class="fit-secondary" type="button" data-review-end>Gespräch beenden</button></div>
+    </form>
+    <section class="fit-panel" data-review-overview hidden aria-labelledby="review-overview-title">
+      <h2 id="review-overview-title" tabindex="-1">Gemeinsam besprechen</h2>
+      <div data-review-summary></div>
+      <div class="fit-inline-actions"><button class="fit-primary" type="button" data-review-edit>Weiter bearbeiten</button><button class="fit-secondary" type="button" data-review-end>Gespräch beenden</button></div>
+    </section>
+    <p role="status" data-review-status></p>
+  </main>
+  <dialog class="fit-profile-dialog" aria-labelledby="review-end-title" data-review-dialog>
+    <h2 id="review-end-title">Gespräch beenden?</h2>
+    <p>Die Eingaben zu diesem Gespräch werden geleert.</p>
+    <div class="fit-dialog-actions"><button type="button" class="fit-secondary" data-review-cancel>Zurück</button><button type="button" class="fit-primary" data-review-clear>Eingaben leeren</button></div>
+  </dialog>
+  <footer class="fit-footer fit-width"><button type="button" class="fit-version-button" data-fit-versions>Version 1.2.0</button><a href="https://jakobsawazki.github.io/sawazki-electronics/">Designed by Sawazki Electronics</a></footer>
+</body>
+</html>

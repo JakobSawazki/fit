@@ -56,7 +56,12 @@ class Page(HTMLParser):
             self.lesson += 1
         if tag == 'form':
             assert not {'action', 'method', 'target'} & a.keys(), (self.path, a)
-            assert 'data-fit-check' in a, (self.path, a)
+            if self.path.name == 'lehrkraft.html':
+                assert 'data-review-form' in a and 'hidden' in a and a.get('autocomplete') == 'off'
+            else:
+                assert 'data-fit-check' in a, (self.path, a)
+        if self.path.name == 'lehrkraft.html' and tag in {'input', 'textarea', 'select'}:
+            assert 'name' not in a, (self.path, a)
         for key in ('href', 'src'):
             if key in a:
                 self.refs.append(a[key])
@@ -66,7 +71,7 @@ class Page(HTMLParser):
 pages = {p: Page(p) for p in root.rglob('*.html')}
 assert set(pages) == {
     root / name
-    for name in ('index.html', 'lernen.html', 'arbeitsvorlagen.html', 'selbstcheck.html',
+    for name in ('index.html', 'lernen.html', 'arbeitsvorlagen.html', 'selbstcheck.html', 'lehrkraft.html',
                  *(f'kapitel/{id}.html' for id in chapter_ids))
 }
 for path, page in pages.items():
@@ -90,7 +95,7 @@ assert {'weg', 'lernweg', 'material'} <= pages[root / 'index.html'].ids
 assert {'jetzt', 'methoden', 'faecher', 'englisch', 'mathe', 'wirtschaft', 'text', 'klassenarbeit',
         'lernzettel', 'plan-woche', 'plan-fuenf', 'plan-drei', 'plan-morgen', 'routine',
         'fuenf-tage', 'eigenes-blatt'} <= pages[root / 'lernen.html'].ids
-assert {'lernen.html', 'arbeitsvorlagen.html', 'selbstcheck.html'} <= set(pages[root / 'index.html'].refs)
+assert {'lernen.html', 'arbeitsvorlagen.html', 'selbstcheck.html', 'lehrkraft.html'} <= set(pages[root / 'index.html'].refs)
 chapter_photos = {photo for page in pages.values() for photo in page.photos}
 assert len(chapter_photos) == len(chapter_ids)
 for name in {'fit-hero.webp', *(Path(photo).name for photo in chapter_photos)}:
@@ -100,4 +105,9 @@ assert 'SIL OPEN FONT LICENSE' in (root / 'assets' / 'atkinson-ofl.txt').read_te
 script = '\n'.join(p.read_text(encoding='utf-8') for p in (root / 'assets').glob('*.js'))
 assert all(x not in script for x in ('fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket'))
 assert not any(f.suffix.lower() in {'.pdf', '.pptx', '.docx', '.one', '.onepkg'} for f in root.rglob('*'))
-print('OK: 11 Seiten, 7 Kapitelfotos, Blockreihenfolge, Skizzen, Versionszugang, lokale Ressourcen.')
+teacher_html = (root / 'lehrkraft.html').read_text(encoding='utf-8')
+teacher_script = (root / 'assets' / 'lehrkraft.js').read_text(encoding='utf-8')
+assert "form-action 'none'" in teacher_html and "connect-src 'none'" in teacher_html
+assert all(x not in teacher_script for x in ('localStorage', 'sessionStorage', 'indexedDB', 'document.cookie'))
+assert "'pagehide', reset" in teacher_script and 'summary.replaceChildren()' in teacher_script
+print('OK: 12 Seiten, lokaler Lehrkraftbogen, 7 Kapitelfotos, Blockreihenfolge, Skizzen, Versionszugang, lokale Ressourcen.')

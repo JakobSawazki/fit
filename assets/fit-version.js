@@ -1,0 +1,28 @@
+(() => {
+  'use strict';
+
+  function setupVersionHistory() {
+    const button = document.querySelector('[data-fit-versions]');
+    if (!button) return;
+    const versions = [
+      { version: '1.0.0', text: 'Start mit sieben Kapiteln, Kapitelchecks, lokalen Profilen und Fortschrittsdateien.' },
+      { version: '1.1.0', text: 'Vier Lernblöcke pro Kapitel, kurze Kartenübungen, Skizzenfeld, sieben Fotomotive und Tablet-Layout.' },
+      { version: '1.2.0', text: 'Gesprächsbogen für Lehrkräfte mit gemeinsamer Ansicht und manuell eingetragener Note.' }
+    ];
+    button.textContent = 'Version ' + versions.at(-1).version;
+    const history = document.createElement('dialog');
+    history.className = 'fit-profile-dialog fit-version-dialog';
+    history.setAttribute('aria-labelledby', 'fit-version-title');
+    history.innerHTML = `
+      <button class="fit-close" type="button" aria-label="Schließen">×</button>
+      <h2 id="fit-version-title">Was ist neu bei FiT?</h2>
+      <ol class="fit-version-list">
+        ${versions.map(entry => `<li><strong>Version ${entry.version}</strong><p>${entry.text}</p></li>`).join('')}
+      </ol>`;
+    document.body.append(history);
+    button.addEventListener('click', () => history.showModal());
+    history.querySelector('button').addEventListener('click', () => history.close());
+  }
+
+  setupVersionHistory();
+})();
