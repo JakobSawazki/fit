@@ -61,13 +61,16 @@
   ]);
   const totalBlocks = blockSteps.length;
   const practiceBlocks = totalBlocks - 1;
+  const xpPerBlock = 25;
+  const epPerChapter = 5;
+  const levelThresholds = [0, 100, 300, 500, chapters.length * totalBlocks * xpPerBlock];
   const guest = { alias: '', schoolClass: '' };
   const maxProfiles = 100;
   const maxFileSize = 16384;
   const guestKey = '';
   const chapterIds = chapters.map(chapter => chapter.id);
   const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
-  const blank = identity => ({ ...identity, completed: [], started: null, blocks: 0 });
+  const blank = identity => ({ ...identity, completed: [], started: null, blocks: 0, completedAt: {} });
   const keyOf = ({ alias, schoolClass }) => alias ? alias + '@' + schoolClass : guestKey;
 
   function normalizeIdentity(alias, schoolClass) {
@@ -97,6 +100,19 @@
     return status === 'locked' ? 0 : profile.blocks;
   }
 
+  function learningPoints(profile) {
+    const done = profile.completed.length * totalBlocks + profile.blocks;
+    const total = chapters.length * totalBlocks;
+    const xp = done * xpPerBlock;
+    const level = levelThresholds.findLastIndex(threshold => xp >= threshold) + 1;
+    return {
+      done, total, xp, level, floor: levelThresholds[level - 1],
+      next: levelThresholds[level] ?? null,
+      ep: profile.completed.length * epPerChapter,
+      epGoal: chapters.length * epPerChapter
+    };
+  }
+
   function readProfile(profile) {
     if (!profile || !Array.isArray(profile.completed) || profile.completed.length > chapters.length) return null;
     const identity = profile.alias === '' && profile.schoolClass === ''
@@ -108,7 +124,14 @@
     // Existing profiles and backups have no block counter.
     const blocks = profile.blocks === undefined ? 0 : profile.blocks;
     if (!Number.isInteger(blocks) || blocks < 0 || blocks > practiceBlocks || (blocks > 0 && !started)) return null;
-    return { ...identity, completed: [...profile.completed], started, blocks };
+    const completedAt = {};
+    for (const id of profile.completed) {
+      const timestamp = profile.completedAt?.[id];
+      if (Number.isSafeInteger(timestamp) && timestamp > 0 && timestamp <= 8.64e15) {
+        completedAt[id] = timestamp;
+      }
+    }
+    return { ...identity, completed: [...profile.completed], started, blocks, completedAt };
   }
 
   function initialState() {
@@ -231,6 +254,7 @@
         const profile = active();
         if (currentChapter(profile)?.id !== id || profile.blocks !== practiceBlocks) return false;
         profile.completed.push(id);
+        profile.completedAt[id] = Date.now();
         profile.started = null;
         profile.blocks = 0;
         commit();
@@ -252,6 +276,9 @@
           local.started ??= incoming.started;
           local.blocks = Math.max(local.blocks, incoming.blocks);
         }
+        for (const [id, timestamp] of Object.entries(incoming.completedAt)) {
+          local.completedAt[id] = Math.min(local.completedAt[id] ?? timestamp, timestamp);
+        }
         commit();
         return 'ok';
       }
@@ -260,7 +287,7 @@
 
   const fit = { chapters, storageKey, maxFileSize, keyOf, createStore, normalizeIdentity,
     currentChapter, chapterStatus, blockProgress, blockSteps, practiceBlocks, totalBlocks,
-    exportProgress, importProgress };
+    exportProgress, importProgress, learningPoints, xpPerBlock, epPerChapter };
   if (typeof module !== 'undefined' && module.exports) module.exports = fit;
   else window.Fit = fit;
 })();

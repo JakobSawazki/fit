@@ -33,6 +33,9 @@ assert.equal(first.finishBlock(start.id, -1), false);
 assert.equal(first.finishBlock(start.id, 0), true);
 assert.equal(first.finishBlock(start.id, 0), false);
 assert.equal(fit.blockProgress(second.profile, start.id), 1);
+assert.deepEqual(fit.learningPoints(second.profile), {
+  done: 1, total: 28, xp: 25, level: 1, floor: 0, next: 100, ep: 0, epGoal: 35
+});
 const midway = fit.exportProgress(second.profile);
 assert.equal(fit.importProgress(midway).blocks, 1);
 const restored = fit.createStore(storage());
@@ -48,6 +51,10 @@ assert.equal(first.complete(start.id), true);
 assert.equal(fit.blockProgress(second.profile, start.id), 4);
 assert.equal(second.profile.blocks, 0);
 assert.equal(second.complete(start.id), false);
+assert.deepEqual(fit.learningPoints(second.profile), {
+  done: 4, total: 28, xp: 100, level: 2, floor: 100, next: 300, ep: 5, epGoal: 35
+});
+assert.ok(second.profile.completedAt[start.id] > 0);
 assert.equal(second.profile.alias, 'JS');
 assert.equal(second.profile.schoolClass, '2BFW1');
 assert.equal(fit.chapterStatus(second.profile, cards.id), 'ready');
@@ -56,6 +63,9 @@ const backup = fit.exportProgress(first.profile);
 assert.deepEqual(fit.importProgress(backup), first.profile);
 const oldBackup = JSON.parse(backup);
 delete oldBackup.profile.blocks;
+delete oldBackup.profile.completedAt;
+assert.deepEqual(fit.importProgress(JSON.stringify(oldBackup)).completedAt, {});
+assert.equal(fit.learningPoints(fit.importProgress(JSON.stringify(oldBackup))).ep, 5);
 assert.equal(fit.importProgress(JSON.stringify(oldBackup)).blocks, 0);
 const legacyStore = fit.createStore({
   getItem: () => JSON.stringify({ version: 1, active: 'JS@2BFW1', profiles: { 'JS@2BFW1': oldBackup.profile } })
@@ -75,6 +85,16 @@ second.signOut();
 assert.deepEqual(second.profile.completed, []);
 assert.equal(second.restore(backup), 'ok');
 assert.deepEqual(second.profile.completed, [start.id]);
+const originalDate = second.profile.completedAt[start.id];
+assert.equal(second.restore(JSON.stringify(oldBackup)), 'ok');
+assert.equal(second.profile.completedAt[start.id], originalDate);
+const earlierBackup = JSON.parse(backup);
+earlierBackup.profile.completedAt[start.id] = originalDate - 1000;
+earlierBackup.profile.completedAt[cards.id] = originalDate;
+assert.equal(second.restore(JSON.stringify(earlierBackup)), 'ok');
+assert.equal(second.restore(backup), 'ok');
+assert.deepEqual(second.profile.completedAt, { [start.id]: originalDate - 1000 });
+assert.equal(fit.learningPoints(second.profile).ep, 5);
 
 for (const chapter of fit.chapters.slice(1)) {
   assert.equal(fit.currentChapter(second.profile).id, chapter.id);
@@ -87,6 +107,9 @@ for (const chapter of fit.chapters.slice(1)) {
   assert.equal(second.complete(chapter.id), true);
 }
 assert.equal(fit.currentChapter(second.profile), null);
+assert.deepEqual(fit.learningPoints(second.profile), {
+  done: 28, total: 28, xp: 700, level: 5, floor: 700, next: null, ep: 35, epGoal: 35
+});
 assert.equal(second.restore(backup), 'ok');
 assert.equal(second.profile.completed.length, fit.chapters.length);
 assert.equal(second.signIn('xy', '2BfW1'), 'ok');

@@ -207,7 +207,9 @@
       if (answered < rows.length) result.textContent = 'Beantworte noch die offenen Fragen.';
       else if (correct < rows.length) result.textContent = correct + ' von ' + rows.length + ' richtig. Lies die Tipps und versuche es noch einmal.';
       else if (count === fit.totalBlocks || store.complete(chapterId)) {
-        result.textContent = 'Geschafft! Alle Antworten sind richtig.';
+        result.textContent = count === fit.totalBlocks
+          ? 'Geschafft! Alle Antworten sind richtig.'
+          : 'Kapitel geschafft! +' + fit.xpPerBlock + ' XP und +' + fit.epPerChapter + ' EP.';
         onProgress();
       } else {
         onProgress();

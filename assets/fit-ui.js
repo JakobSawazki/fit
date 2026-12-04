@@ -42,7 +42,7 @@
         <button type="button" class="fit-icon-button" data-fit-save aria-label="Fortschritt speichern" title="Fortschritt speichern">${icon('save')}<span>Speichern</span></button>
         <button type="button" class="fit-icon-button" data-fit-load aria-label="Fortschritt laden" title="Fortschritt laden">${icon('load')}<span>Laden</span></button>
         <div class="fit-theme-slot" data-fit-theme-slot></div>
-        <button type="button" class="fit-icon-button fit-profile" data-fit-profile>${icon('profile')}<span>Anmelden</span></button>
+        <button type="button" class="fit-icon-button fit-profile" data-fit-profile aria-haspopup="dialog">${icon('profile')}<span>Profil</span></button>
         <input type="file" accept=".json,application/json" hidden data-fit-file aria-label="FiT-Fortschrittsdatei">
       </div>
     </div>
@@ -142,9 +142,10 @@
         ? current.short + ' · Block ' + (profile.blocks + 1) + ' von ' + fit.totalBlocks + ' · ' + step.label
         : '';
     }
-    const accountLabel = profile.alias ? profile.alias + ' · ' + profile.schoolClass : 'Anmelden';
-    profileButton.querySelector('span').textContent = accountLabel;
-    profileButton.setAttribute('aria-label', profile.alias ? 'Profil ' + accountLabel + ' verwalten' : 'Anmelden');
+    const accountLabel = profile.alias ? profile.alias + ' · ' + profile.schoolClass : '';
+    profileButton.querySelector('span').textContent = accountLabel || 'Profil';
+    profileButton.setAttribute('aria-label', accountLabel ? 'Profil öffnen: ' + accountLabel : 'Profil öffnen');
+    if (dialog.open) updateProfileDashboard(profile);
 
     menu.innerHTML = `<a class="fit-nav-overview" href="${courseUrl}">Kapitelübersicht</a><ol>` +
       fit.chapters.map((chapter, i) => {
@@ -206,34 +207,137 @@
 
 
   const dialog = document.createElement('dialog');
-  dialog.className = 'fit-profile-dialog';
+  dialog.className = 'fit-profile-dialog fit-profile-dashboard';
   dialog.setAttribute('aria-labelledby', 'fit-profile-title');
   dialog.innerHTML = `
-    <form class="fit-profile-form">
-      <button class="fit-close" type="button" aria-label="Schließen">×</button>
-      <h2 id="fit-profile-title">Dein FiT-Profil</h2>
-      <p>Mit Kürzel und Klasse findest du deinen Fortschritt in diesem Browser wieder. Nutze ein Kürzel ohne deinen vollständigen Namen.</p>
-      <label>Kürzel<input name="alias" maxlength="16" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. JS" required></label>
-      <label>Klasse<input name="schoolClass" maxlength="20" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. 2BfW1" required></label>
-      <p data-fit-profile-error role="status"></p>
-      <div class="fit-dialog-actions">
-        <button class="fit-primary" type="submit">Profil öffnen</button>
-        <button class="fit-secondary" type="button" data-fit-sign-out>Als Gast weiter</button>
+    <button class="fit-close" type="button" aria-label="Schließen" autofocus>×</button>
+    <h2 id="fit-profile-title">Dein FiT-Profil</h2>
+    <div class="fit-profile-summary">
+      <div class="fit-profile-identity">
+        <span class="fit-profile-avatar" aria-hidden="true"></span>
+        <div><strong data-fit-identity></strong><span data-fit-class></span></div>
       </div>
-      <p class="fit-small">FiT speichert dein Profil und die Lernblöcke auf diesem Gerät. Die Sicherungsdatei enthält den Fortschritt. Skizzen bleiben im Browser.</p>
-    </form>`;
+      <div class="fit-profile-meter" data-fit-meter="progress">
+        <div><strong>Gesamtfortschritt</strong><strong data-fit-percent></strong></div>
+        <progress aria-label="Abgeschlossene Lernblöcke"></progress>
+        <small data-fit-count></small>
+      </div>
+    </div>
+    <div class="fit-profile-points">
+      <section class="fit-profile-meter" data-fit-meter="xp">
+        <h3>Lern-XP</h3>
+        <div><strong class="fit-point-total" data-fit-xp></strong><span class="fit-level" data-fit-level></span></div>
+        <progress aria-label="Fortschritt zum nächsten Level"></progress>
+        <small data-fit-next></small>
+        <small>${fit.xpPerBlock} XP pro abgeschlossenem Lernblock</small>
+      </section>
+      <section class="fit-profile-meter fit-profile-ep" data-fit-meter="ep">
+        <h3>Erfahrungspunkte</h3>
+        <div><strong class="fit-point-total" data-fit-ep></strong></div>
+        <progress aria-label="Fortschritt zum EP-Kursziel"></progress>
+        <small data-fit-goal></small>
+        <small>${fit.epPerChapter} EP pro abgeschlossenem Kapitel</small>
+      </section>
+    </div>
+    <details class="fit-profile-details" data-fit-record>
+      <summary>Lernnachweis und EP-Verlauf</summary>
+      <p class="fit-small">Die Erfahrungspunkte zeigen deinen persönlichen Lernfortschritt. Die Note besprichst du mit deiner Lehrkraft.</p>
+      <p data-fit-record-empty>Nach deinem ersten Kapitelabschluss erscheint hier der erste Eintrag.</p>
+      <ol class="fit-profile-ledger" data-fit-ledger hidden></ol>
+    </details>
+    <details class="fit-profile-details" data-fit-account>
+      <summary data-fit-account-label>Kürzel und Klasse eingeben</summary>
+      <form class="fit-profile-form">
+        <p>Mit Kürzel und Klasse öffnest du dein Profil in diesem Browser. Nutze ein Kürzel ohne deinen vollständigen Namen.</p>
+        <div class="fit-profile-fields">
+          <label>Kürzel<input name="alias" maxlength="16" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. JS" required></label>
+          <label>Klasse<input name="schoolClass" maxlength="16" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. 2BfW1" required></label>
+        </div>
+        <p data-fit-profile-error role="status"></p>
+        <div class="fit-dialog-actions">
+          <button class="fit-primary" type="submit">Profil öffnen</button>
+          <button class="fit-secondary" type="button" data-fit-sign-out>Als Gast weiter</button>
+        </div>
+      </form>
+    </details>
+    <div class="fit-dialog-actions fit-profile-files">
+      <button class="fit-secondary" type="button" data-fit-profile-file="save">${icon('save')} Sicherung speichern</button>
+      <button class="fit-secondary" type="button" data-fit-profile-file="load">${icon('load')} Sicherung laden</button>
+    </div>
+    <p class="fit-small">Dein Fortschritt bleibt in diesem Browser. Die Sicherungsdatei enthält Lernfortschritt und Punkte. Skizzen bleiben im Browser.</p>`;
+
   document.body.append(dialog);
+
   const profileForm = dialog.querySelector('form');
   const profileError = dialog.querySelector('[data-fit-profile-error]');
+  const account = dialog.querySelector('[data-fit-account]');
+  const record = dialog.querySelector('[data-fit-record]');
+  const dateFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+  const put = (selector, value) => { dialog.querySelector(selector).textContent = value; };
+
+  function setMeter(name, value, max) {
+    const meter = dialog.querySelector('[data-fit-meter="' + name + '"] progress');
+    meter.max = max;
+    meter.value = value;
+  }
+
+  function updateProfileDashboard(profile) {
+    const points = fit.learningPoints(profile);
+    const chapterCount = profile.completed.length;
+    put('.fit-profile-avatar', profile.alias ? Array.from(profile.alias).slice(0, 2).join('') : 'FiT');
+    put('[data-fit-identity]', profile.alias || 'Gastprofil');
+    put('[data-fit-class]', profile.schoolClass);
+    put('[data-fit-account-label]', profile.alias ? 'Profil wechseln' : 'Kürzel und Klasse eingeben');
+    dialog.querySelector('[data-fit-sign-out]').hidden = !profile.alias;
+    put('[data-fit-percent]', Math.round(100 * points.done / points.total) + ' %');
+    put('[data-fit-count]', points.done + ' von ' + points.total + ' Lernblöcken · ' + chapterCount + ' von ' + fit.chapters.length + ' Kapiteln');
+    setMeter('progress', points.done, points.total);
+    put('[data-fit-xp]', points.xp + ' XP');
+    put('[data-fit-level]', 'Level ' + points.level);
+    put('[data-fit-next]', points.next === null ? 'Höchstes Level erreicht' : 'Noch ' + (points.next - points.xp) + ' XP bis Level ' + (points.level + 1));
+    setMeter('xp', points.next === null ? 1 : points.xp - points.floor,
+      points.next === null ? 1 : points.next - points.floor);
+    put('[data-fit-ep]', points.ep + ' EP');
+    put('[data-fit-goal]', points.ep + ' von ' + points.epGoal + ' EP · Kursziel');
+    setMeter('ep', points.ep, points.epGoal);
+
+    const ledger = dialog.querySelector('[data-fit-ledger]');
+    ledger.hidden = !chapterCount;
+    dialog.querySelector('[data-fit-record-empty]').hidden = Boolean(chapterCount);
+    ledger.replaceChildren(...fit.chapters.slice(0, chapterCount).map(chapter => {
+      const row = document.createElement('li');
+      const label = document.createElement('span');
+      label.textContent = chapter.title;
+      const timestamp = profile.completedAt[chapter.id];
+      const date = document.createElement(timestamp ? 'time' : 'span');
+      if (timestamp) {
+        date.dateTime = new Date(timestamp).toISOString();
+        date.textContent = dateFormat.format(timestamp);
+      } else {
+        date.textContent = 'Datum unbekannt';
+      }
+      const award = document.createElement('strong');
+      award.textContent = '+' + fit.epPerChapter + ' EP';
+      row.append(label, date, award);
+      return row;
+    }));
+  }
+
   profileButton.addEventListener('click', () => {
     const profile = store.profile;
-    profileForm.elements.alias.value = profile.alias;
-    profileForm.elements.schoolClass.value = profile.schoolClass;
-    dialog.querySelector('[data-fit-sign-out]').hidden = !profile.alias;
+    profileForm.reset();
     profileError.textContent = '';
+    account.open = !profile.alias;
+    record.open = false;
+    updateProfileDashboard(profile);
     dialog.showModal();
-    profileForm.elements.alias.focus();
   });
+  for (const action of ['save', 'load']) {
+    dialog.querySelector('[data-fit-profile-file="' + action + '"]').addEventListener('click', () => {
+      dialog.close();
+      header.querySelector('[data-fit-' + action + ']').click();
+    });
+  }
   dialog.querySelector('.fit-close').addEventListener('click', () => dialog.close());
   dialog.querySelector('[data-fit-sign-out]').addEventListener('click', () => {
     store.signOut();
@@ -250,8 +354,11 @@
         : 'In diesem Browser sind bereits zu viele FiT-Profile gespeichert.';
       return;
     }
-    dialog.close();
+    profileForm.reset();
+    profileError.textContent = '';
+    account.open = false;
     syncChapter();
+    dialog.querySelector('.fit-close').focus();
     announce('Profil geöffnet.');
   });
 
