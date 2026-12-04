@@ -12,7 +12,8 @@
       { version: '1.2.2', text: 'Gut erkennbare Symbole für Speichern und Laden.' },
       { version: '1.3.0', text: 'Helles und dunkles Design auf allen Seiten mit gespeicherter Auswahl.' },
       { version: '1.4.0', text: 'Darstellungsoptionen für Hintergrund, Schriftfarbe und Schriftgröße.' },
-      { version: '1.5.0', text: 'FiT-Profil mit Lern-XP, Leveln, Erfahrungspunkten und Lernnachweis.' }
+      { version: '1.5.0', text: 'FiT-Profil mit Lern-XP, Leveln, Erfahrungspunkten und Lernnachweis.' },
+      { version: '1.6.0', text: 'Textmarker in den Lernkapiteln mit vier Farben, Radierer und lokal gespeicherten Markierungen.' }
     ];
     button.textContent = 'Version ' + versions.at(-1).version;
     const history = document.createElement('dialog');
