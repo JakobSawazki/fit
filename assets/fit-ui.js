@@ -41,6 +41,7 @@
       <div class="fit-tools">
         <button type="button" class="fit-icon-button" data-fit-save aria-label="Fortschritt speichern" title="Fortschritt speichern">${icon('save')}<span>Speichern</span></button>
         <button type="button" class="fit-icon-button" data-fit-load aria-label="Fortschritt laden" title="Fortschritt laden">${icon('load')}<span>Laden</span></button>
+        <div class="fit-theme-slot" data-fit-theme-slot></div>
         <button type="button" class="fit-icon-button fit-profile" data-fit-profile>${icon('profile')}<span>Anmelden</span></button>
         <input type="file" accept=".json,application/json" hidden data-fit-file aria-label="FiT-Fortschrittsdatei">
       </div>

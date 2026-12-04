@@ -312,3 +312,59 @@ a.fit-card-body:hover { background: var(--fit-mint); }
 .fit-teacher-entry { margin-top: .9rem; }
 
 .fit-hero-copy > .fit-resume-hint:not(.fit-kicker) { margin: .55rem 0 0; font-size: .99rem; font-weight: 650; }
+
+.fit-theme-slot { display: flex; flex: none; }
+.fit-theme-standalone { margin-inline-start: auto; }
+.fit-top .fit-theme-toggle {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border-color: var(--fit-line); background: var(--fit-mint);
+}
+.fit-top .fit-theme-toggle:hover { border-color: var(--fit-green); }
+.fit-top .fit-theme-toggle[aria-pressed="true"] { border-color: var(--fit-green); }
+
+@media (max-width: 22rem) {
+  .fit-brand-icon, .fit-profile span { display: none; }
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --fit-bg: #111c17;
+    --fit-paper: #1b2a23;
+    --fit-ink: #edf5ed;
+    --fit-muted: #b4c7b9;
+    --fit-green: #addcb9;
+    --fit-green-dark: #d1f1d8;
+    --fit-mint: #263e31;
+    --fit-line: #40584a;
+    --fit-accent: #f6be86;
+    --bg: var(--fit-bg);
+    --paper: var(--fit-paper);
+    --ink: var(--fit-ink);
+    --sub: var(--fit-muted);
+    --brand: var(--fit-green);
+    --line: var(--fit-line);
+    --soft: var(--fit-mint);
+    --mint: var(--fit-mint);
+    --mintink: var(--fit-green-dark);
+  }
+
+  [data-theme="dark"] :is(.fit-brand-icon, .fit-page .fit-primary, .fit-primary, .fit-reference button.action:not(.secondary)) {
+    color: #14271a;
+  }
+  [data-theme="dark"] .fit-flash { background: #433721; color: #fff0cc; }
+  [data-theme="dark"] :is(.fit-card.is-ready, .fit-card.is-started, .fit-tip) { background: var(--fit-mint); }
+  [data-theme="dark"] .fit-card.is-locked { background: #16231c; }
+  [data-theme="dark"] :is(.fit-check [data-result="retry"] .fit-question-feedback, .fit-check [data-result="empty"] .fit-question-feedback, [data-fit-profile-error], .fit-reference .try-again) {
+    color: var(--fit-accent);
+  }
+  [data-theme="dark"] :is(.fit-profile-dialog label input, .fit-reference .selector select, .fit-reference .grid .card, .fit-reference details, .fit-reference .skip:focus, .fit-sketch) {
+    background: var(--fit-bg);
+  }
+  [data-theme="dark"] .fit-block button:disabled { background: var(--fit-mint); color: var(--fit-muted); }
+  [data-theme="dark"] .fit-reference :is(.num, .pill, .correct) { color: var(--fit-green); }
+  [data-theme="dark"] .fit-reference :focus-visible { outline-color: var(--fit-accent); }
+  [data-theme="dark"] .fit-reference .box {
+    background: repeating-linear-gradient(var(--fit-paper) 0 1.6rem, var(--fit-line) 1.6rem calc(1.6rem + 1px));
+  }
+}
