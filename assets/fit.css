@@ -322,10 +322,6 @@ a.fit-card-body:hover { background: var(--fit-mint); }
 .fit-top .fit-theme-toggle:hover { border-color: var(--fit-green); }
 .fit-top .fit-theme-toggle[aria-pressed="true"] { border-color: var(--fit-green); }
 
-@media (max-width: 22rem) {
-  .fit-brand-icon, .fit-profile span { display: none; }
-}
-
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
@@ -365,6 +361,91 @@ a.fit-card-body:hover { background: var(--fit-mint); }
   [data-theme="dark"] .fit-reference :is(.num, .pill, .correct) { color: var(--fit-green); }
   [data-theme="dark"] .fit-reference :focus-visible { outline-color: var(--fit-accent); }
   [data-theme="dark"] .fit-reference .box {
+    background: repeating-linear-gradient(var(--fit-paper) 0 1.6rem, var(--fit-line) 1.6rem calc(1.6rem + 1px));
+  }
+}
+
+.fit-theme-slot { gap: .25rem; }
+.fit-display-dialog { width: min(100% - 1rem, 34rem); }
+.fit-display-group { margin: 0 0 .9rem; padding: 0; border: 0; min-width: 0; }
+.fit-display-group legend { padding: 0; margin-bottom: .35rem; font-weight: 700; }
+.fit-display-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr)); gap: .38rem; }
+.fit-display-choices[data-field="size"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fit-display-choices label { position: relative; display: block; min-width: 0; margin: 0; cursor: pointer; }
+.fit-display-choices label input { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; clip-path: inset(50%); }
+.fit-display-swatch {
+  position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  min-height: 3.2rem; height: 100%; padding: .25rem; border: 1px solid var(--fit-line); border-radius: .55rem;
+  color: var(--swatch-ink, var(--fit-ink)); background: var(--swatch-bg, var(--fit-default-bg));
+  text-align: center; line-height: 1.15;
+}
+.fit-display-choices[data-field="background"] .fit-display-swatch { color: var(--fit-default-ink); }
+.fit-display-swatch span { font-size: 1.15rem; font-weight: 750; }
+.fit-display-swatch small { font-size: .73rem; font-weight: 650; }
+.fit-display-swatch[data-color="medium"] span { font-size: 1.38rem; }
+.fit-display-swatch[data-color="large"] span { font-size: 1.6rem; }
+.fit-display-choices input:checked + .fit-display-swatch { box-shadow: inset 0 0 0 2px var(--fit-green); }
+.fit-display-choices input:focus-visible + .fit-display-swatch { outline: 3px solid var(--fit-accent); outline-offset: 2px; }
+.fit-display-reset { width: 100%; }
+@media print { .fit-display-dialog { display: none; } }
+
+@media (max-width: 46rem) {
+  .fit-icon-button:is([data-fit-save], [data-fit-load]) span { display: none; }
+}
+@media (max-width: 28rem) {
+  .fit-bar:has(.fit-tools) { flex-wrap: wrap; padding-block: .25rem; }
+  .fit-bar .fit-tools { gap: .12rem; }
+  .fit-brand-icon, .fit-profile span { display: none; }
+}
+@media (max-width: 55rem) {
+  [data-fit-size]:not([data-fit-size="standard"]) .fit-profile span { display: none; }
+}
+
+@media screen {
+  :root { --fit-default-ink: #172a22; --fit-default-bg: #f7f7f0; }
+  :root[data-theme="dark"] { --fit-default-ink: #edf5ed; --fit-default-bg: #111c17; }
+  :root[data-fit-size="medium"] { font-size: 112.5%; }
+  :root[data-fit-size="large"] { font-size: 125%; }
+
+  .fit-display-choices[data-field="background"] { --swatch-bg: var(--fit-default-bg); }
+  .fit-display-choices[data-field="foreground"] { --swatch-ink: var(--fit-default-ink); }
+
+  :root[data-fit-background="sage"], [data-field="background"] [data-color="sage"] { --swatch-bg: #e2eee2; --swatch-paper: #f2f8f2; }
+  :root[data-fit-background="slate"], [data-field="background"] [data-color="slate"] { --swatch-bg: #e2ebf1; --swatch-paper: #f3f7fa; }
+  :root[data-fit-background="lavender"], [data-field="background"] [data-color="lavender"] { --swatch-bg: #ede6f5; --swatch-paper: #f8f4fa; }
+  :root[data-fit-background="sand"], [data-field="background"] [data-color="sand"] { --swatch-bg: #f1e8d6; --swatch-paper: #fbf5e9; }
+
+  :root[data-fit-foreground="brown"], [data-field="foreground"] [data-color="brown"] { --swatch-ink: #512e1f; }
+  :root[data-fit-foreground="blue"], [data-field="foreground"] [data-color="blue"] { --swatch-ink: #233a61; }
+  :root[data-fit-foreground="green"], [data-field="foreground"] [data-color="green"] { --swatch-ink: #1c4937; }
+  :root[data-fit-foreground="violet"], [data-field="foreground"] [data-color="violet"] { --swatch-ink: #44305c; }
+
+  :root[data-theme="dark"][data-fit-background="sage"], [data-theme="dark"] [data-field="background"] [data-color="sage"] { --swatch-bg: #1b2b21; --swatch-paper: #23382b; }
+  :root[data-theme="dark"][data-fit-background="slate"], [data-theme="dark"] [data-field="background"] [data-color="slate"] { --swatch-bg: #192630; --swatch-paper: #233441; }
+  :root[data-theme="dark"][data-fit-background="lavender"], [data-theme="dark"] [data-field="background"] [data-color="lavender"] { --swatch-bg: #282237; --swatch-paper: #332b44; }
+  :root[data-theme="dark"][data-fit-background="sand"], [data-theme="dark"] [data-field="background"] [data-color="sand"] { --swatch-bg: #302619; --swatch-paper: #3a3023; }
+
+  :root[data-theme="dark"][data-fit-foreground="brown"], [data-theme="dark"] [data-field="foreground"] [data-color="brown"] { --swatch-ink: #f4cfaf; }
+  :root[data-theme="dark"][data-fit-foreground="blue"], [data-theme="dark"] [data-field="foreground"] [data-color="blue"] { --swatch-ink: #bbd8fe; }
+  :root[data-theme="dark"][data-fit-foreground="green"], [data-theme="dark"] [data-field="foreground"] [data-color="green"] { --swatch-ink: #b7e5c4; }
+  :root[data-theme="dark"][data-fit-foreground="violet"], [data-theme="dark"] [data-field="foreground"] [data-color="violet"] { --swatch-ink: #e4cef6; }
+
+  :root[data-fit-background]:not([data-fit-background="standard"]) {
+    --fit-bg: var(--swatch-bg);
+    --fit-paper: var(--swatch-paper);
+    --bg: var(--fit-bg);
+    --paper: var(--fit-paper);
+  }
+  :root[data-fit-foreground]:not([data-fit-foreground="standard"]) {
+    --fit-ink: var(--swatch-ink);
+    --fit-muted: var(--swatch-ink);
+    --ink: var(--fit-ink);
+    --sub: var(--fit-muted);
+  }
+  [data-fit-background]:not([data-fit-background="standard"]) .fit-reference :is(.grid .card, details, .selector select, .fit-skip, .skip:focus) {
+    background: var(--fit-paper);
+  }
+  [data-fit-background]:not([data-fit-background="standard"]) .fit-reference .box {
     background: repeating-linear-gradient(var(--fit-paper) 0 1.6rem, var(--fit-line) 1.6rem calc(1.6rem + 1px));
   }
 }
