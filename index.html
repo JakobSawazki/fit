@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fit im Team · FiT</title>
+  <meta name="description" content="Lernpfad für die Berufsfachschule Wirtschaft mit Übungen, Kapitelchecks und lokalem Fortschritt.">
+  <link rel="stylesheet" href="assets/fit.css">
+  <script defer src="assets/fortschritt.js"></script>
+  <script defer src="assets/fit-ui.js"></script>
+</head>
+<body class="fit-page" data-fit-home>
+  <a class="fit-skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="fit-top" data-fit-header><div class="fit-width"><a href="index.html">FiT · Fit im Team</a></div></header>
+  <main id="inhalt" class="fit-width">
+    <section class="fit-hero" aria-labelledby="fit-title">
+      <div class="fit-hero-copy">
+        <p class="fit-kicker">Fit im Team</p>
+        <h1 id="fit-title">Lernen, das<br>dir hilft.</h1>
+        <p>Finde einen guten Anfang, probiere Lernmethoden an echten Aufgaben aus und merke selbst, was du schon kannst.</p>
+        <a class="fit-primary" data-fit-continue href="kapitel/start.html">Erstes Kapitel starten</a>
+      </div>
+      <img class="fit-hero-photo" src="assets/fit-hero.webp" alt="Zwei Lernende arbeiten gemeinsam mit Heften und Lernkarten." width="1200" height="800" fetchpriority="high">
+    </section>
+    <section class="fit-overview" id="lernweg" aria-labelledby="weg">
+      <div class="fit-section-head">
+        <div><h2 id="weg">Dein Lernpfad</h2><p>Arbeite die Kapitel der Reihe nach durch. Jeder bestandene Check schaltet das nächste Kapitel frei.</p></div>
+        <div class="fit-summary" data-fit-summary></div>
+      </div>
+      <noscript><p>Für den Lernpfad mit Kapitelchecks und Fortschritt muss JavaScript im Browser aktiv sein.</p></noscript>
+      <ol class="fit-course" data-fit-course></ol>
+    </section>
+    <section class="fit-materials" aria-labelledby="material">
+      <h2 id="material">Zum Nachschlagen und Üben</h2>
+      <div class="fit-resources">
+        <a href="lernen.html"><strong>Lernen lernen</strong><span>Fachbeispiele für Englisch, Mathe und Wirtschaft</span></a>
+        <a href="arbeitsvorlagen.html"><strong>Druckvorlagen</strong><span>Wochenplan, Lernzettel und Lernrückblick</span></a>
+        <a href="selbstcheck.html"><strong>Freiwilliger Kurztest</strong><span>Drei zusätzliche Fragen zu deinen Lernmethoden</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="fit-footer fit-width"><a href="index.html">FiT · Fit im Team</a><span>Ein Lernpfad für die Berufsfachschule Wirtschaft</span></footer>
+</body>
+</html>
