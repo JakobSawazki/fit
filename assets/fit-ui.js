@@ -56,7 +56,8 @@
   const flash = header.querySelector('[data-fit-flash]');
   const course = document.querySelector('[data-fit-course]');
   const summary = document.querySelector('[data-fit-summary]');
-  const blockNames = ['Lesen', 'Üben', 'Selbst anwenden', 'Abschluss'];
+  const resumeHint = document.querySelector('[data-fit-resume-hint]');
+  let menuMode = null;
   const chapterPage = chapterId
     ? window.FitChapter.create({ fit, store, storage, chapterId, courseUrl, chapterUrl, onProgress: render })
     : null;
@@ -83,41 +84,38 @@
     flash.textContent = content;
   }
 
-  function menuOpen(open) {
-    toggle.setAttribute('aria-expanded', String(open));
-    menu.hidden = !open;
+  function setMenu(mode) {
+    menuMode = mode;
+    toggle.setAttribute('aria-expanded', String(Boolean(mode)));
+    menu.hidden = !mode;
   }
 
-  toggle.addEventListener('click', event => {
-    if (event.detail > 0 && !menu.hidden && matchMedia('(hover: hover)').matches) {
-      menu.querySelector('a')?.focus();
-    } else {
-      menuOpen(menu.hidden);
-    }
-  });
+  toggle.addEventListener('click', () => setMenu(menuMode === 'manual' ? null : 'manual'));
   toggle.addEventListener('keydown', event => {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      menuOpen(true);
+      setMenu('manual');
       menu.querySelector('a')?.focus();
     }
   });
   dropdown.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') menuOpen(true);
+    if (event.pointerType === 'mouse' && menuMode === null) setMenu('hover');
   });
   dropdown.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse' && !menu.contains(document.activeElement)) menuOpen(false);
+    if (event.pointerType === 'mouse' && menuMode === 'hover' && !menu.contains(document.activeElement)) {
+      setMenu(null);
+    }
   });
   dropdown.addEventListener('focusout', event => {
-    if (!dropdown.contains(event.relatedTarget) && !dropdown.matches(':hover')) menuOpen(false);
+    if (!dropdown.contains(event.relatedTarget) && !dropdown.matches(':hover')) setMenu(null);
   });
   document.addEventListener('pointerdown', event => {
-    if (!dropdown.contains(event.target)) menuOpen(false);
+    if (!dropdown.contains(event.target)) setMenu(null);
   });
   dropdown.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !menu.hidden) {
+    if (event.key === 'Escape' && menuMode) {
       event.preventDefault();
-      menuOpen(false);
+      setMenu(null);
       toggle.focus();
     }
   });
@@ -130,6 +128,19 @@
     renderSignature = signature;
     const current = fit.currentChapter(profile);
     const count = profile.completed.length;
+    const isResuming = current && profile.started === current.id;
+    const step = fit.blockSteps[profile.blocks];
+    const continueUrl = current
+      ? chapterUrl(current.id) + (isResuming ? '#' + step.id : '')
+      : courseUrl;
+    const destinationFor = id => id === current?.id ? continueUrl : chapterUrl(id);
+
+    if (resumeHint) {
+      resumeHint.hidden = !isResuming;
+      resumeHint.textContent = isResuming
+        ? current.short + ' · Block ' + (profile.blocks + 1) + ' von ' + fit.totalBlocks + ' · ' + step.label
+        : '';
+    }
     const accountLabel = profile.alias ? profile.alias + ' · ' + profile.schoolClass : 'Anmelden';
     profileButton.querySelector('span').textContent = accountLabel;
     profileButton.setAttribute('aria-label', profile.alias ? 'Profil ' + accountLabel + ' verwalten' : 'Anmelden');
@@ -140,9 +151,9 @@
         const item = `<span class="fit-nav-number">${i + 1}</span><span>${chapter.title}</span><small>${statusLabels[status]}</small>`;
         return status === 'locked'
           ? `<li><span class="fit-nav-locked">${item}</span></li>`
-          : `<li><a href="${chapterUrl(chapter.id)}"${chapterId === chapter.id ? ' aria-current="page"' : ''}>${item}</a></li>`;
+          : `<li><a href="${destinationFor(chapter.id)}"${chapterId === chapter.id ? ' aria-current="page"' : ''}>${item}</a></li>`;
       }).join('') + '</ol>';
-    menu.querySelector('.fit-nav-overview').addEventListener('click', () => menuOpen(false));
+    menu.querySelector('.fit-nav-overview').addEventListener('click', () => setMenu(null));
 
     if (course) {
       course.innerHTML = fit.chapters.map((chapter, i) => {
@@ -153,18 +164,18 @@
           <div class="fit-card-bottom"><span class="fit-card-status">${statusLabels[status]}</span><span>${chapter.minutes} Min.</span></div>`;
         return `<li class="fit-card is-${status}">` + (status === 'locked'
           ? `<div class="fit-card-body" id="${chapter.id}">${content}</div>`
-          : `<a class="fit-card-body" id="${chapter.id}" href="${chapterUrl(chapter.id)}"${chapter.id === current?.id ? ' aria-current="step"' : ''}>${content}</a>`) + '</li>';
+          : `<a class="fit-card-body" id="${chapter.id}" href="${destinationFor(chapter.id)}"${chapter.id === current?.id ? ' aria-current="step"' : ''}>${content}</a>`) + '</li>';
       }).join('');
     }
 
     if (summary) {
       summary.innerHTML = `<div class="fit-progress-label"><strong>${count} von ${fit.chapters.length} Kapitel fertig</strong><span>${Math.round(100 * count / fit.chapters.length)} %</span></div>
         <progress value="${count}" max="${fit.chapters.length}" aria-label="Abgeschlossene Kapitel"></progress>
-        <p class="fit-progress-current">${current ? (profile.started === current.id ? "In Arbeit: " : "Als Nächstes: ") + current.short + " · Block " + (profile.blocks + 1) + " von " + fit.totalBlocks + " (" + blockNames[profile.blocks] + ")" : "Lernpfad abgeschlossen"}</p>`;
+        <p class="fit-progress-current">${current ? (profile.started === current.id ? "In Arbeit: " : "Als Nächstes: ") + current.short + " · Block " + (profile.blocks + 1) + " von " + fit.totalBlocks + " (" + step.label + ")" : "Lernpfad abgeschlossen"}</p>`;
     }
 
     for (const link of document.querySelectorAll('[data-fit-continue]')) {
-      link.href = current ? chapterUrl(current.id) : courseUrl;
+      link.href = continueUrl;
       link.textContent = current
         ? (profile.started === current.id ? 'Kapitel fortsetzen' : count ? 'Nächstes Kapitel öffnen' : 'Erstes Kapitel starten')
         : 'Alle Kapitel ansehen';

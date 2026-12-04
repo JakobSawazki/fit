@@ -93,6 +93,7 @@
     const chapter = fit.chapters[order];
     const following = fit.chapters[order + 1];
     let lastIdentity;
+    let showInitialBlock = true;
     let completed = 0;
     let game;
     const sketch = window.FitSketch.create(lesson.querySelector('[data-fit-sketch]'), storage, chapterId);
@@ -163,6 +164,12 @@
       activeBlock.href = '#' + sections[Math.min(completed, fit.totalBlocks - 1)].id;
       activeBlock.textContent = isFinished ? 'Zum Kapitelcheck' : 'Zum aktuellen Block';
       nextChapter.hidden = !isFinished;
+
+      if (showInitialBlock) {
+        showInitialBlock = false;
+        const initial = sections.find(section => "#" + section.id === location.hash);
+        if (initial) (initial.hidden ? sections[completed] : initial).querySelector("h2").focus();
+      }
     }
 
     confirmations.forEach(box => box.addEventListener('change', updateButtons));

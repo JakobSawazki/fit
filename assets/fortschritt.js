@@ -53,8 +53,14 @@
     }
   ].map(Object.freeze));
   const storageKey = 'fit-lernfortschritt-v1';
-  const practiceBlocks = 3;
-  const totalBlocks = practiceBlocks + 1;
+  const blockSteps = Object.freeze([
+    Object.freeze({ id: 'beispiel', label: 'Lesen' }),
+    Object.freeze({ id: 'aufgabe', label: 'Üben' }),
+    Object.freeze({ id: 'transfer', label: 'Selbst anwenden' }),
+    Object.freeze({ id: 'kapitelcheck', label: 'Abschluss' })
+  ]);
+  const totalBlocks = blockSteps.length;
+  const practiceBlocks = totalBlocks - 1;
   const guest = { alias: '', schoolClass: '' };
   const maxProfiles = 100;
   const maxFileSize = 16384;
@@ -253,7 +259,7 @@
   }
 
   const fit = { chapters, storageKey, maxFileSize, keyOf, createStore, normalizeIdentity,
-    currentChapter, chapterStatus, blockProgress, practiceBlocks, totalBlocks,
+    currentChapter, chapterStatus, blockProgress, blockSteps, practiceBlocks, totalBlocks,
     exportProgress, importProgress };
   if (typeof module !== 'undefined' && module.exports) module.exports = fit;
   else window.Fit = fit;

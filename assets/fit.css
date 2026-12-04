@@ -309,3 +309,5 @@ a.fit-card-body:hover { background: var(--fit-mint); }
 }
 
 .fit-teacher-entry { margin-top: .9rem; }
+
+.fit-hero-copy > .fit-resume-hint:not(.fit-kicker) { margin: .55rem 0 0; font-size: .99rem; font-weight: 650; }

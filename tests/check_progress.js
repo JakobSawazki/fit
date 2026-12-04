@@ -12,6 +12,7 @@ const disk = storage();
 const first = fit.createStore(disk);
 const second = fit.createStore(disk);
 const [start, cards, plan] = fit.chapters;
+assert.deepEqual(fit.blockSteps.map(step => step.id), ['beispiel', 'aufgabe', 'transfer', 'kapitelcheck']);
 function finishPractice(store, id) {
   for (let index = 0; index < fit.practiceBlocks; index++) {
     assert.equal(store.finishBlock(id, index), true);
