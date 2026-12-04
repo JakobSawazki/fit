@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deine Lernwoche planen · FiT</title>
-  <meta name="description" content="Du zerlegst einen Auftrag, legst Termine fest und baust einen Ersatztermin ein.">
-  <link rel="stylesheet" href="../assets/fit.css">
-  <script defer src="../assets/fortschritt.js"></script>
-  <script defer src="../assets/fit-ui.js"></script>
+  <meta name="description" content="Du planst feste Lernzeiten und einen Termin als Ersatz.">
+  <link rel="stylesheet" href="../assets/fit.css?v=1.1.0">
+  <script defer src="../assets/fortschritt.js?v=1.1.0"></script>
+  <script defer src="../assets/skizze.js"></script>
+  <script defer src="../assets/lernblock.js"></script>
+  <script defer src="../assets/fit-ui.js?v=1.1.0"></script>
 </head>
 <body class="fit-page" data-fit-chapter="wochenplan">
   <a class="fit-skip" href="#inhalt">Zum Inhalt springen</a>
@@ -23,71 +25,118 @@
     <article data-fit-lesson hidden>
       <header class="fit-chapter-head has-photo">
         <div>
-          <p class="fit-kicker">Kapitel 3 von 7 · ca. 18 Min.</p>
+          <p class="fit-kicker" data-fit-chapter-meta></p>
           <h1>Deine Lernwoche planen</h1>
-          <p>Du zerlegst einen Auftrag, legst Termine fest und baust einen Ersatztermin ein.</p>
-          <a class="fit-text-link" href="#aufgabe">Zur Übung</a>
+          <p>Du planst feste Lernzeiten und einen Termin als Ersatz.</p>
+          <a class="fit-text-link" data-fit-active-block href="#beispiel">Zum aktuellen Block</a>
         </div>
-        <img class="fit-chapter-photo" src="../assets/fit-plan.webp" alt="Hände ordnen Haftnotizen in einem offenen Wochenplaner." width="999" height="666">
+        <img class="fit-chapter-photo" src="../assets/fit-plan.webp" alt="Hände ordnen Haftnotizen in einem offenen Wochenplaner." width="999" height="666" fetchpriority="high">
       </header>
       <div class="fit-chapter-layout">
-        <div>
-          <section class="fit-panel" id="beispiel">
-            <h2>Schau dir das Beispiel an</h2>
-            <p>Das Referat ist am Freitag fällig. Mina plant am Dienstag 20 Minuten für die Gliederung und am Mittwoch 20 Minuten für einen Probelauf. Donnerstag nach dem Mittagessen bleibt als Ersatz frei. Bei jedem Termin steht ein Ergebnis, an dem sie ihren Fortschritt erkennt.</p>
-            <p>Für die Lernkarten aus Kapitel 2 plant Mina Dienstag fünf Minuten ohne Vorlage. Am Donnerstag prüft sie gezielt die Karten, die am Dienstag unsicher waren.</p>
+        <div class="fit-blocks">
+          <div class="fit-block-progress" data-fit-block-progress role="status"></div>
+          <section class="fit-panel fit-block" id="beispiel" data-fit-block hidden aria-labelledby="block-lese">
+            <p class="fit-block-label">1 · Lesen</p>
+            <h2 id="block-lese" tabindex="-1">Gib jeder Aufgabe einen Termin</h2>
+            <p>Mina hält am Freitag ein Referat. Sie plant am Dienstag 20 Minuten für die Gliederung und am Mittwoch 20 Minuten für eine Probe.</p>
+            <p>Am Donnerstag hält sie 15 Minuten frei. Wenn der Mittwoch ausfällt, kann sie am Donnerstag üben. Ihre schwierigen Lernkarten prüft sie schon am Dienstag kurz ohne Vorlage.</p>
+            <p class="fit-tip">Schreib in den Plan: Wann? Wo? Was soll am Ende fertig sein?</p>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe das Beispiel gelesen und verstanden.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
           </section>
-          <section class="fit-panel" id="aufgabe">
-            <h2>Jetzt bist du dran</h2>
-            <p>Du hast bis Freitag zwei Aufgaben. Am Montag hast du 20 Minuten, am Mittwoch 25 Minuten und am Donnerstag 15 Minuten. Plane einen Termin zum Bearbeiten, einen zum Prüfen und einen Ersatztermin.</p>
-            <details><summary>Hinweis anzeigen</summary><p>Plane den ersten kleinen Schritt früh. Lass mindestens ein Fenster für Störungen frei.</p></details>
-            <details><summary>Mit der Lösung vergleichen</summary><p>Zum Beispiel Montag 20 Minuten anfangen und offene Punkte markieren, Mittwoch 25 Minuten weiterarbeiten und prüfen, Donnerstag 15 Minuten als Ersatz freihalten.</p></details>
-            <h3>Übertrage es auf deinen Fachstoff</h3>
-            <p>Plane zwei echte Lerntermine und einen Ersatztermin für dein Thema. Schreib für jeden Termin Zeit, Ort und das erwartete Ergebnis auf.</p>
+          <section class="fit-panel fit-block" id="aufgabe" data-fit-block hidden aria-labelledby="block-spiel">
+            <p class="fit-block-label">2 · Üben</p>
+            <h2 id="block-spiel" tabindex="-1">Ordne die drei Arbeiten zu</h2>
+            <p>Am Freitag ist das Referat. Tippe auf die Karte für Dienstag, dann für Mittwoch und zuletzt für Donnerstag. Eine Karte bleibt übrig.</p>
+            <div class="fit-game" data-fit-game data-hint="Zuerst brauchst du eine Gliederung. Danach kannst du üben. Der letzte Termin bleibt als Reserve frei.">
+              <ol class="fit-game-slots">
+                <li><span>Dienstag:</span> <span class="fit-game-gap" data-game-slot="3">Noch leer</span></li>
+                <li><span>Mittwoch:</span> <span class="fit-game-gap" data-game-slot="0">Noch leer</span></li>
+                <li><span>Donnerstag:</span> <span class="fit-game-gap" data-game-slot="2">Noch leer</span></li>
+              </ol>
+              <div class="fit-game-bank" role="group" aria-label="Karten zur Auswahl">
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="0">Probe halten</button>
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="1">Alles am Freitag machen</button>
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="2">Zeit als Ersatz frei halten</button>
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="3">Gliederung schreiben</button>
+              </div>
+              <div class="fit-inline-actions">
+                <button type="button" class="fit-secondary" data-game-undo disabled>Letzte Karte zurück</button>
+                <button type="button" class="fit-secondary" data-game-check disabled>Übung prüfen</button>
+              </div>
+              <p class="fit-game-feedback" role="status" data-game-feedback></p>
+            </div>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe die Übung gelöst und kann sie erklären.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
+          </section>
+          <section class="fit-panel fit-block" id="transfer" data-fit-block hidden aria-labelledby="block-transfer">
+            <p class="fit-block-label">3 · Selbst anwenden</p>
+            <h2 id="block-transfer" tabindex="-1">Plane deine Woche</h2>
+            <p>Plane für dein Thema zwei Lerntermine und einen Ersatztermin. Schreib für jeden Termin Zeit, Ort und ein kleines Ergebnis auf. Bau eine Wiederholung für deine Karten ein.</p>
+            <div class="fit-sketch" data-fit-sketch>
+              <p id="skizzenauftrag">Zeichne drei Kästchen für deine Termine und beschrifte sie mit Tag, Zeit und Aufgabe.</p>
+              <canvas width="840" height="320" aria-label="Skizzenfeld für Stift und Finger" aria-describedby="skizzenauftrag">Nutze für deine Skizze dein Heft.</canvas>
+              <div class="fit-inline-actions">
+                <button type="button" class="fit-secondary" data-sketch-undo disabled>Strich zurück</button>
+                <button type="button" class="fit-secondary" data-sketch-clear disabled>Skizze löschen</button>
+              </div>
+              <p class="fit-sketch-note">Die Skizze bleibt in diesem Browser.</p>
+              <p class="fit-sketch-feedback" role="status" data-sketch-feedback></p>
+            </div>
             <p><a href="../arbeitsvorlagen.html#plan">Wochenplan zum Ausdrucken</a></p>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe die Aufgabe auf mein Thema angewendet.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
           </section>
-          <section class="fit-panel fit-check" id="kapitelcheck">
-            <h2>Kapitelcheck</h2>
-            <p>Prüfe dein Verständnis. Bei einer falschen Antwort bekommst du einen Hinweis und kannst es erneut versuchen.</p>
+          <section class="fit-panel fit-block fit-check" id="kapitelcheck" data-fit-block hidden aria-labelledby="block-check">
+            <p class="fit-block-label">4 · Abschluss</p>
+            <h2 id="block-check" tabindex="-1">Kapitelcheck</h2>
+            <p>Tippe bei jeder Frage auf eine Antwort. Mit drei richtigen Antworten schließt du das Kapitel ab. Bei einem Fehler bekommst du einen Hinweis und kannst es noch einmal versuchen.</p>
             <form data-fit-check novalidate>
-              <label class="fit-confirm"><input type="checkbox" name="geuebt"><span>Ich habe zwei Lerntermine und einen Ersatztermin mit konkreten Ergebnissen eingetragen.</span></label>
-            <fieldset data-answer="0" data-feedback="Zeit, Ort und Ergebnis machen den Termin ausführbar und überprüfbar.">
-              <legend>1. Welcher Termin im Plan hilft dir beim Anfangen?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="0"><span>Dienstag 16:15, 15 Minuten am Küchentisch, drei Lernkarten ohne Vorlage beantworten.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="1"><span>Irgendwann unter der Woche lernen.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="2"><span>Dienstag alles für alle Fächer erledigen.</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
-            <fieldset data-answer="1" data-feedback="Ein früher Ersatztermin hält den Plan auch bei einer Störung brauchbar.">
-              <legend>2. Dein Mittwochstermin fällt aus. Was hilft am meisten?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="0"><span>Bis Freitag warten und hoffen, dass es klappt.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="1"><span>Den eingeplanten Ersatztermin nutzen und bei Bedarf den Auftrag verkleinern.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="2"><span>Alle Termine rückwirkend abhaken.</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
-            <fieldset data-answer="2" data-feedback="Mit Abstand und einem neuen Abruf findest du heraus, welche Karten schon sicher sitzen.">
-              <legend>3. Wie verteilst du Lernkarten für einen Test am Freitag?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="0"><span>Erst Donnerstag alles mehrmals durchlesen.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="1"><span>Erst am Freitag vor dem Test anfangen.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="2"><span>Dienstag abrufen, Donnerstag unsichere Karten erneut ohne Vorlage prüfen.</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
+              <fieldset data-answer="0" data-feedback="Du weißt, wann und womit du anfängst.">
+                <legend>1. Welcher Eintrag hilft dir beim Anfangen?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="0"><span>Dienstag, 16:15 Uhr, am Küchentisch drei Lernkarten beantworten.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="1"><span>Irgendwann lernen.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="2"><span>Dienstag alles für alle Fächer erledigen.</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
+              <fieldset data-answer="1" data-feedback="Ein freier Ersatztermin hält deinen Plan brauchbar.">
+                <legend>2. Dein Mittwochstermin fällt aus. Was machst du?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="0"><span>Ich warte bis Freitag.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="1"><span>Ich nutze den Ersatztermin.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="2"><span>Ich hake die Aufgabe ab.</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
+              <fieldset data-answer="2" data-feedback="Mit Abstand merkst du, was hängen geblieben ist.">
+                <legend>3. Wann prüfst du deine Karten für Freitag am besten?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="0"><span>Erst Donnerstag alle Karten lesen.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="1"><span>Erst am Freitag anfangen.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="2"><span>Dienstag üben, Donnerstag schwere Karten erneut abrufen.</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
               <button class="fit-primary" type="submit">Antworten prüfen</button>
               <p class="fit-check-result" data-fit-result role="status" tabindex="-1"></p>
               <a class="fit-primary" data-fit-next hidden href="../index.html#lernweg">Zur Kapitelübersicht</a>
             </form>
           </section>
         </div>
-        <aside class="fit-chapter-aside" aria-label="In diesem Kapitel">
+        <aside class="fit-chapter-aside" aria-label="Blöcke in diesem Kapitel">
           <h2>In diesem Kapitel</h2>
-          <a href="#beispiel">Beispiel ansehen</a>
-          <a href="#aufgabe">Selbst ausprobieren</a>
-          <a href="#kapitelcheck">Verständnis prüfen</a>
-          <p data-fit-chapter-status></p>
+          <ol data-fit-block-map>
+            <li>Lesen</li>
+            <li>Üben</li>
+            <li>Selbst anwenden</li>
+            <li>Abschluss</li>
+          </ol>
         </aside>
       </div>
     </article>
   </main>
-  <footer class="fit-footer fit-width"><a href="../index.html">FiT · Fit im Team</a><span>Ein Lernpfad für die Berufsfachschule Wirtschaft</span></footer>
+  <footer class="fit-footer fit-width"><button type="button" class="fit-version-button" data-fit-versions>Version 1.1.0</button><a href="https://jakobsawazki.github.io/sawazki-electronics/">Designed by Sawazki Electronics</a></footer>
 </body>
 </html>

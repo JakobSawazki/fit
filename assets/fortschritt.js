@@ -11,7 +11,7 @@
     },
     {
       "id": "lernkarten",
-      "title": "Mit Lernkarten aktiv abrufen",
+      "title": "Mit Lernkarten lernen",
       "short": "Lernkarten",
       "minutes": 18,
       "teaser": "Schreibe drei gute Fragen und prüfe dein Wissen ohne Vorlage."
@@ -53,13 +53,15 @@
     }
   ].map(Object.freeze));
   const storageKey = 'fit-lernfortschritt-v1';
+  const practiceBlocks = 3;
+  const totalBlocks = practiceBlocks + 1;
   const guest = { alias: '', schoolClass: '' };
   const maxProfiles = 100;
   const maxFileSize = 16384;
   const guestKey = '';
   const chapterIds = chapters.map(chapter => chapter.id);
   const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
-  const blank = identity => ({ ...identity, completed: [], started: null });
+  const blank = identity => ({ ...identity, completed: [], started: null, blocks: 0 });
   const keyOf = ({ alias, schoolClass }) => alias ? alias + '@' + schoolClass : guestKey;
 
   function normalizeIdentity(alias, schoolClass) {
@@ -83,6 +85,12 @@
     return profile.started === id ? 'started' : 'ready';
   }
 
+  function blockProgress(profile, id) {
+    const status = chapterStatus(profile, id);
+    if (status === 'completed') return totalBlocks;
+    return status === 'locked' ? 0 : profile.blocks;
+  }
+
   function readProfile(profile) {
     if (!profile || !Array.isArray(profile.completed) || profile.completed.length > chapters.length) return null;
     const identity = profile.alias === '' && profile.schoolClass === ''
@@ -91,7 +99,10 @@
     if (!identity || !profile.completed.every((id, i) => id === chapterIds[i])) return null;
     const started = profile.started ?? null;
     if (started !== null && started !== chapterIds[profile.completed.length]) return null;
-    return { ...identity, completed: [...profile.completed], started };
+    // Existing profiles and backups have no block counter.
+    const blocks = profile.blocks === undefined ? 0 : profile.blocks;
+    if (!Number.isInteger(blocks) || blocks < 0 || blocks > practiceBlocks || (blocks > 0 && !started)) return null;
+    return { ...identity, completed: [...profile.completed], started, blocks };
   }
 
   function initialState() {
@@ -200,12 +211,22 @@
           commit();
         }
       },
+      finishBlock(id, index) {
+        sync();
+        const profile = active();
+        if (currentChapter(profile)?.id !== id || profile.blocks !== index || index >= practiceBlocks) return false;
+        profile.started = id;
+        profile.blocks++;
+        commit();
+        return true;
+      },
       complete(id) {
         sync();
         const profile = active();
-        if (currentChapter(profile)?.id !== id) return false;
+        if (currentChapter(profile)?.id !== id || profile.blocks !== practiceBlocks) return false;
         profile.completed.push(id);
         profile.started = null;
+        profile.blocks = 0;
         commit();
         return true;
       },
@@ -220,8 +241,10 @@
         if (incoming.completed.length > local.completed.length) {
           local.completed = incoming.completed;
           local.started = incoming.started;
+          local.blocks = incoming.blocks;
         } else if (incoming.completed.length === local.completed.length) {
           local.started ??= incoming.started;
+          local.blocks = Math.max(local.blocks, incoming.blocks);
         }
         commit();
         return 'ok';
@@ -230,7 +253,8 @@
   }
 
   const fit = { chapters, storageKey, maxFileSize, keyOf, createStore, normalizeIdentity,
-    currentChapter, chapterStatus, exportProgress, importProgress };
+    currentChapter, chapterStatus, blockProgress, practiceBlocks, totalBlocks,
+    exportProgress, importProgress };
   if (typeof module !== 'undefined' && module.exports) module.exports = fit;
   else window.Fit = fit;
 })();

@@ -54,15 +54,12 @@
   const profileButton = header.querySelector('[data-fit-profile]');
   const fileInput = header.querySelector('[data-fit-file]');
   const flash = header.querySelector('[data-fit-flash]');
-  const lesson = document.querySelector('[data-fit-lesson]');
-  const locked = document.querySelector('[data-fit-locked]');
-  const chapterStatus = document.querySelector('[data-fit-chapter-status]');
   const course = document.querySelector('[data-fit-course]');
   const summary = document.querySelector('[data-fit-summary]');
-  const form = document.querySelector('[data-fit-check]');
-  const result = document.querySelector('[data-fit-result]');
-  const nextLink = document.querySelector('[data-fit-next]');
-  let renderedIdentity;
+  const blockNames = ['Lesen', 'Üben', 'Selbst anwenden', 'Abschluss'];
+  const chapterPage = chapterId
+    ? window.FitChapter.create({ fit, store, storage, chapterId, courseUrl, chapterUrl, onProgress: render })
+    : null;
   let renderSignature;
   let flashTimer;
   let flashText = '';
@@ -126,21 +123,10 @@
   });
 
   function render(profile = store.profile) {
-    const identity = fit.keyOf(profile);
     const signature = JSON.stringify(profile);
     updateFlash();
     if (signature === renderSignature) return;
 
-    if (identity !== renderedIdentity) {
-      form?.reset();
-      if (result) result.textContent = '';
-      form?.querySelectorAll('fieldset').forEach(field => {
-        field.removeAttribute('data-result');
-        field.querySelector('.fit-question-feedback').textContent = '';
-      });
-      if (nextLink) nextLink.hidden = true;
-    }
-    renderedIdentity = identity;
     renderSignature = signature;
     const current = fit.currentChapter(profile);
     const count = profile.completed.length;
@@ -172,9 +158,9 @@
     }
 
     if (summary) {
-      summary.innerHTML = `<div class="fit-progress-label"><strong>${count} von ${fit.chapters.length} abgeschlossen</strong><span>${Math.round(100 * count / fit.chapters.length)} %</span></div>
+      summary.innerHTML = `<div class="fit-progress-label"><strong>${count} von ${fit.chapters.length} Kapitel fertig</strong><span>${Math.round(100 * count / fit.chapters.length)} %</span></div>
         <progress value="${count}" max="${fit.chapters.length}" aria-label="Abgeschlossene Kapitel"></progress>
-        <p class="fit-progress-current">${current ? (profile.started === current.id ? "In Arbeit: " : "Als Nächstes: ") + current.short : "Lernpfad abgeschlossen"}</p>`;
+        <p class="fit-progress-current">${current ? (profile.started === current.id ? "In Arbeit: " : "Als Nächstes: ") + current.short + " · Block " + (profile.blocks + 1) + " von " + fit.totalBlocks + " (" + blockNames[profile.blocks] + ")" : "Lernpfad abgeschlossen"}</p>`;
     }
 
     for (const link of document.querySelectorAll('[data-fit-continue]')) {
@@ -184,17 +170,7 @@
         : 'Alle Kapitel ansehen';
     }
 
-    if (chapterId) {
-      const status = fit.chapterStatus(profile, chapterId);
-      lesson.hidden = status === 'locked';
-      locked.hidden = status !== 'locked';
-      if (status === 'locked') {
-        locked.querySelector('[data-fit-lock-info]').textContent = '„' + current.title + '“ ist dein nächstes Kapitel. Danach geht es der Reihe nach weiter.';
-      }
-      chapterStatus.textContent = statusLabels[status];
-      if (status === 'completed') showChapterNext();
-    }
-
+    chapterPage?.render(profile);
     followHomeAnchor();
   }
 
@@ -215,46 +191,30 @@
     render();
   }
 
-  function showChapterNext() {
-    const next = fit.chapters[fit.chapters.findIndex(chapter => chapter.id === chapterId) + 1];
-    nextLink.href = next ? chapterUrl(next.id) : courseUrl;
-    nextLink.textContent = next ? 'Weiter: ' + next.short : 'Zur Kapitelübersicht';
-    nextLink.hidden = false;
+
+  function setupVersionHistory() {
+    const button = document.querySelector('[data-fit-versions]');
+    if (!button) return;
+    const versions = [
+      { version: '1.0.0', text: 'Start mit sieben Kapiteln, Kapitelchecks, lokalen Profilen und Fortschrittsdateien.' },
+      { version: '1.1.0', text: 'Vier Lernblöcke pro Kapitel, kurze Kartenübungen, Skizzenfeld, sieben Fotomotive und Tablet-Layout.' }
+    ];
+    button.textContent = 'Version ' + versions.at(-1).version;
+    const history = document.createElement('dialog');
+    history.className = 'fit-profile-dialog fit-version-dialog';
+    history.setAttribute('aria-labelledby', 'fit-version-title');
+    history.innerHTML = `
+      <button class="fit-close" type="button" aria-label="Schließen">×</button>
+      <h2 id="fit-version-title">Was ist neu bei FiT?</h2>
+      <ol class="fit-version-list">
+        ${versions.map(entry => `<li><strong>Version ${entry.version}</strong><p>${entry.text}</p></li>`).join('')}
+      </ol>`;
+    document.body.append(history);
+    button.addEventListener('click', () => history.showModal());
+    history.querySelector('button').addEventListener('click', () => history.close());
   }
 
-  form?.addEventListener('submit', event => {
-    event.preventDefault();
-    const profile = store.profile;
-    if (fit.chapterStatus(profile, chapterId) === 'locked') {
-      render(profile);
-      return;
-    }
-    const fields = [...form.querySelectorAll('fieldset')];
-    const answers = fields.map(field => field.querySelector('input:checked')?.value);
-    const complete = fields.every((_, index) => answers[index] !== undefined);
-    let correct = 0;
-    for (const [index, field] of fields.entries()) {
-      const answer = answers[index];
-      const right = answer === field.dataset.answer;
-      const feedback = field.querySelector('.fit-question-feedback');
-      if (right) correct++;
-      field.dataset.result = answer === undefined ? 'empty' : right ? 'correct' : 'retry';
-      feedback.textContent = answer === undefined
-        ? 'Wähle eine Antwort.'
-        : right ? 'Richtig. ' + field.dataset.feedback
-          : 'Schau das Beispiel noch einmal an. ' + field.dataset.feedback;
-    }
-    if (!complete) result.textContent = 'Beantworte noch alle offenen Fragen.';
-    else if (correct !== fields.length) result.textContent = correct + ' von ' + fields.length + ' richtig. Lies die Hinweise und versuche es erneut.';
-    else if (!form.elements.geuebt.checked) result.textContent = 'Alle Antworten sind richtig. Halte jetzt dein Ergebnis aus der Übung fest und bestätige den Transfer oben.';
-    else {
-      store.complete(chapterId);
-      result.textContent = 'Bestanden. Alle Antworten sind richtig.';
-      showChapterNext();
-      render();
-    }
-    result.focus();
-  });
+  setupVersionHistory();
 
   const dialog = document.createElement('dialog');
   dialog.className = 'fit-profile-dialog';
@@ -271,7 +231,7 @@
         <button class="fit-primary" type="submit">Profil öffnen</button>
         <button class="fit-secondary" type="button" data-fit-sign-out>Als Gast weiter</button>
       </div>
-      <p class="fit-small">FiT speichert Kürzel, Klasse und Kapitelstand lokal. Deine Antworten und Notizen bleiben bei dir.</p>
+      <p class="fit-small">FiT speichert dein Profil und die Lernblöcke auf diesem Gerät. Die Sicherungsdatei enthält den Fortschritt. Skizzen bleiben im Browser.</p>
     </form>`;
   document.body.append(dialog);
   const profileForm = dialog.querySelector('form');

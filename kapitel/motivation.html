@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bei einer Hürde weiterarbeiten · FiT</title>
-  <meta name="description" content="Du benennst eine konkrete Hürde und probierst eine machbare Reaktion darauf aus.">
-  <link rel="stylesheet" href="../assets/fit.css">
-  <script defer src="../assets/fortschritt.js"></script>
-  <script defer src="../assets/fit-ui.js"></script>
+  <meta name="description" content="Du planst eine kleine Handlung für einen Moment, in dem du hängen bleibst.">
+  <link rel="stylesheet" href="../assets/fit.css?v=1.1.0">
+  <script defer src="../assets/fortschritt.js?v=1.1.0"></script>
+  <script defer src="../assets/skizze.js"></script>
+  <script defer src="../assets/lernblock.js"></script>
+  <script defer src="../assets/fit-ui.js?v=1.1.0"></script>
 </head>
 <body class="fit-page" data-fit-chapter="motivation">
   <a class="fit-skip" href="#inhalt">Zum Inhalt springen</a>
@@ -21,73 +23,118 @@
       <a class="fit-primary" data-fit-continue href="../index.html#lernweg">Zum Lernpfad</a>
     </section>
     <article data-fit-lesson hidden>
-      <header class="fit-chapter-head">
+      <header class="fit-chapter-head has-photo">
         <div>
-          <p class="fit-kicker">Kapitel 5 von 7 · ca. 15 Min.</p>
+          <p class="fit-kicker" data-fit-chapter-meta></p>
           <h1>Bei einer Hürde weiterarbeiten</h1>
-          <p>Du benennst eine konkrete Hürde und probierst eine machbare Reaktion darauf aus.</p>
-          <a class="fit-text-link" href="#aufgabe">Zur Übung</a>
+          <p>Du planst eine kleine Handlung für einen Moment, in dem du hängen bleibst.</p>
+          <a class="fit-text-link" data-fit-active-block href="#beispiel">Zum aktuellen Block</a>
         </div>
-
+        <img class="fit-chapter-photo" src="../assets/fit-motivation.webp" alt="Ein Handy liegt zur Seite, während eine Hand am Arbeitsblatt weiterarbeitet." width="999" height="666" fetchpriority="high">
       </header>
       <div class="fit-chapter-layout">
-        <div>
-          <section class="fit-panel" id="beispiel">
-            <h2>Schau dir das Beispiel an</h2>
-            <p>Samira bleibt am ersten unbekannten englischen Wort hängen. Sie schreibt ihren Plan auf: „Wenn ich in einem Satz ein Wort nicht verstehe, lese ich den ganzen Satz zu Ende und markiere das Wort. Danach prüfe ich, ob der Zusammenhang reicht.“</p>
-            <p>Bei Ablenkung kann eine Handlung helfen, die du selbst steuern kannst. „Wenn ich beim Lernen Nachrichten öffne, lege ich das Handy für zehn Minuten außer Reichweite und beende die eine Aufgabe.“</p>
+        <div class="fit-blocks">
+          <div class="fit-block-progress" data-fit-block-progress role="status"></div>
+          <section class="fit-panel fit-block" id="beispiel" data-fit-block hidden aria-labelledby="block-lese">
+            <p class="fit-block-label">1 · Lesen</p>
+            <h2 id="block-lese" tabindex="-1">Tu etwas Kleines, wenn es stockt</h2>
+            <p>Samira liest einen englischen Satz. Ein Wort kennt sie nicht. Früher hat sie dann aufgehört. Jetzt liest sie den Satz zu Ende und markiert das Wort.</p>
+            <p>Sie hat einen Wenn-dann-Plan: „Wenn ich ein Wort nicht verstehe, dann lese ich bis zum Satzende.“ Der erste Schritt ist klein und sofort möglich.</p>
+            <p class="fit-tip">Nach „wenn“ steht die Hürde. Nach „dann“ steht, was du konkret tust.</p>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe das Beispiel gelesen und verstanden.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
           </section>
-          <section class="fit-panel" id="aufgabe">
-            <h2>Jetzt bist du dran</h2>
-            <p>Du bleibst bei einer Rechnung hängen und möchtest abbrechen. Formuliere einen Wenn-dann-Plan mit einem Schritt, den du in zwei Minuten ausführen kannst.</p>
-            <details><summary>Hinweis anzeigen</summary><p>Nimm eine Handlung, die dir hilft, die genaue Stelle zu finden, an der du stockst.</p></details>
-            <details><summary>Mit der Lösung vergleichen</summary><p>Zum Beispiel „Wenn ich nicht weiß, wie ich weiterrechne, unterstreiche ich die gegebenen Zahlen und markiere den ersten unklaren Rechenschritt.“</p></details>
-            <h3>Übertrage es auf deinen Fachstoff</h3>
-            <p>Teste deinen Plan beim nächsten Lerntermin. Halte kurz fest, ob er dir geholfen hat und was du bei einem zweiten Versuch änderst.</p>
+          <section class="fit-panel fit-block" id="aufgabe" data-fit-block hidden aria-labelledby="block-spiel">
+            <p class="fit-block-label">2 · Üben</p>
+            <h2 id="block-spiel" tabindex="-1">Baue einen Wenn-dann-Plan</h2>
+            <p>Du wirst von deinem Handy abgelenkt. Tippe zuerst auf die Hürde und dann auf die passende Handlung.</p>
+            <div class="fit-game" data-fit-game data-hint="Die Nachricht ist der Auslöser. Das Weglegen ist eine Handlung, die du selbst ausführen kannst.">
+              <ol class="fit-game-slots">
+                <li><span>Wenn</span> <span class="fit-game-gap" data-game-slot="2">Noch leer</span> <span>…</span></li>
+                <li><span>dann</span> <span class="fit-game-gap" data-game-slot="0">Noch leer</span> <span>…</span></li>
+              </ol>
+              <div class="fit-game-bank" role="group" aria-label="Karten zur Auswahl">
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="0">lege ich es weg und bearbeite eine Aufgabe</button>
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="1">bin ich einfach fleißiger</button>
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="2">ich eine Nachricht auf dem Handy sehe</button>
+              </div>
+              <div class="fit-inline-actions">
+                <button type="button" class="fit-secondary" data-game-undo disabled>Letzte Karte zurück</button>
+                <button type="button" class="fit-secondary" data-game-check disabled>Übung prüfen</button>
+              </div>
+              <p class="fit-game-feedback" role="status" data-game-feedback></p>
+            </div>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe die Übung gelöst und kann sie erklären.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
+          </section>
+          <section class="fit-panel fit-block" id="transfer" data-fit-block hidden aria-labelledby="block-transfer">
+            <p class="fit-block-label">3 · Selbst anwenden</p>
+            <h2 id="block-transfer" tabindex="-1">Probiere deinen Plan aus</h2>
+            <p>Welche Hürde hast du oft? Schreib einen Wenn-dann-Satz. Probier den Schritt gleich kurz aus. Halte anschließend fest, ob er dir geholfen hat.</p>
+            <div class="fit-sketch" data-fit-sketch>
+              <p id="skizzenauftrag">Schreib „Wenn …“ und „dann …“ nebeneinander und ergänze deinen eigenen Plan.</p>
+              <canvas width="840" height="320" aria-label="Skizzenfeld für Stift und Finger" aria-describedby="skizzenauftrag">Nutze für deine Skizze dein Heft.</canvas>
+              <div class="fit-inline-actions">
+                <button type="button" class="fit-secondary" data-sketch-undo disabled>Strich zurück</button>
+                <button type="button" class="fit-secondary" data-sketch-clear disabled>Skizze löschen</button>
+              </div>
+              <p class="fit-sketch-note">Die Skizze bleibt in diesem Browser.</p>
+              <p class="fit-sketch-feedback" role="status" data-sketch-feedback></p>
+            </div>
 
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe die Aufgabe auf mein Thema angewendet.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
           </section>
-          <section class="fit-panel fit-check" id="kapitelcheck">
-            <h2>Kapitelcheck</h2>
-            <p>Prüfe dein Verständnis. Bei einer falschen Antwort bekommst du einen Hinweis und kannst es erneut versuchen.</p>
+          <section class="fit-panel fit-block fit-check" id="kapitelcheck" data-fit-block hidden aria-labelledby="block-check">
+            <p class="fit-block-label">4 · Abschluss</p>
+            <h2 id="block-check" tabindex="-1">Kapitelcheck</h2>
+            <p>Tippe bei jeder Frage auf eine Antwort. Mit drei richtigen Antworten schließt du das Kapitel ab. Bei einem Fehler bekommst du einen Hinweis und kannst es noch einmal versuchen.</p>
             <form data-fit-check novalidate>
-              <label class="fit-confirm"><input type="checkbox" name="geuebt"><span>Ich habe für eine eigene Hürde einen Wenn-dann-Plan formuliert und ausprobiert.</span></label>
-            <fieldset data-answer="2" data-feedback="Der Auslöser ist erkennbar und die Reaktion ist eine konkrete, kurze Handlung.">
-              <legend>1. Welcher Wenn-dann-Plan ist konkret?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="0"><span>Wenn ich müde bin, bin ich motivierter.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="1"><span>Wenn es schwer wird, strenge ich mich mehr an.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="2"><span>Wenn eine Aufgabe zu groß wirkt, schreibe ich den ersten Rechenschritt auf und probiere ihn fünf Minuten.</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
-            <fieldset data-answer="0" data-feedback="Ein kleinerer Schritt erleichtert einen neuen Versuch und zeigt, wo Unterstützung sinnvoll ist.">
-              <legend>2. Du stockst trotz des Plans. Was kannst du für den nächsten Versuch ändern?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="0"><span>Den ersten Schritt verkleinern und danach prüfen, ob du weiterkommst.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="1"><span>Den Plan unverändert lassen und mich für den Stillstand kritisieren.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="2"><span>Warten, bis die Hürde von allein verschwindet.</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
-            <fieldset data-answer="1" data-feedback="Eine konkrete Rückschau liefert einen Hinweis für den nächsten Versuch.">
-              <legend>3. Welche Frage hilft dir nach dem Ausprobieren?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="0"><span>Warum klappt bei mir nie etwas?</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="1"><span>Was hat mir beim nächsten Schritt geholfen und was ändere ich?</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="2"><span>Wie vermeide ich schwierige Aufgaben ganz?</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
+              <fieldset data-answer="2" data-feedback="Eine kleine Handlung hilft dir beim Start.">
+                <legend>1. Welcher Plan hilft, wenn eine Aufgabe zu groß wirkt?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="0"><span>Ich muss einfach motivierter sein.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="1"><span>Ich höre sofort auf.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="2"><span>Ich schreibe den ersten Schritt auf und probiere ihn fünf Minuten.</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
+              <fieldset data-answer="0" data-feedback="Ein kleinerer Schritt erleichtert einen neuen Versuch.">
+                <legend>2. Du stockst trotz des Plans. Was kannst du tun?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="0"><span>Den ersten Schritt noch kleiner machen.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="1"><span>Den Plan unverändert lassen und mich ärgern.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="2"><span>Warten, bis alles leicht wird.</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
+              <fieldset data-answer="1" data-feedback="Die Rückschau liefert eine Idee für den nächsten Versuch.">
+                <legend>3. Welche Frage hilft dir nach dem Versuch?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="0"><span>Warum klappt nie etwas?</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="1"><span>Was hat mir geholfen und was ändere ich?</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="2"><span>Wie vermeide ich schwierige Aufgaben?</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
               <button class="fit-primary" type="submit">Antworten prüfen</button>
               <p class="fit-check-result" data-fit-result role="status" tabindex="-1"></p>
               <a class="fit-primary" data-fit-next hidden href="../index.html#lernweg">Zur Kapitelübersicht</a>
             </form>
           </section>
         </div>
-        <aside class="fit-chapter-aside" aria-label="In diesem Kapitel">
+        <aside class="fit-chapter-aside" aria-label="Blöcke in diesem Kapitel">
           <h2>In diesem Kapitel</h2>
-          <a href="#beispiel">Beispiel ansehen</a>
-          <a href="#aufgabe">Selbst ausprobieren</a>
-          <a href="#kapitelcheck">Verständnis prüfen</a>
-          <p data-fit-chapter-status></p>
+          <ol data-fit-block-map>
+            <li>Lesen</li>
+            <li>Üben</li>
+            <li>Selbst anwenden</li>
+            <li>Abschluss</li>
+          </ol>
         </aside>
       </div>
     </article>
   </main>
-  <footer class="fit-footer fit-width"><a href="../index.html">FiT · Fit im Team</a><span>Ein Lernpfad für die Berufsfachschule Wirtschaft</span></footer>
+  <footer class="fit-footer fit-width"><button type="button" class="fit-version-button" data-fit-versions>Version 1.1.0</button><a href="https://jakobsawazki.github.io/sawazki-electronics/">Designed by Sawazki Electronics</a></footer>
 </body>
 </html>

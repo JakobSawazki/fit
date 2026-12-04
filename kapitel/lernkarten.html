@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mit Lernkarten aktiv abrufen · FiT</title>
-  <meta name="description" content="Du schreibst eindeutige Fragen und kannst unterscheiden, was du erkennst und was du selbst abrufen kannst.">
-  <link rel="stylesheet" href="../assets/fit.css">
-  <script defer src="../assets/fortschritt.js"></script>
-  <script defer src="../assets/fit-ui.js"></script>
+  <meta name="description" content="Du schreibst gute Lernkarten und prüfst dich damit selbst.">
+  <link rel="stylesheet" href="../assets/fit.css?v=1.1.0">
+  <script defer src="../assets/fortschritt.js?v=1.1.0"></script>
+  <script defer src="../assets/skizze.js"></script>
+  <script defer src="../assets/lernblock.js"></script>
+  <script defer src="../assets/fit-ui.js?v=1.1.0"></script>
 </head>
 <body class="fit-page" data-fit-chapter="lernkarten">
   <a class="fit-skip" href="#inhalt">Zum Inhalt springen</a>
@@ -23,71 +25,117 @@
     <article data-fit-lesson hidden>
       <header class="fit-chapter-head has-photo">
         <div>
-          <p class="fit-kicker">Kapitel 2 von 7 · ca. 18 Min.</p>
-          <h1>Mit Lernkarten aktiv abrufen</h1>
-          <p>Du schreibst eindeutige Fragen und kannst unterscheiden, was du erkennst und was du selbst abrufen kannst.</p>
-          <a class="fit-text-link" href="#aufgabe">Zur Übung</a>
+          <p class="fit-kicker" data-fit-chapter-meta></p>
+          <h1>Mit Lernkarten lernen</h1>
+          <p>Du schreibst gute Lernkarten und prüfst dich damit selbst.</p>
+          <a class="fit-text-link" data-fit-active-block href="#beispiel">Zum aktuellen Block</a>
         </div>
-        <img class="fit-chapter-photo" src="../assets/fit-karten.webp" alt="Eine Hand dreht eine Lernkarte am Schreibtisch um." width="999" height="666">
+        <img class="fit-chapter-photo" src="../assets/fit-karten.webp" alt="Eine Hand dreht eine Lernkarte am Schreibtisch um." width="999" height="666" fetchpriority="high">
       </header>
       <div class="fit-chapter-layout">
-        <div>
-          <section class="fit-panel" id="beispiel">
-            <h2>Schau dir das Beispiel an</h2>
-            <p>Emir kennt die Begriffe im Heft, stockt aber ohne Vorlage. Auf die Vorderseite einer Karte schreibt er „Wann ist ein Angebot befristet?“ und auf die Rückseite „Wenn es nur bis zu einem bestimmten Zeitpunkt gilt.“ Er verdeckt die Rückseite, bevor er antwortet.</p>
-            <p>Emir markiert eine Karte, wenn er Hilfe braucht. Am nächsten Tag versucht er sie erneut. Eine Karte, die er sicher erklären kann, wiederholt er erst einige Tage später.</p>
+        <div class="fit-blocks">
+          <div class="fit-block-progress" data-fit-block-progress role="status"></div>
+          <section class="fit-panel fit-block" id="beispiel" data-fit-block hidden aria-labelledby="block-lese">
+            <p class="fit-block-label">1 · Lesen</p>
+            <h2 id="block-lese" tabindex="-1">Erst antworten, dann aufdecken</h2>
+            <p>Auf der Vorderseite steht genau eine Frage. Auf der Rückseite steht eine kurze Antwort. Decke die Rückseite ab und sag erst, was du weißt.</p>
+            <p>Emir fragt: „Wie vergleiche ich zwei Packungen mit verschiedenen Größen?“ Seine Antwort: „Ich vergleiche den Preis pro gleicher Menge, zum Beispiel pro 100 Gramm.“</p>
+            <p class="fit-tip">Wenn eine Karte noch schwer ist, markiere sie. Übe sie am nächsten Tag noch einmal.</p>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe das Beispiel gelesen und verstanden.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
           </section>
-          <section class="fit-panel" id="aufgabe">
-            <h2>Jetzt bist du dran</h2>
-            <p>Baue eine Karte zu „Grundpreis“. Formuliere eine Frage, mit der man zwei unterschiedlich große Packungen vergleichen kann. Beantworte sie, bevor du den Hinweis öffnest.</p>
-            <details><summary>Hinweis anzeigen</summary><p>Beide Preise brauchen dieselbe Bezugsmenge, zum Beispiel 100 g.</p></details>
-            <details><summary>Mit der Lösung vergleichen</summary><p>Vorderseite „Wie vergleiche ich die Preise einer 200-g- und einer 500-g-Packung?“ Rückseite „Ich vergleiche den Preis pro gleicher Menge, zum Beispiel pro 100 g.“</p></details>
-            <h3>Übertrage es auf deinen Fachstoff</h3>
-            <p>Erstelle drei Karten zu deinem Thema aus Kapitel 1. Ruf die Antworten ohne Vorlage ab, markiere einen unsicheren Punkt und plane eine Wiederholung.</p>
-            <p><a href="../lernen.html#methoden">Weitere Lernmethoden vergleichen</a></p>
+          <section class="fit-panel fit-block" id="aufgabe" data-fit-block hidden aria-labelledby="block-spiel">
+            <p class="fit-block-label">2 · Üben</p>
+            <h2 id="block-spiel" tabindex="-1">Karten in die richtige Reihenfolge bringen</h2>
+            <p>Tippe auf die Karten in der Reihenfolge, in der du dich mit einer Lernkarte prüfst.</p>
+            <div class="fit-game" data-fit-game data-hint="Lies die Frage. Antworte ohne Hilfe. Erst danach deckst du die Lösung auf.">
+              <ol class="fit-game-slots">
+                <li><span>Zuerst:</span> <span class="fit-game-gap" data-game-slot="1">Noch leer</span></li>
+                <li><span>Dann:</span> <span class="fit-game-gap" data-game-slot="2">Noch leer</span></li>
+                <li><span>Zum Schluss:</span> <span class="fit-game-gap" data-game-slot="0">Noch leer</span></li>
+              </ol>
+              <div class="fit-game-bank" role="group" aria-label="Karten zur Auswahl">
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="0">Antwort aufdecken und vergleichen</button>
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="1">Frage lesen</button>
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="2">Aus dem Kopf antworten</button>
+              </div>
+              <div class="fit-inline-actions">
+                <button type="button" class="fit-secondary" data-game-undo disabled>Letzte Karte zurück</button>
+                <button type="button" class="fit-secondary" data-game-check disabled>Übung prüfen</button>
+              </div>
+              <p class="fit-game-feedback" role="status" data-game-feedback></p>
+            </div>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe die Übung gelöst und kann sie erklären.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
           </section>
-          <section class="fit-panel fit-check" id="kapitelcheck">
-            <h2>Kapitelcheck</h2>
-            <p>Prüfe dein Verständnis. Bei einer falschen Antwort bekommst du einen Hinweis und kannst es erneut versuchen.</p>
+          <section class="fit-panel fit-block" id="transfer" data-fit-block hidden aria-labelledby="block-transfer">
+            <p class="fit-block-label">3 · Selbst anwenden</p>
+            <h2 id="block-transfer" tabindex="-1">Schreib drei eigene Karten</h2>
+            <p>Nimm das Thema aus Kapitel 1. Schreib drei kurze Fragen und Antworten ins Heft oder auf Papier. Decke die Antworten ab und prüfe dich. Markiere eine schwierige Karte und plane ihre Wiederholung.</p>
+            <div class="fit-sketch" data-fit-sketch>
+              <p id="skizzenauftrag">Skizziere die Vorder- und Rückseite einer deiner Karten oder notiere eine Frage mit kurzer Antwort.</p>
+              <canvas width="840" height="320" aria-label="Skizzenfeld für Stift und Finger" aria-describedby="skizzenauftrag">Nutze für deine Skizze dein Heft.</canvas>
+              <div class="fit-inline-actions">
+                <button type="button" class="fit-secondary" data-sketch-undo disabled>Strich zurück</button>
+                <button type="button" class="fit-secondary" data-sketch-clear disabled>Skizze löschen</button>
+              </div>
+              <p class="fit-sketch-note">Die Skizze bleibt in diesem Browser.</p>
+              <p class="fit-sketch-feedback" role="status" data-sketch-feedback></p>
+            </div>
+            <p><a href="../lernen.html#methoden">Weitere Lernmethoden</a></p>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe die Aufgabe auf mein Thema angewendet.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
+          </section>
+          <section class="fit-panel fit-block fit-check" id="kapitelcheck" data-fit-block hidden aria-labelledby="block-check">
+            <p class="fit-block-label">4 · Abschluss</p>
+            <h2 id="block-check" tabindex="-1">Kapitelcheck</h2>
+            <p>Tippe bei jeder Frage auf eine Antwort. Mit drei richtigen Antworten schließt du das Kapitel ab. Bei einem Fehler bekommst du einen Hinweis und kannst es noch einmal versuchen.</p>
             <form data-fit-check novalidate>
-              <label class="fit-confirm"><input type="checkbox" name="geuebt"><span>Ich habe drei Karten ausprobiert und einen Termin für die Wiederholung gesetzt.</span></label>
-            <fieldset data-answer="1" data-feedback="Das Abrufen zeigt, was du ohne Hilfe kannst. Beim bloßen Wiedererkennen merkst du das oft nicht.">
-              <legend>1. Was kommt zuerst, wenn du eine Lernkarte übst?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="0"><span>Die Antwort lesen und nicken.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="1"><span>Die Antwort aus dem Kopf formulieren und dann aufdecken.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="2"><span>Die Karte ganz nach hinten legen.</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
-            <fieldset data-answer="2" data-feedback="Eine konkrete Frage lässt sich kurz beantworten und eindeutig prüfen.">
-              <legend>2. Welche Frage passt am besten auf eine einzelne Karte?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="0"><span>Was muss ich über Wirtschaft wissen?</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="1"><span>Was steht alles auf Seite 10?</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="2"><span>Warum vergleiche ich den Grundpreis pro gleicher Menge?</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
-            <fieldset data-answer="0" data-feedback="Die Karte kommt mit etwas Abstand erneut dran. So prüfst du, ob du sie ohne Hinweis beantworten kannst.">
-              <legend>3. Was machst du mit einer Karte, die nur mit einem Hinweis geklappt hat?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="0"><span>Ich markiere sie und rufe sie zu einem späteren Termin erneut ab.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="1"><span>Ich entferne sie, weil die Antwort bekannt aussieht.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="2"><span>Ich lese ihre Rückseite sofort fünfmal am Stück.</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
+              <fieldset data-answer="1" data-feedback="So merkst du, was du ohne Hilfe kannst.">
+                <legend>1. Wann deckst du die Antwort auf?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="0"><span>Bevor ich die Frage lese.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="1"><span>Nachdem ich aus dem Kopf geantwortet habe.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="2"><span>Während ich die Frage lese.</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
+              <fieldset data-answer="2" data-feedback="Eine einzelne, klare Frage lässt sich leicht prüfen.">
+                <legend>2. Welche Frage passt auf eine Lernkarte?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="0"><span>Was muss ich über Wirtschaft wissen?</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="1"><span>Was steht alles auf Seite 10?</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="2"><span>Was bedeutet Rabatt?</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
+              <fieldset data-answer="0" data-feedback="Teste dich nach einer Pause erneut.">
+                <legend>3. Was tust du mit einer schwierigen Karte?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="0"><span>Ich markiere sie und übe sie später noch einmal.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="1"><span>Ich lege sie weg und übe sie nie wieder.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="2"><span>Ich lese die Antwort sofort fünfmal.</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
               <button class="fit-primary" type="submit">Antworten prüfen</button>
               <p class="fit-check-result" data-fit-result role="status" tabindex="-1"></p>
               <a class="fit-primary" data-fit-next hidden href="../index.html#lernweg">Zur Kapitelübersicht</a>
             </form>
           </section>
         </div>
-        <aside class="fit-chapter-aside" aria-label="In diesem Kapitel">
+        <aside class="fit-chapter-aside" aria-label="Blöcke in diesem Kapitel">
           <h2>In diesem Kapitel</h2>
-          <a href="#beispiel">Beispiel ansehen</a>
-          <a href="#aufgabe">Selbst ausprobieren</a>
-          <a href="#kapitelcheck">Verständnis prüfen</a>
-          <p data-fit-chapter-status></p>
+          <ol data-fit-block-map>
+            <li>Lesen</li>
+            <li>Üben</li>
+            <li>Selbst anwenden</li>
+            <li>Abschluss</li>
+          </ol>
         </aside>
       </div>
     </article>
   </main>
-  <footer class="fit-footer fit-width"><a href="../index.html">FiT · Fit im Team</a><span>Ein Lernpfad für die Berufsfachschule Wirtschaft</span></footer>
+  <footer class="fit-footer fit-width"><button type="button" class="fit-version-button" data-fit-versions>Version 1.1.0</button><a href="https://jakobsawazki.github.io/sawazki-electronics/">Designed by Sawazki Electronics</a></footer>
 </body>
 </html>

@@ -12,6 +12,11 @@ const disk = storage();
 const first = fit.createStore(disk);
 const second = fit.createStore(disk);
 const [start, cards, plan] = fit.chapters;
+function finishPractice(store, id) {
+  for (let index = 0; index < fit.practiceBlocks; index++) {
+    assert.equal(store.finishBlock(id, index), true);
+  }
+}
 assert.equal(fit.chapterStatus(first.profile, start.id), 'ready');
 assert.equal(fit.chapterStatus(first.profile, cards.id), 'locked');
 assert.equal(first.complete(cards.id), false);
@@ -20,7 +25,27 @@ assert.equal(first.profile.started, null);
 assert.equal(first.signIn(' js ', '2BfW 1'), 'ok');
 first.start(start.id);
 assert.equal(second.profile.started, start.id);
+assert.equal(first.complete(start.id), false);
+assert.equal(first.finishBlock(start.id, 1), false);
+assert.equal(first.finishBlock(cards.id, 0), false);
+assert.equal(first.finishBlock(start.id, -1), false);
+assert.equal(first.finishBlock(start.id, 0), true);
+assert.equal(first.finishBlock(start.id, 0), false);
+assert.equal(fit.blockProgress(second.profile, start.id), 1);
+const midway = fit.exportProgress(second.profile);
+assert.equal(fit.importProgress(midway).blocks, 1);
+const restored = fit.createStore(storage());
+assert.equal(restored.restore(midway), 'ok');
+assert.equal(restored.finishBlock(start.id, 2), false);
+assert.equal(restored.finishBlock(start.id, 1), true);
+assert.equal(restored.restore(midway), 'ok');
+assert.equal(restored.profile.blocks, 2);
+assert.equal(first.finishBlock(start.id, 1), true);
+assert.equal(first.finishBlock(start.id, 2), true);
+assert.equal(first.finishBlock(start.id, 3), false);
 assert.equal(first.complete(start.id), true);
+assert.equal(fit.blockProgress(second.profile, start.id), 4);
+assert.equal(second.profile.blocks, 0);
 assert.equal(second.complete(start.id), false);
 assert.equal(second.profile.alias, 'JS');
 assert.equal(second.profile.schoolClass, '2BFW1');
@@ -28,6 +53,16 @@ assert.equal(fit.chapterStatus(second.profile, cards.id), 'ready');
 assert.equal(fit.chapterStatus(second.profile, plan.id), 'locked');
 const backup = fit.exportProgress(first.profile);
 assert.deepEqual(fit.importProgress(backup), first.profile);
+const oldBackup = JSON.parse(backup);
+delete oldBackup.profile.blocks;
+assert.equal(fit.importProgress(JSON.stringify(oldBackup)).blocks, 0);
+const legacyStore = fit.createStore({
+  getItem: () => JSON.stringify({ version: 1, active: 'JS@2BFW1', profiles: { 'JS@2BFW1': oldBackup.profile } })
+});
+assert.deepEqual(legacyStore.profile.completed, [start.id]);
+assert.equal(legacyStore.profile.blocks, 0);
+assert.equal(fit.importProgress(JSON.stringify({ ...oldBackup, profile: { ...oldBackup.profile, blocks: 4 } })), null);
+assert.equal(fit.importProgress(JSON.stringify({ ...oldBackup, profile: { ...oldBackup.profile, blocks: 1 } })), null);
 assert.equal(fit.importProgress('{"format":"FiT-Lernfortschritt","version":1,"profile":{"alias":"AB","schoolClass":"A","completed":["lernkarten"]}}'), null);
 assert.equal(fit.importProgress(' '.repeat(fit.maxFileSize + 1)), null);
 
@@ -46,6 +81,8 @@ for (const chapter of fit.chapters.slice(1)) {
   assert.match(page, /data-fit-check/);
   second.start(chapter.id);
   assert.equal(fit.chapterStatus(second.profile, chapter.id), 'started');
+  assert.equal(second.complete(chapter.id), false);
+  finishPractice(second, chapter.id);
   assert.equal(second.complete(chapter.id), true);
 }
 assert.equal(fit.currentChapter(second.profile), null);
@@ -62,7 +99,8 @@ const blockedStorage = fit.createStore({
 });
 assert.equal(blockedStorage.signIn('AB', '2BfW2'), 'ok');
 assert.equal(blockedStorage.durable, false);
+finishPractice(blockedStorage, start.id);
 assert.equal(blockedStorage.complete(start.id), true);
 assert.equal(blockedStorage.profile.completed[0], start.id);
 assert.equal(fit.normalizeIdentity('<script>', 'x'), null);
-console.log('OK: Reihenfolge, Wiederaufnahme, getrennte Profile, JSON-Sicherung und Laden, ungültige Daten und Speicherausfall.');
+console.log('OK: Block- und Kapitelsperren, Wiederaufnahme, alte und neue JSON-Sicherungen, Profiltrennung und Speicherausfall.');

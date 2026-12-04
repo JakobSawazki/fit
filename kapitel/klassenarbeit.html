@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Für eine Klassenarbeit üben · FiT</title>
-  <meta name="description" content="Du setzt Prioritäten, übst ohne Vorlage und passt den Plan anhand deiner Fehler an.">
-  <link rel="stylesheet" href="../assets/fit.css">
-  <script defer src="../assets/fortschritt.js"></script>
-  <script defer src="../assets/fit-ui.js"></script>
+  <meta name="description" content="Du machst einen kurzen Lernplan und übst mit Aufgaben ohne Vorlage.">
+  <link rel="stylesheet" href="../assets/fit.css?v=1.1.0">
+  <script defer src="../assets/fortschritt.js?v=1.1.0"></script>
+  <script defer src="../assets/skizze.js"></script>
+  <script defer src="../assets/lernblock.js"></script>
+  <script defer src="../assets/fit-ui.js?v=1.1.0"></script>
 </head>
 <body class="fit-page" data-fit-chapter="klassenarbeit">
   <a class="fit-skip" href="#inhalt">Zum Inhalt springen</a>
@@ -21,73 +23,120 @@
       <a class="fit-primary" data-fit-continue href="../index.html#lernweg">Zum Lernpfad</a>
     </section>
     <article data-fit-lesson hidden>
-      <header class="fit-chapter-head">
+      <header class="fit-chapter-head has-photo">
         <div>
-          <p class="fit-kicker">Kapitel 6 von 7 · ca. 22 Min.</p>
+          <p class="fit-kicker" data-fit-chapter-meta></p>
           <h1>Für eine Klassenarbeit üben</h1>
-          <p>Du setzt Prioritäten, übst ohne Vorlage und passt den Plan anhand deiner Fehler an.</p>
-          <a class="fit-text-link" href="#aufgabe">Zur Übung</a>
+          <p>Du machst einen kurzen Lernplan und übst mit Aufgaben ohne Vorlage.</p>
+          <a class="fit-text-link" data-fit-active-block href="#beispiel">Zum aktuellen Block</a>
         </div>
-
+        <img class="fit-chapter-photo" src="../assets/fit-klassenarbeit.webp" alt="Eine Hand löst eine Probeaufgabe neben Heften und Lernkarten." width="999" height="666" fetchpriority="high">
       </header>
       <div class="fit-chapter-layout">
-        <div>
-          <section class="fit-panel" id="beispiel">
-            <h2>Schau dir das Beispiel an</h2>
-            <p>In fünf Tagen schreibt Luca Wirtschaft. Von zehn Themen kann er drei sicher. Zwei fallen ihm schwer. Er bearbeitet die schwierigen Themen früh, nutzt kurze Abrufe an Folgetagen und plant am Schluss einen Probetest mit gemischten Aufgaben ein.</p>
-            <p>Am Montag rechnet Luca Rabattaufgaben ohne Hilfe. Er verwechselt Ersparnis und Endpreis und schreibt einen kurzen Fehlerhinweis. Am Dienstag versucht er eine ähnliche Rechnung mit anderen Zahlen.</p>
+        <div class="fit-blocks">
+          <div class="fit-block-progress" data-fit-block-progress role="status"></div>
+          <section class="fit-panel fit-block" id="beispiel" data-fit-block hidden aria-labelledby="block-lese">
+            <p class="fit-block-label">1 · Lesen</p>
+            <h2 id="block-lese" tabindex="-1">Übe früh, was dir schwerfällt</h2>
+            <p>Luca schreibt am Freitag eine Arbeit in Wirtschaft. Am Dienstag übt er das Thema, das ihm am schwersten fällt. Am Mittwoch prüft er es noch einmal ohne Heft.</p>
+            <p>Am Donnerstag löst er mehrere Probeaufgaben ohne Hilfe. Erst danach vergleicht er seine Lösungen. Bei einem Fehler schreibt er auf, was er beim nächsten Versuch anders machen will.</p>
+            <p class="fit-tip">Kennst du eine Lösung nur vom Lesen oder kannst du sie selbst erklären? Eine Probe ohne Vorlage zeigt dir den Unterschied.</p>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe das Beispiel gelesen und verstanden.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
           </section>
-          <section class="fit-panel" id="aufgabe">
-            <h2>Jetzt bist du dran</h2>
-            <p>Erstelle für drei Themen einen dreitägigen Plan. Eines kannst du sicher, bei einem stockst du und eines ist noch neu. Notiere für den letzten Tag eine kurze Probeaufgabe ohne Unterlagen.</p>
-            <details><summary>Hinweis anzeigen</summary><p>Plane schwierige Themen früh. Beginne ab dem zweiten Tag mit einem kurzen Abruf aus der vorherigen Einheit.</p></details>
-            <details><summary>Mit der Lösung vergleichen</summary><p>Zum Beispiel Tag 1 schwieriges Thema bearbeiten, Tag 2 Schwieriges abrufen und das neue Thema üben, Tag 3 alle drei Themen im Probetest mischen und Korrekturen markieren.</p></details>
-            <h3>Übertrage es auf deinen Fachstoff</h3>
-            <p>Nutze für eine echte anstehende Aufgabe einen Abruf, eine Anwendungsaufgabe und einen erneuten Versuch zu deinem häufigsten Fehler.</p>
-            <p><a href="../lernen.html#klassenarbeit">Lernplan für deine verbleibende Zeit</a></p>
+          <section class="fit-panel fit-block" id="aufgabe" data-fit-block hidden aria-labelledby="block-spiel">
+            <p class="fit-block-label">2 · Üben</p>
+            <h2 id="block-spiel" tabindex="-1">Plane drei Lerntage</h2>
+            <p>Am Freitag ist die Arbeit. Tippe auf die Karten für Dienstag, Mittwoch und Donnerstag.</p>
+            <div class="fit-game" data-fit-game data-hint="Plane das Schwierige früh. Wiederhole es mit Abstand und mach am Ende einen kurzen Probetest.">
+              <ol class="fit-game-slots">
+                <li><span>Dienstag:</span> <span class="fit-game-gap" data-game-slot="1">Noch leer</span></li>
+                <li><span>Mittwoch:</span> <span class="fit-game-gap" data-game-slot="3">Noch leer</span></li>
+                <li><span>Donnerstag:</span> <span class="fit-game-gap" data-game-slot="0">Noch leer</span></li>
+              </ol>
+              <div class="fit-game-bank" role="group" aria-label="Karten zur Auswahl">
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="0">Gemischten Probetest machen</button>
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="1">Schwieriges Thema üben</button>
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="2">Alle Antworten auswendig abschreiben</button>
+                <button type="button" class="fit-secondary fit-game-card" data-game-choice="3">Schwieriges Thema ohne Vorlage erneut prüfen</button>
+              </div>
+              <div class="fit-inline-actions">
+                <button type="button" class="fit-secondary" data-game-undo disabled>Letzte Karte zurück</button>
+                <button type="button" class="fit-secondary" data-game-check disabled>Übung prüfen</button>
+              </div>
+              <p class="fit-game-feedback" role="status" data-game-feedback></p>
+            </div>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe die Übung gelöst und kann sie erklären.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
           </section>
-          <section class="fit-panel fit-check" id="kapitelcheck">
-            <h2>Kapitelcheck</h2>
-            <p>Prüfe dein Verständnis. Bei einer falschen Antwort bekommst du einen Hinweis und kannst es erneut versuchen.</p>
+          <section class="fit-panel fit-block" id="transfer" data-fit-block hidden aria-labelledby="block-transfer">
+            <p class="fit-block-label">3 · Selbst anwenden</p>
+            <h2 id="block-transfer" tabindex="-1">Mach eine echte Probe</h2>
+            <p>Wähle eine Aufgabe für eine anstehende Arbeit. Löse sie ohne Heft. Vergleiche danach deine Antwort. Wenn du einen Fehler findest, übe eine ähnliche Aufgabe mit anderen Zahlen oder Begriffen.</p>
+            <div class="fit-sketch" data-fit-sketch>
+              <p id="skizzenauftrag">Skizziere drei Lerntage. Schreib dazu, wann du eine Aufgabe ohne Vorlage prüfst.</p>
+              <canvas width="840" height="320" aria-label="Skizzenfeld für Stift und Finger" aria-describedby="skizzenauftrag">Nutze für deine Skizze dein Heft.</canvas>
+              <div class="fit-inline-actions">
+                <button type="button" class="fit-secondary" data-sketch-undo disabled>Strich zurück</button>
+                <button type="button" class="fit-secondary" data-sketch-clear disabled>Skizze löschen</button>
+              </div>
+              <p class="fit-sketch-note">Die Skizze bleibt in diesem Browser.</p>
+              <p class="fit-sketch-feedback" role="status" data-sketch-feedback></p>
+            </div>
+            <p><a href="../lernen.html#klassenarbeit">Lernplan für eine Klassenarbeit</a></p>
+            <div class="fit-block-actions">
+              <label class="fit-confirm"><input type="checkbox" data-block-confirm><span>Ich habe die Aufgabe auf mein Thema angewendet.</span></label>
+              <button type="button" class="fit-primary" data-block-next disabled>Nächsten Block öffnen</button>
+            </div>
+          </section>
+          <section class="fit-panel fit-block fit-check" id="kapitelcheck" data-fit-block hidden aria-labelledby="block-check">
+            <p class="fit-block-label">4 · Abschluss</p>
+            <h2 id="block-check" tabindex="-1">Kapitelcheck</h2>
+            <p>Tippe bei jeder Frage auf eine Antwort. Mit drei richtigen Antworten schließt du das Kapitel ab. Bei einem Fehler bekommst du einen Hinweis und kannst es noch einmal versuchen.</p>
             <form data-fit-check novalidate>
-              <label class="fit-confirm"><input type="checkbox" name="geuebt"><span>Ich habe einen Lernplan mit Probeaufgabe erstellt und einen Fehler mit einer ähnlichen Aufgabe überprüft.</span></label>
-            <fieldset data-answer="1" data-feedback="So bleibt Zeit, Fehler zu verstehen und das Thema nach Abstand erneut zu testen.">
-              <legend>1. Was planst du sinnvollerweise zuerst ein?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="0"><span>Nur Themen, die sich bereits leicht anfühlen.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="1"><span>Ein schwieriges Thema früh genug für eine Wiederholung.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-1" value="2"><span>Alle schweren Themen am letzten Abend.</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
-            <fieldset data-answer="2" data-feedback="Ohne Vorlage erhältst du ein brauchbares Bild deiner selbstständigen Leistung.">
-              <legend>2. Wann zeigt ein Probetest am besten, was du schon kannst?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="0"><span>Wenn du jeden Schritt direkt in der Lösung nachsiehst.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="1"><span>Wenn du die Aufgaben nur durchliest.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-2" value="2"><span>Wenn du selbst löst und die Antworten danach vergleichst.</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
-            <fieldset data-answer="0" data-feedback="Du überprüfst damit, ob die Strategie auch in einer neuen Aufgabe funktioniert.">
-              <legend>3. Du machst im Probetest denselben Fehler wie gestern. Was ist der nächste Lernschritt?</legend>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="0"><span>Erkläre die Fehlerursache und bearbeite später eine ähnliche Aufgabe mit anderen Zahlen.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="1"><span>Lies das ganze Kapitel von vorne bis hinten ohne Unterbrechung.</span></label>
-              <label class="fit-choice"><input type="radio" name="frage-3" value="2"><span>Merk dir nur die richtige Zahl der alten Aufgabe.</span></label>
-              <p class="fit-question-feedback" aria-live="polite"></p>
-            </fieldset>
+              <fieldset data-answer="1" data-feedback="So bleibt Zeit für einen zweiten Versuch.">
+                <legend>1. Welches Thema übst du sinnvollerweise zuerst?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="0"><span>Nur Themen, die ich schon gut kann.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="1"><span>Ein schwieriges Thema, das ich später wiederholen kann.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-1" value="2"><span>Alle schwierigen Themen am letzten Abend.</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
+              <fieldset data-answer="2" data-feedback="Eine Probe ohne Vorlage zeigt dein eigenes Können.">
+                <legend>2. Wann zeigt ein Probetest am besten, was du kannst?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="0"><span>Wenn ich jede Lösung direkt nachlese.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="1"><span>Wenn ich die Aufgaben nur anschaue.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-2" value="2"><span>Wenn ich selbst löse und erst danach vergleiche.</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
+              <fieldset data-answer="0" data-feedback="Ein ähnlicher Fall zeigt, ob du den Schritt verstanden hast.">
+                <legend>3. Du machst denselben Fehler noch einmal. Was hilft?</legend>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="0"><span>Ich suche die Ursache und übe eine ähnliche Aufgabe.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="1"><span>Ich lese alles noch einmal, ohne zu üben.</span></label>
+                <label class="fit-choice"><input type="radio" name="frage-3" value="2"><span>Ich merke mir nur die Zahl aus der Lösung.</span></label>
+                <p class="fit-question-feedback" aria-live="polite"></p>
+              </fieldset>
               <button class="fit-primary" type="submit">Antworten prüfen</button>
               <p class="fit-check-result" data-fit-result role="status" tabindex="-1"></p>
               <a class="fit-primary" data-fit-next hidden href="../index.html#lernweg">Zur Kapitelübersicht</a>
             </form>
           </section>
         </div>
-        <aside class="fit-chapter-aside" aria-label="In diesem Kapitel">
+        <aside class="fit-chapter-aside" aria-label="Blöcke in diesem Kapitel">
           <h2>In diesem Kapitel</h2>
-          <a href="#beispiel">Beispiel ansehen</a>
-          <a href="#aufgabe">Selbst ausprobieren</a>
-          <a href="#kapitelcheck">Verständnis prüfen</a>
-          <p data-fit-chapter-status></p>
+          <ol data-fit-block-map>
+            <li>Lesen</li>
+            <li>Üben</li>
+            <li>Selbst anwenden</li>
+            <li>Abschluss</li>
+          </ol>
         </aside>
       </div>
     </article>
   </main>
-  <footer class="fit-footer fit-width"><a href="../index.html">FiT · Fit im Team</a><span>Ein Lernpfad für die Berufsfachschule Wirtschaft</span></footer>
+  <footer class="fit-footer fit-width"><button type="button" class="fit-version-button" data-fit-versions>Version 1.1.0</button><a href="https://jakobsawazki.github.io/sawazki-electronics/">Designed by Sawazki Electronics</a></footer>
 </body>
 </html>

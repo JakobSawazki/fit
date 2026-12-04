@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fit im Team · FiT</title>
   <meta name="description" content="Lernpfad für die Berufsfachschule Wirtschaft mit Übungen, Kapitelchecks und lokalem Fortschritt.">
-  <link rel="stylesheet" href="assets/fit.css">
-  <script defer src="assets/fortschritt.js"></script>
-  <script defer src="assets/fit-ui.js"></script>
+  <link rel="stylesheet" href="assets/fit.css?v=1.1.0">
+  <script defer src="assets/fortschritt.js?v=1.1.0"></script>
+  <script defer src="assets/fit-ui.js?v=1.1.0"></script>
 </head>
 <body class="fit-page" data-fit-home>
   <a class="fit-skip" href="#inhalt">Zum Inhalt springen</a>
@@ -17,16 +17,17 @@
       <div class="fit-hero-copy">
         <p class="fit-kicker">Fit im Team</p>
         <h1 id="fit-title">Lernen, das<br>dir hilft.</h1>
-        <p>Finde einen guten Anfang, probiere Lernmethoden an echten Aufgaben aus und merke selbst, was du schon kannst.</p>
+        <p>Fang mit einer kleinen Aufgabe an. Übe Schritt für Schritt und sieh, was du schon kannst.</p>
         <a class="fit-primary" data-fit-continue href="kapitel/start.html">Erstes Kapitel starten</a>
       </div>
       <img class="fit-hero-photo" src="assets/fit-hero.webp" alt="Zwei Lernende arbeiten gemeinsam mit Heften und Lernkarten." width="1200" height="800" fetchpriority="high">
     </section>
     <section class="fit-overview" id="lernweg" aria-labelledby="weg">
       <div class="fit-section-head">
-        <div><h2 id="weg">Dein Lernpfad</h2><p>Arbeite die Kapitel der Reihe nach durch. Jeder bestandene Check schaltet das nächste Kapitel frei.</p></div>
+        <div><h2 id="weg">Dein Lernpfad</h2><p>Jedes Kapitel hat vier Blöcke. Nach dem Abschlusscheck öffnet sich das nächste Kapitel.</p></div>
         <div class="fit-summary" data-fit-summary></div>
       </div>
+      <ol class="fit-home-steps" aria-label="Die vier Blöcke jedes Kapitels"><li>Lesen</li><li>Üben</li><li>Selbst anwenden</li><li>Abschluss</li></ol>
       <noscript><p>Für den Lernpfad mit Kapitelchecks und Fortschritt muss JavaScript im Browser aktiv sein.</p></noscript>
       <ol class="fit-course" data-fit-course></ol>
     </section>
@@ -39,6 +40,6 @@
       </div>
     </section>
   </main>
-  <footer class="fit-footer fit-width"><a href="index.html">FiT · Fit im Team</a><span>Ein Lernpfad für die Berufsfachschule Wirtschaft</span></footer>
+  <footer class="fit-footer fit-width"><button type="button" class="fit-version-button" data-fit-versions>Version 1.1.0</button><a href="https://jakobsawazki.github.io/sawazki-electronics/">Designed by Sawazki Electronics</a></footer>
 </body>
 </html>

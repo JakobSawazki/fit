@@ -13,6 +13,12 @@ class Page(HTMLParser):
         self.chapter = None
         self.questions = 0
         self.proof = 0
+        self.blocks = []
+        self.photos = []
+        self.sketches = 0
+        self.games = 0
+        self.versions = 0
+        self.brand_links = 0
         self.lesson = 0
         source = path.read_text(encoding='utf-8')
         assert 'sharepoint.com' not in source.lower()
@@ -25,13 +31,26 @@ class Page(HTMLParser):
             self.ids.add(a['id'])
         if tag == 'img':
             assert 'alt' in a and a.get('width') and a.get('height'), (self.path, a)
+            if 'fit-chapter-photo' in a.get('class', ''):
+                self.photos.append(a['src'])
         if tag == 'body':
             self.chapter = a.get('data-fit-chapter')
         if self.chapter and tag == 'fieldset' and 'data-answer' in a:
             self.questions += 1
             assert a['data-answer'] in {'0', '1', '2'} and a.get('data-feedback')
-        if tag == 'input' and a.get('name') == 'geuebt':
+        if 'data-block-confirm' in a:
             self.proof += 1
+        if 'data-fit-block' in a:
+            assert 'hidden' in a
+            self.blocks.append(a['id'])
+        if 'data-fit-game' in a:
+            self.games += 1
+        if tag == 'canvas' and a.get('aria-label'):
+            self.sketches += 1
+        if 'data-fit-versions' in a:
+            self.versions += 1
+        if tag == 'a' and a.get('href') == 'https://jakobsawazki.github.io/sawazki-electronics/':
+            self.brand_links += 1
         if 'data-fit-lesson' in a:
             assert 'hidden' in a
             self.lesson += 1
@@ -51,7 +70,10 @@ assert set(pages) == {
                  *(f'kapitel/{id}.html' for id in chapter_ids))
 }
 for path, page in pages.items():
+    assert page.versions == 1 and page.brand_links == 1
     for ref in page.refs:
+        if ref == 'https://jakobsawazki.github.io/sawazki-electronics/':
+            continue
         ref = urlsplit(ref)
         assert not ref.netloc and not ref.scheme and not ref.path.startswith('/')
         target = (path.parent / unquote(ref.path)).resolve() if ref.path else path
@@ -60,17 +82,22 @@ for path, page in pages.items():
             assert target in pages and unquote(ref.fragment) in pages[target].ids, (target, ref.fragment)
     if path.parent.name == 'kapitel':
         assert page.chapter == path.stem
-        assert page.questions == 3 and page.proof == 1 and page.lesson == 1
-        assert {'beispiel', 'aufgabe', 'kapitelcheck'} <= page.ids
+        assert page.questions == 3 and page.proof == 3 and page.lesson == 1
+        assert page.blocks == ['beispiel', 'aufgabe', 'transfer', 'kapitelcheck']
+        assert len(page.photos) == page.sketches == page.games == 1
 
 assert {'weg', 'lernweg', 'material'} <= pages[root / 'index.html'].ids
 assert {'jetzt', 'methoden', 'faecher', 'englisch', 'mathe', 'wirtschaft', 'text', 'klassenarbeit',
         'lernzettel', 'plan-woche', 'plan-fuenf', 'plan-drei', 'plan-morgen', 'routine',
         'fuenf-tage', 'eigenes-blatt'} <= pages[root / 'lernen.html'].ids
 assert {'lernen.html', 'arbeitsvorlagen.html', 'selbstcheck.html'} <= set(pages[root / 'index.html'].refs)
-for name in ('fit-hero.webp', 'fit-karten.webp', 'fit-plan.webp'):
+chapter_photos = {photo for page in pages.values() for photo in page.photos}
+assert len(chapter_photos) == len(chapter_ids)
+for name in {'fit-hero.webp', *(Path(photo).name for photo in chapter_photos)}:
     assert (root / 'assets' / name).stat().st_size < 200_000
+assert (root / 'assets' / 'atkinson-next.ttf').is_file()
+assert 'SIL OPEN FONT LICENSE' in (root / 'assets' / 'atkinson-ofl.txt').read_text(encoding='utf-8')
 script = '\n'.join(p.read_text(encoding='utf-8') for p in (root / 'assets').glob('*.js'))
 assert all(x not in script for x in ('fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket'))
 assert not any(f.suffix.lower() in {'.pdf', '.pptx', '.docx', '.one', '.onepkg'} for f in root.rglob('*'))
-print('OK: 11 Seiten, Kapitelchecks, relative Verweise, lokale Bilder, keine Schuloriginale oder Netzwerkübertragung.')
+print('OK: 11 Seiten, 7 Kapitelfotos, Blockreihenfolge, Skizzen, Versionszugang, lokale Ressourcen.')
