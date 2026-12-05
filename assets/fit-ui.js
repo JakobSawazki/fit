@@ -252,6 +252,10 @@
       <p class="fit-small">Die Erfahrungspunkte zeigen deinen persönlichen Lernfortschritt. Die Note besprichst du mit deiner Lehrkraft.</p>
       <p data-fit-record-empty>Nach deinem ersten Kapitelabschluss erscheint hier der erste Eintrag.</p>
       <ol class="fit-profile-ledger" data-fit-ledger hidden></ol>
+      <div class="fit-dialog-actions fit-profile-files">
+        <button class="fit-secondary" type="button" data-fit-record-save>Lernnachweis als Text speichern</button>
+      </div>
+      <p class="fit-small" data-fit-record-status role="status"></p>
     </details>
     <details class="fit-profile-details" data-fit-account>
       <summary data-fit-account-label>Kürzel und Klasse eingeben</summary>
@@ -280,6 +284,7 @@
   const profileError = dialog.querySelector('[data-fit-profile-error]');
   const account = dialog.querySelector('[data-fit-account]');
   const record = dialog.querySelector('[data-fit-record]');
+  const recordStatus = record.querySelector('[data-fit-record-status]');
   const dateFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
   const put = (selector, value) => { dialog.querySelector(selector).textContent = value; };
 
@@ -337,6 +342,7 @@
     profileError.textContent = '';
     account.open = !profile.alias;
     record.open = false;
+    recordStatus.textContent = '';
     updateProfileDashboard(profile);
     dialog.showModal();
   });
@@ -370,16 +376,26 @@
     announce('Profil geöffnet.');
   });
 
-  header.querySelector('[data-fit-save]').addEventListener('click', () => {
-    const blob = new Blob([fit.exportProgress(store.profile)], { type: 'application/json' });
+  function download(blob, filename, host) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'fit-lernfortschritt.json';
-    document.body.append(link);
+    link.download = filename;
+    host.append(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  record.querySelector('[data-fit-record-save]').addEventListener('click', () => {
+    const blob = new Blob(['\uFEFF', fit.exportLearningRecord(store.profile)], { type: 'text/plain;charset=utf-8' });
+    download(blob, 'fit-lernnachweis.txt', dialog);
+    recordStatus.textContent = 'Lernnachweis zum Speichern bereitgestellt.';
+  });
+
+  header.querySelector('[data-fit-save]').addEventListener('click', () => {
+    const blob = new Blob([fit.exportProgress(store.profile)], { type: 'application/json' });
+    download(blob, 'fit-lernfortschritt.json', document.body);
     announce('Fortschrittsdatei zum Speichern bereitgestellt.');
   });
 

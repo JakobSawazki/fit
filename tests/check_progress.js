@@ -18,6 +18,10 @@ function finishPractice(store, id) {
     assert.equal(store.finishBlock(id, index), true);
   }
 }
+const blankRecord = fit.exportLearningRecord(first.profile);
+assert.match(blankRecord, /0 von 28 Lernblöcken/);
+assert.match(blankRecord, /Noch kein Kapitel abgeschlossen/);
+assert.match(blankRecord, /Als Nächstes: Anfangen und ein Ziel setzen · Lesen/);
 assert.equal(fit.chapterStatus(first.profile, start.id), 'ready');
 assert.equal(fit.chapterStatus(first.profile, cards.id), 'locked');
 assert.equal(first.complete(cards.id), false);
@@ -31,6 +35,7 @@ assert.equal(first.finishBlock(start.id, 1), false);
 assert.equal(first.finishBlock(cards.id, 0), false);
 assert.equal(first.finishBlock(start.id, -1), false);
 assert.equal(first.finishBlock(start.id, 0), true);
+assert.match(fit.exportLearningRecord(first.profile), /Als Nächstes: Anfangen und ein Ziel setzen · Üben/);
 assert.equal(first.finishBlock(start.id, 0), false);
 assert.equal(fit.blockProgress(second.profile, start.id), 1);
 assert.deepEqual(fit.learningPoints(second.profile), {
@@ -95,6 +100,13 @@ assert.equal(second.restore(JSON.stringify(earlierBackup)), 'ok');
 assert.equal(second.restore(backup), 'ok');
 assert.deepEqual(second.profile.completedAt, { [start.id]: originalDate - 1000 });
 assert.equal(fit.learningPoints(second.profile).ep, 5);
+const record = fit.exportLearningRecord(second.profile);
+assert.match(record, /4 von 28 Lernblöcken/);
+assert.match(record, /5 von 35 EP/);
+assert.match(record, /- Anfangen und ein Ziel setzen \(/);
+assert.doesNotMatch(record, /2BFW1|Notizbuch|fit-lernfortschritt/);
+assert.match(record, /Welches konkrete Beispiel bringe ich mit/);
+assert.match(fit.exportLearningRecord(fit.importProgress(JSON.stringify(oldBackup))), /- Anfangen und ein Ziel setzen\r\n/);
 
 for (const chapter of fit.chapters.slice(1)) {
   assert.equal(fit.currentChapter(second.profile).id, chapter.id);
@@ -107,6 +119,7 @@ for (const chapter of fit.chapters.slice(1)) {
   assert.equal(second.complete(chapter.id), true);
 }
 assert.equal(fit.currentChapter(second.profile), null);
+assert.match(fit.exportLearningRecord(second.profile), /Der Lernpfad ist abgeschlossen/);
 assert.deepEqual(fit.learningPoints(second.profile), {
   done: 28, total: 28, xp: 700, level: 5, floor: 700, next: null, ep: 35, epGoal: 35
 });

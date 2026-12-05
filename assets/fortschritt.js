@@ -113,6 +113,38 @@
     };
   }
 
+  function exportLearningRecord(profile) {
+    const { done, total, xp, level, ep, epGoal } = learningPoints(profile);
+    const current = currentChapter(profile);
+    const completed = chapters.slice(0, profile.completed.length).map(chapter => {
+      const timestamp = profile.completedAt[chapter.id];
+      const date = timestamp ? new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium' }).format(timestamp) : '';
+      return '- ' + chapter.title + (date ? ' (' + date + ')' : '');
+    });
+    return [
+      'FiT · Mein Lernnachweis',
+      '',
+      done + ' von ' + total + ' Lernblöcken erledigt',
+      completed.length + ' von ' + chapters.length + ' Kapiteln abgeschlossen',
+      xp + ' Lern-XP · Level ' + level + ' · ' + ep + ' von ' + epGoal + ' EP',
+      '',
+      'Abgeschlossene Kapitel',
+      ...(completed.length ? completed : ['Noch kein Kapitel abgeschlossen.']),
+      '',
+      current ? 'Als Nächstes: ' + current.title + ' · ' + blockSteps[profile.blocks].label : 'Der Lernpfad ist abgeschlossen.',
+      '',
+      'Für das Gespräch',
+      'Was hat mir beim Lernen geholfen?',
+      '',
+      'Welches konkrete Beispiel bringe ich mit?',
+      '',
+      'Was nehme ich mir als Nächstes vor?',
+      '',
+      'Die Punkte zeigen den Lernfortschritt. Die Note besprichst du mit deiner Lehrkraft.',
+      ''
+    ].join('\r\n');
+  }
+
   function readProfile(profile) {
     if (!profile || !Array.isArray(profile.completed) || profile.completed.length > chapters.length) return null;
     const identity = profile.alias === '' && profile.schoolClass === ''
@@ -287,7 +319,7 @@
 
   const fit = { chapters, storageKey, maxFileSize, keyOf, createStore, normalizeIdentity,
     currentChapter, chapterStatus, blockProgress, blockSteps, practiceBlocks, totalBlocks,
-    exportProgress, importProgress, learningPoints, xpPerBlock, epPerChapter };
+    exportProgress, importProgress, learningPoints, exportLearningRecord, xpPerBlock, epPerChapter };
   if (typeof module !== 'undefined' && module.exports) module.exports = fit;
   else window.Fit = fit;
 })();
