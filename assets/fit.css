@@ -605,3 +605,13 @@ mark[data-fit-mark] { color: #172a22; background: var(--marker-swatch); border-r
 .fit-offline p { margin: 0 0 .6rem; }
 .fit-offline button:disabled { opacity: .7; cursor: wait; }
 @media print { .fit-offline { display: none; } }
+
+.fit-profile-context {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .3rem .85rem; margin-block: .7rem 1rem; padding: .5rem .7rem;
+  background: var(--fit-paper); border: 1px solid var(--fit-line); border-radius: .65rem;
+}
+.fit-profile-context strong { overflow-wrap: anywhere; }
+.fit-profile-context p { margin: .15rem 0 0; color: var(--fit-muted); font-size: .88rem; }
+.fit-profile-context button { min-height: 44px; }
+@media print { .fit-profile-context { display: none; } }

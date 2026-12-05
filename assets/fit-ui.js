@@ -60,6 +60,7 @@
   const course = document.querySelector('[data-fit-course]');
   const summary = document.querySelector('[data-fit-summary]');
   const resumeHint = document.querySelector('[data-fit-resume-hint]');
+  const profileContext = document.querySelector('[data-fit-profile-context]');
   let menuMode = null;
   const chapterPage = chapterId
     ? window.FitChapter.create({ fit, store, storage, chapterId, courseUrl, chapterUrl, onProgress: render })
@@ -151,6 +152,12 @@
     const accountLabel = profile.alias ? profile.alias + ' · ' + profile.schoolClass : '';
     profileButton.querySelector('span').textContent = accountLabel || 'Profil';
     profileButton.setAttribute('aria-label', accountLabel ? 'Profil öffnen: ' + accountLabel : 'Profil öffnen');
+    if (profileContext) {
+      profileContext.querySelector('strong').textContent = accountLabel ? 'Lernstand für ' + accountLabel : 'Du lernst als Gast';
+      profileContext.querySelector('p').hidden = Boolean(accountLabel);
+      profileContext.querySelector('button').textContent = accountLabel ? 'Profil wechseln' : 'Eigenes Profil öffnen';
+      profileContext.hidden = false;
+    }
     if (dialog.open) updateProfileDashboard(profile);
 
     menu.innerHTML = `<a class="fit-nav-overview" href="${courseUrl}">Kapitelübersicht</a><ol>` +
@@ -336,16 +343,20 @@
     }));
   }
 
-  profileButton.addEventListener('click', () => {
+  function openProfile(focusAccount) {
     const profile = store.profile;
     profileForm.reset();
     profileError.textContent = '';
-    account.open = !profile.alias;
+    account.open = focusAccount || !profile.alias;
     record.open = false;
     recordStatus.textContent = '';
     updateProfileDashboard(profile);
     dialog.showModal();
-  });
+    if (focusAccount) profileForm.elements.alias.focus();
+  }
+
+  profileButton.addEventListener('click', () => openProfile(false));
+  profileContext?.querySelector('button').addEventListener('click', () => openProfile(true));
   for (const action of ['save', 'load']) {
     dialog.querySelector('[data-fit-profile-file="' + action + '"]').addEventListener('click', () => {
       dialog.close();
