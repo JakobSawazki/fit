@@ -3,6 +3,7 @@
 
   const width = 1400;
   const height = 1860;
+  const gridStep = 28;
   const sizes = [4, 7, 12];
   const pens = [
     ['Schwarz', '#172a22'], ['Grün', '#146044'], ['Blau', '#174e9e'],
@@ -74,13 +75,14 @@
         </div>
         <p class="fit-notebook-hint" id="fit-notebook-hint">Schreib oder zeichne mit dem Stift. Mit dem Finger blätterst du nach unten oder oben.</p>
         <details class="fit-notebook-backup">
-          <summary>Notizbuch sichern oder laden</summary>
+          <summary>Export und Sicherung</summary>
           <div class="fit-dialog-actions">
+            <button type="button" class="fit-secondary" data-notebook-image>Seite als PNG speichern</button>
             <button type="button" class="fit-secondary" data-notebook-save>Sicherung speichern</button>
             <button type="button" class="fit-secondary" data-notebook-load>Sicherung laden</button>
             <input type="file" accept=".json,application/json" hidden aria-label="Notizbuch-Sicherung">
           </div>
-          <p>Die Datei umfasst alle beschriebenen Seiten dieses Profils. Beim Laden bleiben vorhandene Striche erhalten.</p>
+          <p>Das Bild zeigt die gewählte Seite. Die Sicherung enthält alle beschriebenen Seiten dieses Profils.</p>
         </details>
         <p class="fit-notebook-status" role="status">Die Notizen bleiben in diesem Browser.</p>
       </div>
@@ -355,6 +357,52 @@
       updateTools();
     });
 
+    function download(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      dialog.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    files.querySelector('[data-notebook-image]').addEventListener('click', () => {
+      commitStroke();
+      if (!strokes.length) {
+        showStatus('Diese Seite ist leer.');
+        return;
+      }
+
+      try {
+        const image = document.createElement('canvas');
+        image.width = width;
+        image.height = height;
+        const paper = image.getContext('2d');
+        paper.fillStyle = '#fffefa';
+        paper.fillRect(0, 0, width, height);
+        paper.fillStyle = '#dce6db';
+        for (let x = 0; x < width; x += gridStep) paper.fillRect(x, 0, 1, height);
+        for (let y = 0; y < height; y += gridStep) paper.fillRect(0, y, width, 1);
+        paper.drawImage(canvas, 0, 0);
+
+        const filename = 'fit-notizbuch-' + page.value + '.png';
+        const selectedKey = key;
+        image.toBlob(blob => {
+          try {
+            if (!blob) throw new Error();
+            download(blob, filename);
+            if (key === selectedKey) showStatus('Notizbuchseite zum Speichern als PNG bereitgestellt.');
+          } catch {
+            if (key === selectedKey) showStatus('Die Notizbuchseite konnte nicht als Bild gespeichert werden.');
+          }
+        }, 'image/png');
+      } catch {
+        showStatus('Die Notizbuchseite konnte nicht als Bild gespeichert werden.');
+      }
+    });
+
     files.querySelector('[data-notebook-save]').addEventListener('click', () => {
       commitStroke();
       try {
@@ -380,14 +428,7 @@
           showStatus('Das Notizbuch ist zu groß für eine Sicherungsdatei.');
           return;
         }
-        const url = URL.createObjectURL(backup);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'fit-notizbuch.json';
-        dialog.append(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        download(backup, 'fit-notizbuch.json');
         showStatus('Notizbuch-Sicherung zum Speichern bereitgestellt.');
       } catch {
         showStatus('Das Notizbuch konnte nicht als Datei gespeichert werden.');

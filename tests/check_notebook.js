@@ -25,8 +25,9 @@ function notebook(storage) {
   const input = element({ click: noop });
   const load = element();
   const save = element();
+  const image = element();
   const files = element({ querySelector: selector => ({
-    input, '[data-notebook-load]': load, '[data-notebook-save]': save
+    input, '[data-notebook-load]': load, '[data-notebook-save]': save, '[data-notebook-image]': image
   })[selector] });
   const ink = { clearRect: noop, beginPath: noop, arc: noop, fill: noop };
   const canvas = element({ getContext: () => ink, setPointerCapture: noop,
@@ -49,6 +50,7 @@ function notebook(storage) {
   opener.fire('click');
   return {
     status,
+    exportEmptyImage() { image.fire('click'); },
     async importFile(pages, identity = 'test-A') {
       const data = JSON.stringify({ format: 'FiT-Notizbuch', version: 1, identity, pages });
       load.fire('click');
@@ -101,6 +103,9 @@ async function check() {
   const pages = { general: [incoming], first: [stroke('saved')], second: [stroke('pending')] };
   put('general', [original, stroke('removed-in-other-tab')]);
   const book = notebook(storage);
+  book.openPage('second');
+  book.exportEmptyImage();
+  assert.match(book.status.textContent, /Seite ist leer/);
   await book.importFile(pages);
   assert.deepEqual(saved('first'), ['saved']);
   assert.deepEqual(saved('general'), ['original', 'removed-in-other-tab']);
