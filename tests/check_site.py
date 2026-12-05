@@ -1,6 +1,8 @@
+import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urljoin, urlsplit, unquote
 
 root = Path(__file__).resolve().parents[1]
 chapter_ids = {'start', 'lernkarten', 'wochenplan', 'ordnen', 'motivation', 'klassenarbeit', 'portfolio'}
@@ -111,3 +113,16 @@ assert "form-action 'none'" in teacher_html and "connect-src 'none'" in teacher_
 assert all(x not in teacher_script for x in ('localStorage', 'sessionStorage', 'indexedDB', 'document.cookie'))
 assert "'pagehide', reset" in teacher_script and 'summary.replaceChildren()' in teacher_script
 print('OK: 12 Seiten, lokaler Lehrkraftbogen, 7 Kapitelfotos, Blockreihenfolge, Skizzen, Versionszugang, lokale Ressourcen.')
+
+offline_source = (root / 'fit-offline-worker.js').read_text(encoding='utf-8')
+offline_list = json.loads(re.search(r'const resources = (\[[^;]+\]);', offline_source).group(1))
+offline_pages = {page.relative_to(root).as_posix() for page in pages if page.name != 'lehrkraft.html'}
+offline_assets = {resource for path, page in pages.items() if path.name != 'lehrkraft.html'
+                  for ref in page.refs
+                  if (resource := urljoin(path.relative_to(root).as_posix(), ref)).startswith('assets/')}
+offline_assets.add('assets/atkinson-next.ttf')
+assert len(offline_list) == len(set(offline_list)), 'Duplicate precache entries'
+assert set(offline_list) == offline_pages | offline_assets
+offline_version = re.search(r"const cacheName = cachePrefix \+ '([\d.]+)'", offline_source).group(1)
+assert all(f'Version {offline_version}</button>' in path.read_text(encoding='utf-8') for path in pages)
+print('OK: Offline-Liste deckt alle Lernseiten und ihren exakten Ressourcenstand ab.')

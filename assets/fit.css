@@ -600,3 +600,8 @@ mark[data-fit-mark] { color: #172a22; background: var(--marker-swatch); border-r
 .fit-notebook-backup summary { cursor: pointer; min-height: 44px; align-content: center; }
 .fit-notebook-backup p { margin: .4rem 0 0; color: var(--fit-muted); }
 .fit-notebook-backup button { min-height: 44px; }
+
+.fit-offline { margin-block: 1rem; }
+.fit-offline p { margin: 0 0 .6rem; }
+.fit-offline button:disabled { opacity: .7; cursor: wait; }
+@media print { .fit-offline { display: none; } }

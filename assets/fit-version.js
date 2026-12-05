@@ -18,7 +18,8 @@
       { version: '1.7.1', text: 'Notizbuch-Sicherungen für alle beschriebenen Seiten auf einem Gerät speichern und auf einem anderen laden.' },
       { version: '1.7.2', text: 'Schneller zu den Abschnitten im Lehrkraftbogen und verlässlichere Notizbuch-Sicherungen bei Speicherproblemen.' },
       { version: '1.7.3', text: 'Einzelne Notizbuchseiten als PNG für den Lernnachweis speichern.' },
-      { version: '1.7.4', text: 'Den Lernnachweis mit Kapitelstand und Gesprächsfragen als Textdatei speichern.' }
+      { version: '1.7.4', text: 'Den Lernnachweis mit Kapitelstand und Gesprächsfragen als Textdatei speichern.' },
+      { version: '1.8.0', text: 'Den Lernbereich einmal online laden und danach auch ohne Internet öffnen.' }
     ];
     button.textContent = 'Version ' + versions.at(-1).version;
     const history = document.createElement('dialog');
