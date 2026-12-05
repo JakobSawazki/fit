@@ -3,6 +3,15 @@
 .fit-review-note { padding: .8rem 1rem; border-radius: .55rem; background: var(--fit-mint); color: var(--fit-green-dark); }
 .fit-review [data-review-start] { margin-top: 1rem; }
 .fit-review form > h2 { margin-top: 1.6rem; }
+.fit-review-nav {
+  display: flex; flex-wrap: wrap; gap: .25rem .5rem; width: fit-content; max-width: 100%;
+  padding: .25rem .5rem; background: var(--fit-paper); border: 1px solid var(--fit-line); border-radius: .55rem;
+}
+.fit-review-nav a { display: grid; place-items: center; min-height: 44px; padding-inline: .5rem; }
+@media (min-width: 30rem) and (min-height: 30rem) {
+  .fit-review-nav { position: sticky; top: .25rem; z-index: 1; }
+  .fit-review form :is([tabindex="-1"], select, textarea, button) { scroll-margin-top: 5rem; }
+}
 .fit-review-groups { display: grid; gap: .85rem; margin: 1rem 0; }
 .fit-review-group { min-width: 0; margin: 0; }
 .fit-review-group legend { padding-inline: .35rem; font-size: 1.25rem; font-weight: 750; }

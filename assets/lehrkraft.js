@@ -12,6 +12,7 @@
   const editTitle = form.querySelector('[data-review-edit-title]');
   const groups = [...form.querySelectorAll('.fit-review-group')];
   const noteFields = [...form.querySelectorAll('[data-review-note]')];
+  let editPosition = editTitle;
 
   function setView(view) {
     start.hidden = view !== 'start';
@@ -20,6 +21,7 @@
   }
 
   function reset() {
+    editPosition = editTitle;
     form.reset();
     summary.replaceChildren();
     status.textContent = '';
@@ -56,6 +58,15 @@
     editTitle.focus();
   });
 
+  function rememberEditPosition(event) {
+    if (event.target.matches('select, textarea, #review-criteria, #review-grade-title')) {
+      editPosition = event.target;
+    }
+  }
+
+  form.addEventListener('focus', rememberEditPosition, true);
+  form.addEventListener('input', rememberEditPosition);
+
   form.addEventListener('submit', event => {
     event.preventDefault();
     summary.replaceChildren();
@@ -72,7 +83,7 @@
 
   overview.querySelector('[data-review-edit]').addEventListener('click', () => {
     setView('edit');
-    editTitle.focus();
+    editPosition.focus();
   });
 
   document.querySelectorAll('[data-review-end]').forEach(button => {

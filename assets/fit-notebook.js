@@ -159,10 +159,6 @@
       }
     }
 
-    function read() {
-      try { return storage?.getItem(key) ?? null; } catch { return raw; }
-    }
-
     function keyFor(identity, pageId) {
       return 'fit-notizbuch-v1:' + encodeURIComponent(identity) + ':' + pageId;
     }
@@ -171,48 +167,82 @@
       return keyFor(fit.keyOf(store.profile), page.value);
     }
 
+    function showStatus(message) {
+      const identity = fit.keyOf(store.profile);
+      const pending = Array.from(page.options)
+        .filter(option => unsaved.has(keyFor(identity, option.value)))
+        .map(option => option.text);
+      const warning = pending.length
+        ? 'Änderungen auf diesen Seiten sind nur bis zum Neuladen sichtbar: ' + pending.join(', ') + '.'
+        : '';
+      status.textContent = [message, warning].filter(Boolean).join(' ');
+    }
+
+    function applyChanges(before, after, current) {
+      const previous = new Set(before.map(stroke => stroke.id));
+      const retained = new Set(after.map(stroke => stroke.id));
+      const combined = current.filter(stroke => !previous.has(stroke.id) || retained.has(stroke.id));
+      const present = new Set(combined.map(stroke => stroke.id));
+      return combined.concat(after.filter(stroke => !previous.has(stroke.id) && !present.has(stroke.id)));
+    }
+
+    function localPage(storageKey) {
+      const pending = unsaved.get(storageKey);
+      let stored = pending ? pending.base : (storageKey === key ? raw : null);
+      let readable = false;
+      if (storage) {
+        try {
+          stored = storage.getItem(storageKey);
+          readable = true;
+        } catch { /* Keep the last known base until storage can be read again. */ }
+      }
+      const current = pending && pending.base === stored ? pending.strokes : decode(stored);
+      const entries = pending && pending.base !== stored
+        ? applyChanges(decode(pending.base), pending.strokes, current) : current;
+      return { stored, readable, entries };
+    }
+
+    function persist(storageKey, state, entries) {
+      try {
+        if (!state.readable || entries.length > maxStrokes) throw new Error();
+        const next = JSON.stringify(entries);
+        if (state.stored !== next) storage.setItem(storageKey, next);
+        if (key === storageKey) raw = next;
+        unsaved.delete(storageKey);
+        return true;
+      } catch {
+        unsaved.set(storageKey, { base: state.stored, strokes: entries });
+        if (key === storageKey) raw = state.stored;
+        return false;
+      }
+    }
+
     function switchPage(resetScroll = true) {
       const next = pageKey();
       if (key !== next) raw = null;
       key = next;
-      raw = read();
-      strokes = unsaved.get(key) ?? decode(raw);
+      const state = localPage(key);
+      raw = state.stored;
+      strokes = state.entries;
+      if (unsaved.has(key)) unsaved.set(key, { base: raw, strokes });
       back.length = 0;
       forward.length = 0;
-      status.textContent = unsaved.has(key) ? 'Diese Seite konnte im Browser noch nicht gespeichert werden.' :
-        'Die Notizen bleiben in diesem Browser.';
+      showStatus(unsaved.has(key) ? '' : 'Notizbuchseite geöffnet.');
       if (resetScroll) dialog.scrollTop = 0;
       paint();
       updateTools();
     }
 
     function edit(before, after) {
-      const latest = read();
-      if (latest !== raw && !unsaved.has(key)) {
-        const previousIds = new Set(before.map(stroke => stroke.id));
-        const retainedIds = new Set(after.map(stroke => stroke.id));
-        const combined = decode(latest).filter(stroke => !previousIds.has(stroke.id) || retainedIds.has(stroke.id));
-        const present = new Set(combined.map(stroke => stroke.id));
-        for (const stroke of after) {
-          if (!previousIds.has(stroke.id) && !present.has(stroke.id)) combined.push(stroke);
-        }
-        strokes = combined;
+      const state = localPage(key);
+      if (state.stored !== raw) {
+        strokes = applyChanges(before, after, state.entries);
         back.length = 0;
         forward.length = 0;
       } else {
         strokes = after;
       }
-      try {
-        if (!storage || strokes.length > maxStrokes) throw new Error('Storage unavailable');
-        const next = JSON.stringify(strokes);
-        storage.setItem(key, next);
-        raw = next;
-        unsaved.delete(key);
-        status.textContent = 'Gespeichert auf diesem Gerät.';
-      } catch {
-        unsaved.set(key, strokes);
-        status.textContent = 'Speichern ist gerade nicht möglich. Deine Änderungen sind bis zum Neuladen sichtbar.';
-      }
+      showStatus(persist(key, state, strokes) ? 'Gespeichert auf diesem Gerät.' : 'Speichern ist gerade nicht möglich.');
       paint();
       updateTools();
     }
@@ -252,7 +282,7 @@
       if (event.pointerType !== 'pen') return;
       event.preventDefault();
       if (!erasing && strokes.length >= maxStrokes) {
-        status.textContent = 'Diese Seite ist voll. Radiere einen Strich oder wähle eine andere Notizbuchseite.';
+        showStatus('Diese Seite ist voll. Radiere einen Strich oder wähle eine andere Notizbuchseite.');
         return;
       }
       scroll = undefined;
@@ -332,17 +362,22 @@
         const pages = {};
         for (const id of pageIds) {
           const storageKey = keyFor(identity, id);
-          const entries = unsaved.get(storageKey) ?? decode(storage?.getItem(storageKey) ?? null);
+          const { entries, readable } = localPage(storageKey);
+          if (storage && !readable && !unsaved.has(storageKey)) throw new Error();
+          if (entries.length > maxStrokes) {
+            showStatus('Eine Seite enthält zu viele Striche für die Sicherungsdatei. Radiere dort Striche, bevor du sicherst.');
+            return;
+          }
           if (entries.length) pages[id] = entries;
         }
         if (!Object.keys(pages).length) {
-          status.textContent = 'Das Notizbuch enthält noch keine Striche.';
+          showStatus('Das Notizbuch enthält noch keine Striche.');
           return;
         }
         const backup = new Blob([JSON.stringify({ format: backupFormat, version: 1, identity, pages })],
           { type: 'application/json' });
         if (backup.size > maxBackupBytes) {
-          status.textContent = 'Das Notizbuch ist zu groß für eine Sicherungsdatei.';
+          showStatus('Das Notizbuch ist zu groß für eine Sicherungsdatei.');
           return;
         }
         const url = URL.createObjectURL(backup);
@@ -353,9 +388,9 @@
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        status.textContent = 'Notizbuch-Sicherung zum Speichern bereitgestellt.';
+        showStatus('Notizbuch-Sicherung zum Speichern bereitgestellt.');
       } catch {
-        status.textContent = 'Das Notizbuch konnte nicht als Datei gespeichert werden.';
+        showStatus('Das Notizbuch konnte nicht als Datei gespeichert werden.');
       }
     });
     let requestedIdentity;
@@ -369,7 +404,7 @@
       fileInput.value = '';
       if (!file) return;
       if (file.size > maxBackupBytes) {
-        status.textContent = 'Diese Datei ist zu groß für eine FiT-Notizbuch-Sicherung.';
+        showStatus('Diese Datei ist zu groß für eine FiT-Notizbuch-Sicherung.');
         return;
       }
 
@@ -378,7 +413,7 @@
         if (backup?.format !== backupFormat || backup.version !== 1 || typeof backup.identity !== 'string' ||
             !backup.pages || typeof backup.pages !== 'object' || Array.isArray(backup.pages)) throw new Error();
         if (backup.identity !== identity || fit.keyOf(store.profile) !== identity) {
-          status.textContent = 'Öffne das Profil, zu dem diese Notizbuch-Sicherung gehört.';
+          showStatus('Öffne das Profil, zu dem diese Notizbuch-Sicherung gehört.');
           return;
         }
         const pages = Object.entries(backup.pages).map(([id, entries]) => {
@@ -390,35 +425,34 @@
 
         commitStroke();
         let added = 0;
-        let pending = 0;
+        let savedOnRetry = 0;
         let full = 0;
-        const localPages = pages.map(([storageKey, incoming]) =>
-          [storageKey, incoming, unsaved.get(storageKey) ?? decode(storage?.getItem(storageKey) ?? null)]);
-        for (const [storageKey, incoming, current] of localPages) {
+        for (const [storageKey, incoming] of pages) {
+          const state = localPage(storageKey);
+          const current = state.entries;
+          const wasPending = unsaved.has(storageKey);
           const ids = new Set(current.map(stroke => stroke.id));
           const newStrokes = incoming.filter(stroke => !ids.has(stroke.id));
-          if (!newStrokes.length) continue;
-          const merged = [...current, ...newStrokes];
-          if (merged.length > maxStrokes) {
+          let merged = current;
+          if (newStrokes.length && current.length + newStrokes.length > maxStrokes) {
             full++;
-            continue;
+          } else if (newStrokes.length) {
+            merged = current.concat(newStrokes);
+            added += newStrokes.length;
           }
-          try {
-            if (!storage) throw new Error();
-            storage.setItem(storageKey, JSON.stringify(merged));
-            unsaved.delete(storageKey);
-          } catch {
-            unsaved.set(storageKey, merged);
-            pending++;
-          }
-          added += newStrokes.length;
+          if (!wasPending && merged === current) continue;
+          const saved = persist(storageKey, state, merged);
+          if (wasPending && saved) savedOnRetry++;
         }
         switchPage(false);
-        status.textContent = (added ? added + ' Striche ergänzt.' : 'Keine neuen Striche gefunden.') +
-          (pending ? ' Auf ' + pending + ' Seiten sind Änderungen bis zum Neuladen sichtbar.' : '') +
-          (full ? ' Bei ' + full + ' vollen Seiten sind Striche in der Datei geblieben.' : '');
+        const message = added ? (added === 1 ? '1 Strich ergänzt.' : added + ' Striche ergänzt.')
+          : savedOnRetry ? '' : 'Keine neuen Striche gefunden.';
+        const fullMessage = full === 1 ? 'Bei einer vollen Seite sind Striche in der Datei geblieben.'
+          : full ? 'Bei ' + full + ' vollen Seiten sind Striche in der Datei geblieben.' : '';
+        showStatus([message, savedOnRetry ? 'Vorher nur vorübergehend sichtbare Änderungen sind jetzt auf diesem Gerät gespeichert.' : '',
+          fullMessage].filter(Boolean).join(' '));
       } catch {
-        status.textContent = 'Die Datei konnte nicht als FiT-Notizbuch-Sicherung geladen werden.';
+        showStatus('Die Datei konnte nicht als FiT-Notizbuch-Sicherung geladen werden.');
       }
     });
 
@@ -437,7 +471,7 @@
       scroll = undefined;
     });
     window.addEventListener('storage', event => {
-      if (dialog.open && !active && !unsaved.has(key) && (event.key === key || event.key === null)) switchPage(false);
+      if (dialog.open && !active && (event.key === key || event.key === null)) switchPage(false);
     });
 
     if (!ink || !('PointerEvent' in window)) {

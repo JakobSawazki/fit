@@ -8,9 +8,9 @@
   <meta name="description" content="Gesprächsbogen für die Lernberatung in FiT.">
   <script src="assets/fit-theme.js?v=1.4.0"></script>
   <link rel="stylesheet" href="assets/fit.css?v=1.7.1">
-  <link rel="stylesheet" href="assets/lehrkraft.css">
-  <script defer src="assets/fit-version.js?v=1.7.1"></script>
-  <script defer src="assets/lehrkraft.js"></script>
+  <link rel="stylesheet" href="assets/lehrkraft.css?v=1.7.2">
+  <script defer src="assets/fit-version.js?v=1.7.2"></script>
+  <script defer src="assets/lehrkraft.js?v=1.7.2"></script>
 </head>
 <body class="fit-page">
   <a class="fit-skip" href="#inhalt">Zum Inhalt springen</a>
@@ -31,6 +31,12 @@
     <form data-review-form autocomplete="off" hidden>
       <h2 tabindex="-1" data-review-edit-title>Beobachtungen eintragen</h2>
       <p>Wähle die Einschätzung zu den Punkten aus, die ihr besprechen wollt.</p>
+      <nav class="fit-review-nav" aria-label="Abschnitte im Gesprächsbogen">
+        <a href="#review-criteria">Kriterien</a>
+        <a href="#review-next-step">Lernschritt</a>
+        <a href="#review-grade-title">Note</a>
+      </nav>
+      <h3 id="review-criteria" tabindex="-1">Beobachtungskriterien</h3>
       <div class="fit-review-groups">
         <fieldset class="fit-panel fit-review-group">
           <legend>Leistungsbereitschaft</legend>
@@ -73,10 +79,10 @@
         <h2 id="review-talk">Portfolio und Gespräch</h2>
         <label class="fit-review-field"><span>Was klappt schon gut?</span><textarea rows="2" maxlength="700" autocomplete="off" spellcheck="false" data-review-note></textarea></label>
         <label class="fit-review-field"><span>Welches Beispiel aus dem Portfolio zeigt das?</span><textarea rows="2" maxlength="700" autocomplete="off" spellcheck="false" data-review-note></textarea></label>
-        <label class="fit-review-field"><span>Was ist der nächste Schritt?</span><textarea rows="2" maxlength="700" autocomplete="off" spellcheck="false" data-review-note></textarea></label>
+        <label class="fit-review-field"><span>Was ist der nächste Schritt?</span><textarea id="review-next-step" rows="2" maxlength="700" autocomplete="off" spellcheck="false" data-review-note></textarea></label>
       </section>
       <section class="fit-panel" aria-labelledby="review-grade-title">
-        <h2 id="review-grade-title">Note für die Arbeitsleistung</h2>
+        <h2 id="review-grade-title" tabindex="-1">Note für die Arbeitsleistung</h2>
         <p>Du legst die Note fest. Das Feld kann im Gespräch offen bleiben.</p>
         <label class="fit-review-field"><span>Note</span><select data-review-note><option value="">Noch offen</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
         <label class="fit-review-field"><span>Begründung zur Note</span><textarea rows="2" maxlength="700" autocomplete="off" spellcheck="false" data-review-note></textarea></label>
@@ -95,6 +101,6 @@
     <p>Die Eingaben zu diesem Gespräch werden geleert.</p>
     <div class="fit-dialog-actions"><button type="button" class="fit-secondary" data-review-cancel>Zurück</button><button type="button" class="fit-primary" data-review-clear>Eingaben leeren</button></div>
   </dialog>
-  <footer class="fit-footer fit-width"><button type="button" class="fit-version-button" data-fit-versions>Version 1.7.1</button><a href="https://jakobsawazki.github.io/sawazki-electronics/">Designed by Sawazki Electronics</a></footer>
+  <footer class="fit-footer fit-width"><button type="button" class="fit-version-button" data-fit-versions>Version 1.7.2</button><a href="https://jakobsawazki.github.io/sawazki-electronics/">Designed by Sawazki Electronics</a></footer>
 </body>
 </html>
