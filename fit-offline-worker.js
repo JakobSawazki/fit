@@ -1,7 +1,7 @@
 'use strict';
 
 const cachePrefix = 'fiT-offline:' + new URL(self.registration.scope).pathname + ':';
-const cacheName = cachePrefix + '1.8.3';
+const cacheName = cachePrefix + '1.8.4';
 const resources = [
   "arbeitsvorlagen.html",
   "index.html",
@@ -15,6 +15,7 @@ const resources = [
   "lernen.html",
   "selbstcheck.html",
   "assets/atkinson-next.ttf",
+  "assets/fit-favicon.ico",
   "assets/fit-hero.webp",
   "assets/fit-karten.webp",
   "assets/fit-klassenarbeit.webp",
@@ -29,7 +30,7 @@ const resources = [
   "assets/fit-start.webp",
   "assets/fit-theme.js?v=1.4.0",
   "assets/fit-ui.js?v=1.8.3",
-  "assets/fit-version.js?v=1.8.3",
+  "assets/fit-version.js?v=1.8.4",
   "assets/fit.css?v=1.8.3",
   "assets/fortschritt.js?v=1.7.4",
   "assets/kurztest.js",
