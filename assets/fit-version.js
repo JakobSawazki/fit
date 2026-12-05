@@ -21,7 +21,8 @@
       { version: '1.7.4', text: 'Den Lernnachweis mit Kapitelstand und Gesprächsfragen als Textdatei speichern.' },
       { version: '1.8.0', text: 'Den Lernbereich einmal online laden und danach auch ohne Internet öffnen.' },
       { version: '1.8.1', text: 'Das aktive Lernprofil vor dem ersten Lernblock sehen und auf geteilten Tablets direkt wechseln.' },
-      { version: '1.8.2', text: 'Nächste Lücke und Startpunkt bei Fehlern in den Kartenübungen leichter erkennen.' }
+      { version: '1.8.2', text: 'Nächste Lücke und Startpunkt bei Fehlern in den Kartenübungen leichter erkennen.' },
+      { version: '1.8.3', text: 'Fotorealistisches FiT-Logo mit offenem Notizbuch und Bleistift in der Kopfzeile.' }
     ];
     button.textContent = 'Version ' + versions.at(-1).version;
     const history = document.createElement('dialog');

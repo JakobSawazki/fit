@@ -42,7 +42,7 @@
 .fit-bar { min-height: 4.65rem; display: flex; align-items: center; gap: clamp(.5rem, 2.4vw, 2.1rem); }
 .fit-top svg, .fit-card-icon svg { width: 1.25rem; height: 1.25rem; flex: none; }
 .fit-brand { display: inline-flex; gap: .57rem; align-items: center; text-decoration: none; font-size: 1.45rem; letter-spacing: -.045em; }
-.fit-brand-icon { background: var(--fit-green); color: white; border-radius: .55rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; }
+.fit-brand-mark { display: block; flex: none; width: 2.25rem; height: 2.25rem; border-radius: .55rem; }
 .fit-top-nav { display: flex; align-items: center; }
 .fit-top button, .fit-profile-dialog button { font: inherit; cursor: pointer; }
 .fit-nav-toggle, .fit-icon-button {
@@ -176,7 +176,7 @@ a.fit-card-body:hover { background: var(--fit-mint); }
   .fit-width { width: min(100% - 1.5rem, 75rem); }
   .fit-bar { min-height: 3.75rem; gap: .2rem; }
   .fit-brand { font-size: 1.24rem; gap: .35rem; }
-  .fit-brand-icon { width: 1.75rem; height: 1.75rem; }
+  .fit-brand-mark { width: 1.75rem; height: 1.75rem; }
   .fit-nav-toggle, .fit-icon-button { padding-inline: .33rem; }
   .fit-tools { gap: .12rem; }
   .fit-icon-button:not(.fit-profile) span { display: none; }
@@ -346,7 +346,7 @@ a.fit-card-body:hover { background: var(--fit-mint); }
     --mintink: var(--fit-green-dark);
   }
 
-  [data-theme="dark"] :is(.fit-brand-icon, .fit-page .fit-primary, .fit-primary, .fit-reference button.action:not(.secondary)) {
+  [data-theme="dark"] :is(.fit-page .fit-primary, .fit-primary, .fit-reference button.action:not(.secondary)) {
     color: #14271a;
   }
   [data-theme="dark"] .fit-flash { background: #433721; color: #fff0cc; }
@@ -396,7 +396,7 @@ a.fit-card-body:hover { background: var(--fit-mint); }
 @media (max-width: 28rem) {
   .fit-bar:has(.fit-tools) { flex-wrap: wrap; padding-block: .25rem; }
   .fit-bar .fit-tools { gap: .12rem; }
-  .fit-brand-icon, .fit-profile span { display: none; }
+  .fit-profile span { display: none; }
 }
 @media (max-width: 55rem) {
   [data-fit-size]:not([data-fit-size="standard"]) .fit-profile span { display: none; }

@@ -18,7 +18,6 @@
     locked: 'Gesperrt', ready: 'Als Nächstes', started: 'In Arbeit', completed: 'Abgeschlossen'
   };
   const icons = {
-    book: '<path d="M3 5.5C6.5 4 9 4.5 12 7c3-2.5 5.5-3 9-1.5v13c-3.5-1.5-6-1-9 1.5-3-2.5-5.5-3-9-1.5zM12 7v13"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>',
     save: '<path d="M4 3h12.5L21 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M7 3v6h10V3.5M14 5v2M6.5 21v-8h11v8M9 16h6"/>',
     load: '<path d="M3 19V6a2 2 0 0 1 2-2h4l2.5 2.5H18a2 2 0 0 1 2 2V10M3 19l3-9h16l-3 9a1.5 1.5 0 0 1-1.4 1H4a1 1 0 0 1-1-1Z"/>',
@@ -30,9 +29,9 @@
   };
   const icon = type => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + icons[type] + '</svg>';
 
+  const brand = header.querySelector('.fit-brand');
   header.innerHTML = `
     <div class="fit-bar fit-width">
-      <a class="fit-brand" href="${prefix}index.html" aria-label="FiT Startseite"><span class="fit-brand-icon">${icon('book')}</span><strong>FiT</strong></a>
       <nav class="fit-top-nav" aria-label="Hauptnavigation">
         <div class="fit-dropdown">
           <button type="button" class="fit-nav-toggle" aria-expanded="false" aria-controls="fit-nav-list">Lernpfad ${icon('chevron')}</button>
@@ -50,6 +49,8 @@
     </div>
     <p class="fit-flash fit-width" data-fit-flash role="status" hidden></p>
   `;
+
+  if (brand) header.querySelector('.fit-bar').prepend(brand);
 
   const dropdown = header.querySelector('.fit-dropdown');
   const toggle = header.querySelector('.fit-nav-toggle');
