@@ -12,11 +12,15 @@
     let picks = [];
     let solved = false;
     let done = false;
+    let retry = false;
 
     function display() {
       slots.forEach((slot, index) => {
-        slot.textContent = choices[picks[index]]?.textContent ?? 'Noch leer';
+        const isNext = !solved && index === picks.length;
+        const prompt = isNext ? (retry ? 'Hier erneut versuchen' : 'Hier einsetzen') : 'Noch leer';
+        slot.textContent = choices[picks[index]]?.textContent ?? prompt;
         slot.classList.toggle('is-filled', picks[index] !== undefined);
+        slot.classList.toggle('is-next', isNext);
       });
       choices.forEach((choice, index) => {
         choice.disabled = solved || picks.length === slots.length || picks.includes(index);
@@ -30,19 +34,22 @@
       choice.addEventListener('click', event => {
         if (picks.length === slots.length || solved || picks.includes(index)) return;
         picks.push(index);
+        retry = false;
         feedback.textContent = '';
         display();
         if (event.detail === 0) (choices.find(button => !button.disabled) ?? check).focus();
       });
     });
 
-    undo.addEventListener('click', () => {
-      picks.pop();
+    undo.addEventListener('click', event => {
+      const removed = picks.pop();
+      retry = false;
       feedback.textContent = '';
       display();
+      if (event.detail === 0 && undo.disabled) choices[removed]?.focus();
     });
 
-    check.addEventListener('click', () => {
+    check.addEventListener('click', event => {
       if (picks.length !== solution.length || solved) return;
       solved = picks.every((pick, index) => pick === solution[index]);
       if (solved) {
@@ -50,10 +57,14 @@
       } else {
         const firstWrong = picks.findIndex((pick, index) => pick !== solution[index]);
         picks.length = firstWrong;
-        feedback.textContent = 'Schau ab Zeile ' + (firstWrong + 1) + ' noch einmal. ' + element.dataset.hint;
+        retry = true;
+        const retained = firstWrong === 1 ? 'Die erste Zeile stimmt. ' :
+          firstWrong > 1 ? 'Die ersten ' + firstWrong + ' Zeilen stimmen. ' : '';
+        feedback.textContent = retained + 'Wähle ab Zeile ' + (firstWrong + 1) + ' erneut. ' + element.dataset.hint;
       }
       display();
-      if (solved) element.closest('[data-fit-block]').querySelector('[data-block-confirm]').focus({ preventScroll: true });
+      if (solved) element.closest('[data-fit-block]').querySelector('[data-block-confirm]').focus();
+      else if (event.detail === 0) choices.find(button => !button.disabled)?.focus();
     });
 
     return {
@@ -61,6 +72,7 @@
       reset() {
         done = false;
         solved = false;
+        retry = false;
         picks = [];
         feedback.textContent = '';
         display();

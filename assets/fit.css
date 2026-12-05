@@ -265,6 +265,7 @@ a.fit-card-body:hover { background: var(--fit-mint); }
   color: var(--fit-muted); background: var(--fit-paper); border: 1px dashed #829589;
   border-radius: .35rem; padding: .22rem .48rem; min-width: 5.3rem; text-align: center;
 }
+.fit-game-gap.is-next { color: var(--fit-green-dark); border: 2px dashed var(--fit-accent); font-weight: 750; }
 .fit-game-gap.is-filled { color: var(--fit-green-dark); font-weight: 750; border-style: solid; background: var(--fit-mint); }
 .fit-game-bank { display: flex; flex-wrap: wrap; gap: .55rem; }
 .fit-game-card { text-align: left; min-width: 3.6rem; }
