@@ -100,7 +100,7 @@ assert {'jetzt', 'methoden', 'faecher', 'englisch', 'mathe', 'wirtschaft', 'text
 assert {'lernen.html', 'arbeitsvorlagen.html', 'selbstcheck.html', 'lehrkraft.html'} <= set(pages[root / 'index.html'].refs)
 chapter_photos = {photo for page in pages.values() for photo in page.photos}
 assert len(chapter_photos) == len(chapter_ids)
-for name in {'fit-hero.webp', *(Path(photo).name for photo in chapter_photos)}:
+for name in {'fit-hero-dranbleiben.webp', *(Path(photo).name for photo in chapter_photos)}:
     assert (root / 'assets' / name).stat().st_size < 200_000
 assert (root / 'assets' / 'atkinson-next.ttf').is_file()
 assert 'SIL OPEN FONT LICENSE' in (root / 'assets' / 'atkinson-ofl.txt').read_text(encoding='utf-8')
