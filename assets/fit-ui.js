@@ -272,7 +272,7 @@
       <button class="fit-secondary" type="button" data-fit-profile-file="save">${icon('save')} Sicherung speichern</button>
       <button class="fit-secondary" type="button" data-fit-profile-file="load">${icon('load')} Sicherung laden</button>
     </div>
-    <p class="fit-small">Dein Fortschritt bleibt in diesem Browser. Die Sicherungsdatei enthält Lernfortschritt und Punkte. Notizbuch, Skizzen und Textmarkierungen bleiben im Browser.</p>`;
+    <p class="fit-small">Dein Fortschritt bleibt in diesem Browser. Die Sicherungsdatei enthält Lernfortschritt und Punkte. Das Notizbuch kannst du separat sichern. Skizzen und Textmarkierungen bleiben im Browser.</p>`;
 
   document.body.append(dialog);
 

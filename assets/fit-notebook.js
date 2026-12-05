@@ -11,6 +11,8 @@
   const maxStrokes = 600;
   const maxPoints = 1800;
   const maxHistory = 24;
+  const maxBackupBytes = 24 * 1024 * 1024;
+  const backupFormat = 'FiT-Notizbuch';
   const eraser = '<path d="m3 14 8-9 8 7-6 7H8zm5-5 8 7m-3 3h8"/>';
   const arrow = '<path d="m9 6-5 5 5 5m-5-5h10a5 5 0 0 1 5 5v2"/>';
   const svg = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
@@ -28,7 +30,7 @@
               Number.isInteger(n) && n >= 0 && n <= (i % 2 ? height : width))) return false;
         ids.add(stroke.id);
         return true;
-      });
+      }).map(({ id, pen, size, points }) => ({ id, pen, size, points }));
     } catch {
       return [];
     }
@@ -71,6 +73,15 @@
           <button type="button" data-notebook-redo aria-label="Wiederholen" title="Wiederholen">${svg(arrow)}</button>
         </div>
         <p class="fit-notebook-hint" id="fit-notebook-hint">Schreib oder zeichne mit dem Stift. Mit dem Finger blätterst du nach unten oder oben.</p>
+        <details class="fit-notebook-backup">
+          <summary>Notizbuch sichern oder laden</summary>
+          <div class="fit-dialog-actions">
+            <button type="button" class="fit-secondary" data-notebook-save>Sicherung speichern</button>
+            <button type="button" class="fit-secondary" data-notebook-load>Sicherung laden</button>
+            <input type="file" accept=".json,application/json" hidden aria-label="Notizbuch-Sicherung">
+          </div>
+          <p>Die Datei umfasst alle beschriebenen Seiten dieses Profils. Beim Laden bleiben vorhandene Striche erhalten.</p>
+        </details>
         <p class="fit-notebook-status" role="status">Die Notizen bleiben in diesem Browser.</p>
       </div>
       <canvas width="${width}" height="${height}" aria-label="Kariertes Blatt für handschriftliche Notizen" aria-describedby="fit-notebook-hint"></canvas>
@@ -88,6 +99,9 @@
     const redo = dialog.querySelector('[data-notebook-redo]');
     const status = dialog.querySelector('[role="status"]');
     const tools = dialog.querySelector('.fit-notebook-tools');
+    const files = dialog.querySelector('.fit-notebook-backup');
+    const fileInput = files.querySelector('input');
+    const pageIds = Array.from(page.options, option => option.value);
     const unsaved = new Map();
     const back = [];
     const forward = [];
@@ -149,8 +163,12 @@
       try { return storage?.getItem(key) ?? null; } catch { return raw; }
     }
 
+    function keyFor(identity, pageId) {
+      return 'fit-notizbuch-v1:' + encodeURIComponent(identity) + ':' + pageId;
+    }
+
     function pageKey() {
-      return 'fit-notizbuch-v1:' + encodeURIComponent(fit.keyOf(store.profile)) + ':' + page.value;
+      return keyFor(fit.keyOf(store.profile), page.value);
     }
 
     function switchPage(resetScroll = true) {
@@ -305,6 +323,103 @@
         size = Number(button.dataset.notebookSize);
       }
       updateTools();
+    });
+
+    files.querySelector('[data-notebook-save]').addEventListener('click', () => {
+      commitStroke();
+      try {
+        const identity = fit.keyOf(store.profile);
+        const pages = {};
+        for (const id of pageIds) {
+          const storageKey = keyFor(identity, id);
+          const entries = unsaved.get(storageKey) ?? decode(storage?.getItem(storageKey) ?? null);
+          if (entries.length) pages[id] = entries;
+        }
+        if (!Object.keys(pages).length) {
+          status.textContent = 'Das Notizbuch enthält noch keine Striche.';
+          return;
+        }
+        const backup = new Blob([JSON.stringify({ format: backupFormat, version: 1, identity, pages })],
+          { type: 'application/json' });
+        if (backup.size > maxBackupBytes) {
+          status.textContent = 'Das Notizbuch ist zu groß für eine Sicherungsdatei.';
+          return;
+        }
+        const url = URL.createObjectURL(backup);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'fit-notizbuch.json';
+        dialog.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent = 'Notizbuch-Sicherung zum Speichern bereitgestellt.';
+      } catch {
+        status.textContent = 'Das Notizbuch konnte nicht als Datei gespeichert werden.';
+      }
+    });
+    let requestedIdentity;
+    files.querySelector('[data-notebook-load]').addEventListener('click', () => {
+      requestedIdentity = fit.keyOf(store.profile);
+      fileInput.click();
+    });
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files[0];
+      const identity = requestedIdentity;
+      fileInput.value = '';
+      if (!file) return;
+      if (file.size > maxBackupBytes) {
+        status.textContent = 'Diese Datei ist zu groß für eine FiT-Notizbuch-Sicherung.';
+        return;
+      }
+
+      try {
+        const backup = JSON.parse(await file.text());
+        if (backup?.format !== backupFormat || backup.version !== 1 || typeof backup.identity !== 'string' ||
+            !backup.pages || typeof backup.pages !== 'object' || Array.isArray(backup.pages)) throw new Error();
+        if (backup.identity !== identity || fit.keyOf(store.profile) !== identity) {
+          status.textContent = 'Öffne das Profil, zu dem diese Notizbuch-Sicherung gehört.';
+          return;
+        }
+        const pages = Object.entries(backup.pages).map(([id, entries]) => {
+          if (!pageIds.includes(id) || !Array.isArray(entries) || entries.length > maxStrokes) throw new Error();
+          const restored = decode(JSON.stringify(entries));
+          if (restored.length !== entries.length) throw new Error();
+          return [keyFor(identity, id), restored];
+        });
+
+        commitStroke();
+        let added = 0;
+        let pending = 0;
+        let full = 0;
+        const localPages = pages.map(([storageKey, incoming]) =>
+          [storageKey, incoming, unsaved.get(storageKey) ?? decode(storage?.getItem(storageKey) ?? null)]);
+        for (const [storageKey, incoming, current] of localPages) {
+          const ids = new Set(current.map(stroke => stroke.id));
+          const newStrokes = incoming.filter(stroke => !ids.has(stroke.id));
+          if (!newStrokes.length) continue;
+          const merged = [...current, ...newStrokes];
+          if (merged.length > maxStrokes) {
+            full++;
+            continue;
+          }
+          try {
+            if (!storage) throw new Error();
+            storage.setItem(storageKey, JSON.stringify(merged));
+            unsaved.delete(storageKey);
+          } catch {
+            unsaved.set(storageKey, merged);
+            pending++;
+          }
+          added += newStrokes.length;
+        }
+        switchPage(false);
+        status.textContent = (added ? added + ' Striche ergänzt.' : 'Keine neuen Striche gefunden.') +
+          (pending ? ' Auf ' + pending + ' Seiten sind Änderungen bis zum Neuladen sichtbar.' : '') +
+          (full ? ' Bei ' + full + ' vollen Seiten sind Striche in der Datei geblieben.' : '');
+      } catch {
+        status.textContent = 'Die Datei konnte nicht als FiT-Notizbuch-Sicherung geladen werden.';
+      }
     });
 
     opener.addEventListener('click', () => {

@@ -595,3 +595,8 @@ mark[data-fit-mark] { color: #172a22; background: var(--marker-swatch); border-r
   .fit-notebook-header { grid-template-columns: minmax(0, 1fr); padding: .65rem .65rem .45rem; }
   .fit-notebook-header h2 { margin-right: 3rem; }
 }
+
+.fit-notebook-backup { grid-column: 1 / -1; margin: .15rem 0 0; font-size: .88rem; }
+.fit-notebook-backup summary { cursor: pointer; min-height: 44px; align-content: center; }
+.fit-notebook-backup p { margin: .4rem 0 0; color: var(--fit-muted); }
+.fit-notebook-backup button { min-height: 44px; }

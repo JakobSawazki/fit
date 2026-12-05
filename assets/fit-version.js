@@ -14,7 +14,8 @@
       { version: '1.4.0', text: 'Darstellungsoptionen für Hintergrund, Schriftfarbe und Schriftgröße.' },
       { version: '1.5.0', text: 'FiT-Profil mit Lern-XP, Leveln, Erfahrungspunkten und Lernnachweis.' },
       { version: '1.6.0', text: 'Textmarker in den Lernkapiteln mit vier Farben, Radierer und lokal gespeicherten Markierungen.' },
-      { version: '1.7.0', text: 'Notizbuch für handschriftliche Notizen und Skizzen mit dem Tablet-Stift.' }
+      { version: '1.7.0', text: 'Notizbuch für handschriftliche Notizen und Skizzen mit dem Tablet-Stift.' },
+      { version: '1.7.1', text: 'Notizbuch-Sicherungen für alle beschriebenen Seiten auf einem Gerät speichern und auf einem anderen laden.' }
     ];
     button.textContent = 'Version ' + versions.at(-1).version;
     const history = document.createElement('dialog');
