@@ -616,3 +616,96 @@ mark[data-fit-mark] { color: #172a22; background: var(--marker-swatch); border-r
 .fit-profile-context p { margin: .15rem 0 0; color: var(--fit-muted); font-size: .88rem; }
 .fit-profile-context button { min-height: 44px; }
 @media print { .fit-profile-context { display: none; } }
+
+/* Brushed finish for frames, controls and navigation. */
+@media screen and (forced-colors: none) {
+  :root {
+    --fit-metal-edge: color-mix(in srgb, var(--fit-green) 28%, var(--fit-line));
+    --fit-metal-grain: repeating-linear-gradient(0deg, #fff4 0 1px, #19382c12 1px 2px, transparent 2px 4px);
+    --fit-metal-face: linear-gradient(132deg, color-mix(in srgb, var(--fit-paper) 72%, white), var(--fit-paper) 38%, var(--fit-mint) 78%, var(--fit-paper));
+    --fit-metal-control: linear-gradient(168deg, var(--fit-paper), var(--fit-mint) 51%, color-mix(in srgb, var(--fit-mint) 86%, var(--fit-green)));
+    --fit-metal-primary: linear-gradient(153deg, color-mix(in srgb, var(--fit-green) 94%, white), var(--fit-green-dark));
+    --fit-metal-reflection: linear-gradient(112deg, transparent 37%, #c1ffdd24 49%, #ffffff36 51%, transparent 62%);
+    --fit-metal-rim: inset 0 1px #fff8, inset 0 -1px #1a3e3426;
+    --fit-metal-depth: 0 3px 8px #17372b1c;
+    --fit-metal-glow: 0 5px 15px #326f4b39;
+  }
+
+  :root[data-theme="dark"] {
+    --fit-metal-grain: repeating-linear-gradient(0deg, #effef00a 0 1px, #0002 1px 2px, transparent 2px 4px);
+    --fit-metal-face: linear-gradient(132deg, color-mix(in srgb, var(--fit-paper) 86%, var(--fit-green)), var(--fit-paper) 38%, var(--fit-mint) 78%, var(--fit-paper));
+    --fit-metal-control: linear-gradient(165deg, color-mix(in srgb, var(--fit-mint) 81%, var(--fit-green)), var(--fit-mint) 52%, var(--fit-paper));
+    --fit-metal-primary: linear-gradient(153deg, var(--fit-green-dark), var(--fit-green) 57%, color-mix(in srgb, var(--fit-green) 92%, var(--fit-paper)));
+    --fit-metal-rim: inset 0 1px #edfff533, inset 0 -1px #0005;
+    --fit-metal-depth: 0 3px 8px #0005;
+    --fit-metal-glow: 0 5px 15px #77dba343;
+  }
+
+  :is(.fit-top, .fit-nav-list, .fit-hero, .fit-chapter-head, .fit-marker, .fit-notebook-header) {
+    background-image: var(--fit-metal-grain), var(--fit-metal-face);
+    border-color: var(--fit-metal-edge);
+    box-shadow: var(--fit-metal-rim), var(--fit-metal-depth);
+  }
+
+  :is(.fit-card, .fit-panel, .fit-summary, .fit-profile-context, .fit-profile-dialog, .fit-resources a) {
+    border-color: var(--fit-metal-edge);
+    box-shadow: var(--fit-metal-rim), var(--fit-metal-depth);
+  }
+  .fit-card.is-locked { box-shadow: var(--fit-metal-rim); }
+  .fit-block.is-current { box-shadow: inset 0 3px #7ca28c, var(--fit-metal-depth); }
+  .fit-hero-photo, .fit-chapter-photo { border-inline-start: 1px solid var(--fit-metal-edge); }
+
+  :is(.fit-top button, .fit-secondary, .fit-version-button, .fit-marker-button, .fit-notebook-tools button,
+      .fit-profile-dialog .fit-close, .fit-reference button.action) {
+    --fit-button-face: var(--fit-metal-control);
+  }
+  :is(.fit-page .fit-primary, .fit-primary, .fit-reference button.action:not(.secondary)) {
+    --fit-button-face: var(--fit-metal-primary);
+  }
+  :is(.fit-top button, .fit-page .fit-primary, .fit-primary, .fit-secondary, .fit-version-button,
+      .fit-marker-button, .fit-notebook-tools button, .fit-profile-dialog .fit-close, .fit-reference button.action):not(:disabled) {
+    background-image: var(--fit-metal-reflection), var(--fit-metal-grain), var(--fit-button-face);
+    background-size: 245% 100%, 100% 100%, 100% 100%;
+    background-position: 100% 0, 0 0, 0 0;
+    background-repeat: no-repeat;
+    border-color: var(--fit-metal-edge);
+    box-shadow: var(--fit-metal-rim), var(--fit-metal-depth);
+  }
+
+  :is(.fit-marker-button, .fit-notebook-tools button, .fit-top button)[aria-pressed="true"]:not(:disabled),
+  .fit-top button[aria-expanded="true"]:not(:disabled) {
+    border-color: var(--fit-green);
+    box-shadow: inset 0 0 0 2px var(--fit-green), var(--fit-metal-depth);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.fit-top button, .fit-page .fit-primary, .fit-primary, .fit-secondary, .fit-version-button,
+        .fit-marker-button, .fit-notebook-tools button, .fit-profile-dialog .fit-close, .fit-reference button.action):not(:disabled):hover {
+      background-position: 0 0, 0 0, 0 0;
+      border-color: var(--fit-green);
+      box-shadow: var(--fit-metal-rim), var(--fit-metal-glow);
+    }
+    :is(.fit-marker-button, .fit-notebook-tools button, .fit-top button)[aria-pressed="true"]:not(:disabled):hover,
+    .fit-top button[aria-expanded="true"]:not(:disabled):hover {
+      box-shadow: inset 0 0 0 2px var(--fit-green), var(--fit-metal-glow);
+    }
+    .fit-resources a:hover, a.fit-card-body:hover {
+      box-shadow: var(--fit-metal-rim), var(--fit-metal-glow);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    :is(.fit-top button, .fit-page .fit-primary, .fit-primary, .fit-secondary, .fit-version-button,
+        .fit-marker-button, .fit-notebook-tools button, .fit-profile-dialog .fit-close, .fit-reference button.action):not(:disabled) {
+      transition: background-position .42s ease, box-shadow .22s ease, border-color .22s ease, transform .2s ease;
+    }
+    :is(.fit-top button, .fit-page .fit-primary, .fit-primary, .fit-secondary, .fit-version-button,
+        .fit-marker-button, .fit-notebook-tools button, .fit-profile-dialog .fit-close, .fit-reference button.action):not(:disabled):hover {
+      transform: translateY(-2px);
+    }
+    :is(.fit-top button, .fit-page .fit-primary, .fit-primary, .fit-secondary, .fit-version-button,
+        .fit-marker-button, .fit-notebook-tools button, .fit-profile-dialog .fit-close, .fit-reference button.action):not(:disabled):active {
+      transform: translateY(0);
+    }
+  }
+}
