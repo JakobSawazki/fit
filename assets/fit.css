@@ -284,7 +284,7 @@ a.fit-card-body:hover { background: var(--fit-mint); }
 .fit-chapter-aside li { padding: .28rem 0; font-size: 1rem; color: var(--fit-muted); }
 .fit-chapter-aside li[data-block-status="erledigt"] { color: var(--fit-green-dark); }
 .fit-chapter-aside li[aria-current] { color: var(--fit-green-dark); font-weight: 750; }
-.fit-chapter-aside li[data-block-status="erledigt"]::after { content: " Ã¢Å“â€œ"; }
+.fit-chapter-aside li[data-block-status="erledigt"]::after { content: " ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“"; }
 .fit-footer { align-items: center; color: var(--fit-muted); }
 .fit-reference .fit-footer a { color: var(--fit-green); }
 .fit-version-button {
@@ -686,12 +686,6 @@ mark[data-fit-mark] { color: #172a22; background: var(--marker-swatch); border-r
   .fit-reference .hero p { color: #eefaf4; }
   .fit-reference :is(.num,.pill) { color: var(--fit-green-dark); }
   .fit-reference :is(.grid .card, details) { background: var(--fit-bg); }
-  .fit-top, .fit-notebook-header {
-    background-color: var(--fit-paper);
-    background-image: repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 4px),
-      linear-gradient(125deg,transparent 30%,color-mix(in srgb,var(--fit-mint) 48%,transparent));
-    box-shadow: var(--fit-shadow);
-  }
   .fit-hero, .fit-chapter-head, .fit-review .fit-review-group { background: var(--fit-paper); }
   :is(.fit-hero,.fit-chapter-head,.fit-card,.fit-panel,.fit-resources a,.fit-profile-dialog) {
     border-radius: 1.2rem; box-shadow: var(--fit-shadow);
@@ -728,4 +722,75 @@ mark[data-fit-mark] { color: #172a22; background: var(--marker-swatch); border-r
 @media (max-width: 37rem) {
   .fit-home-links a { width: 100%; }
   .fit-bar .fit-self-link { margin-left: auto; }
+}
+
+/* Glass stays on controls. Text, drawing surfaces and color samples stay opaque. */
+@media screen and (forced-colors: none) and (not (prefers-reduced-transparency: reduce)) {
+  :root {
+    --glass-edge: #18593f42;
+    --glass-light: #ffffffef;
+    --glass-shade: #13594320;
+    --glass-glint: #ffffff70;
+    --glass-depth: 0 3px 8px #123c2a15;
+  }
+  :root[data-theme="dark"] {
+    --glass-edge: #abf3d54a;
+    --glass-light: #e1fff95c;
+    --glass-shade: #0004;
+    --glass-glint: #d3fff324;
+    --glass-depth: 0 3px 9px #0004;
+  }
+  :is(.fit-top,.fit-notebook-header,.fit-nav-list,.fit-review-nav) {
+    background: linear-gradient(125deg, var(--glass-glint), transparent 38%, var(--glass-shade)),
+      color-mix(in srgb, var(--fit-paper) 94%, var(--fit-mint));
+    border-color: var(--glass-edge);
+    box-shadow: inset 0 1px var(--glass-light), var(--glass-depth);
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    :is(.fit-top,.fit-notebook-header,.fit-nav-list,.fit-review-nav) {
+      background-color: color-mix(in srgb, var(--fit-paper) 85%, transparent);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      backdrop-filter: blur(20px) saturate(145%);
+    }
+  }
+  :is(.fit-top button,.fit-secondary,.fit-version-button,.fit-marker-button,.fit-notebook-tools button,
+      .fit-profile-dialog .fit-close,.fit-reference button.action.secondary):not(:disabled) {
+    background-color: color-mix(in srgb, var(--fit-mint) 78%, transparent);
+  }
+  :is(.fit-page .fit-primary,.fit-primary,.fit-reference button.action:not(.secondary)) {
+    --glass-glint: #ffffff21;
+    --glass-light: #ffffff85;
+  }
+  :is(.fit-top button,.fit-page .fit-primary,.fit-primary,.fit-secondary,.fit-version-button,
+      .fit-marker-button,.fit-notebook-tools button,.fit-profile-dialog .fit-close,.fit-reference button.action):not(:disabled) {
+    border: 1px solid var(--glass-edge);
+    background-image:
+      linear-gradient(115deg, transparent 38%, var(--glass-glint) 49%, transparent 60%),
+      radial-gradient(95% 85% at 50% 108%, var(--glass-glint), transparent 78%),
+      linear-gradient(175deg, var(--glass-glint), transparent 54%, var(--glass-shade));
+    background-size: 260% 100%, 100% 100%, 100% 100%;
+    background-position: 100% 0, center, center;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 1px 1px var(--glass-light), inset 0 -2px 3px var(--glass-shade),
+      inset 1px 0 var(--glass-glint), var(--glass-depth);
+  }
+  :is(.fit-marker-button,.fit-notebook-tools button,.fit-top button):is([aria-pressed="true"],[aria-expanded="true"]):not(:disabled) {
+    border-color: var(--fit-green);
+    box-shadow: inset 0 0 0 2px var(--fit-green), var(--glass-depth);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.fit-top button,.fit-page .fit-primary,.fit-primary,.fit-secondary,.fit-version-button,
+        .fit-marker-button,.fit-notebook-tools button,.fit-reference button.action):not(:disabled):hover:not(:focus-visible) {
+      background-position: 0 0, center, center;
+      border-color: var(--fit-green);
+      outline: 1px solid var(--fit-green);
+      outline-offset: 1px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.fit-top button,.fit-primary,.fit-secondary,.fit-version-button,.fit-marker-button,
+        .fit-notebook-tools button,.fit-reference button.action) {
+      transition: background-position .48s ease, transform .15s ease, box-shadow .18s ease;
+    }
+  }
 }
