@@ -33,23 +33,23 @@ function notebook(storage) {
   const canvas = element({ getContext: () => ink, setPointerCapture: noop,
     getBoundingClientRect: () => ({ left: 0, top: 0, width: 1400, height: 1860 }) });
   const tools = element({ querySelectorAll: () => [] });
-  const controls = { canvas, select: page, '[role="status"]': status, '.fit-notebook-backup': files,
+  const controls = { '[data-scroll]': element({checked:false}), canvas, select: page, '[role="status"]': status, '.fit-notebook-backup': files,
     '.fit-notebook-tools': tools, '[data-notebook-erase]': element(), '[data-notebook-undo]': element(),
     '[data-notebook-redo]': element(), '.fit-close': element() };
   const dialog = element({ querySelector: selector => controls[selector], showModal() { this.open = true; }, append: noop });
-  const document = { body: { append: noop }, createElement: name =>
+  const document = { addEventListener: noop, body: { append: noop }, createElement: name =>
     name === 'dialog' ? dialog : element({ click: noop, remove: noop }) };
   const store = { profile: 'test-A' };
   const chapters = [{ id: 'first', title: 'Eins' }, { id: 'second', title: 'Zwei' }];
-  let exported;
+  let exported, timer;
   vm.runInNewContext(source, {
     document, window, Option: class { constructor(text, value) { Object.assign(this, { text, value }); } },
-    Blob, URL: { createObjectURL(blob) { exported = blob; return 'blob:test'; } }, setTimeout: noop
+    Blob, URL: { createObjectURL(blob) { exported = blob; return 'blob:test'; } }, setTimeout(fn) { timer = fn; }, clearTimeout() { timer = null; }
   });
   const notebook = window.FitNotebook.create(opener, storage, store, { chapters, keyOf: value => value });
   opener.fire('click');
   return {
-    status,
+    status, canvas, dialog, pause() { timer(); },
     exportEmptyImage() { image.fire('click'); },
     async importFile(pages, identity = 'test-A') {
       const data = JSON.stringify({ format: 'FiT-Notizbuch', version: 1, identity, pages });
@@ -63,7 +63,7 @@ function notebook(storage) {
     },
     switchProfile(identity) { store.profile = identity; notebook.syncProfile(); },
     openPage(id) { page.value = id; page.fire('change'); },
-    editAt(x, erase = false) {
+    editAt(x, erase = false, rapid = false) {
       if (erase) {
         const button = { hasAttribute: attribute => attribute === 'data-notebook-erase' };
         tools.fire('click', { target: { closest: () => button } });
@@ -71,6 +71,7 @@ function notebook(storage) {
       const event = { pointerId: 1, button: 0, pointerType: 'pen', clientX: x, clientY: 1, preventDefault: noop };
       canvas.fire('pointerdown', event);
       canvas.fire('pointerup', { ...event, type: 'pointerup' });
+      if (!rapid) window.fire('pagehide');
     }
   };
 }
@@ -80,6 +81,20 @@ const key = id => 'fit-notizbuch-v1:test-A:' + id;
 const ids = entries => entries.map(entry => entry.id);
 
 async function check() {
+  const batches = [];
+  const pad = notebook({ getItem: () => null, setItem: (_, data) => batches.push(JSON.parse(data)) });
+  const palm = { pointerType: 'touch', pointerId: 2, button: 0, clientY: 100 };
+  for (let x = 1; x <= 30; x++) {
+    pad.canvas.fire('pointerdown', palm);
+    pad.canvas.fire('pointermove', { ...palm, clientY: 50 });
+    pad.editAt(x, false, true);
+    pad.canvas.fire('pointerup', palm);
+  }
+  assert.equal(pad.dialog.scrollTop, 0);
+  assert.equal(batches.length, 0);
+  pad.pause();
+  assert.equal(batches.length, 1);
+  assert.equal(batches[0].length, 30);
   const values = new Map();
   const writesBlocked = new Set([key('general'), key('second')]);
   const readsBlocked = new Set();

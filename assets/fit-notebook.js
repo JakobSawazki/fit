@@ -73,7 +73,7 @@
           <button type="button" data-notebook-undo aria-label="Rückgängig" title="Rückgängig">${svg(arrow)}</button>
           <button type="button" data-notebook-redo aria-label="Wiederholen" title="Wiederholen">${svg(arrow)}</button>
         </div>
-        <p class="fit-notebook-hint" id="fit-notebook-hint">Schreib oder zeichne mit dem Stift. Mit dem Finger blätterst du nach unten oder oben.</p>
+        <p class="fit-notebook-hint" id="fit-notebook-hint">Schreib oder zeichne mit dem Stift. <label><input type="checkbox" data-scroll> Mit dem Finger scrollen</label> (endet beim nächsten Stiftstrich)</p>
         <details class="fit-notebook-backup">
           <summary>Export und Sicherung</summary>
           <div class="fit-dialog-actions">
@@ -112,6 +112,27 @@
     let raw = null;
     let active;
     let scroll;
+    const fingerScroll = dialog.querySelector('[data-scroll]');
+    let base;
+    let timer;
+
+    function flush() {
+      if (!base) return;
+      clearTimeout(timer);
+      const before = base;
+      base = undefined;
+      edit(before, strokes, false);
+    }
+
+    function settle() {
+      commitStroke();
+      flush();
+    }
+
+    window.addEventListener('pagehide', settle);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) settle();
+    });
     let pen = 0;
     let size = sizes[1];
     let erasing = false;
@@ -235,9 +256,10 @@
       updateTools();
     }
 
-    function edit(before, after) {
+    function edit(before, after, repaint = true) {
       const state = localPage(key);
       if (state.stored !== raw) {
+        repaint = true;
         strokes = applyChanges(before, after, state.entries);
         back.length = 0;
         forward.length = 0;
@@ -245,7 +267,7 @@
         strokes = after;
       }
       showStatus(persist(key, state, strokes) ? 'Gespeichert auf diesem Gerät.' : 'Speichern ist gerade nicht möglich.');
-      paint();
+      if (repaint) paint();
       updateTools();
     }
 
@@ -275,7 +297,7 @@
     canvas.addEventListener('pointerdown', event => {
       if (!ink || active || event.button !== 0) return;
       if (event.pointerType === 'touch') {
-        if (!scroll) {
+        if (fingerScroll.checked && !scroll) {
           scroll = { id: event.pointerId, y: event.clientY };
           canvas.setPointerCapture(event.pointerId);
         }
@@ -287,6 +309,8 @@
         showStatus('Diese Seite ist voll. Radiere einen Strich oder wähle eine andere Notizbuchseite.');
         return;
       }
+      fingerScroll.checked = false;
+      clearTimeout(timer);
       scroll = undefined;
       canvas.setPointerCapture(event.pointerId);
       active = { id: event.pointerId, before: strokes };
@@ -322,11 +346,18 @@
       if (!active) return;
       const { before } = active;
       active = undefined;
+      if (base) timer = setTimeout(flush, 400);
       if (before === strokes) return;
       back.push(before);
       if (back.length > maxHistory) back.shift();
       forward.length = 0;
-      edit(before, strokes);
+      if (!base) {
+        base = before;
+        showStatus('Wird gespeichert …');
+        timer = setTimeout(flush, 400);
+      }
+      undo.disabled = false;
+      redo.disabled = true;
     }
 
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(type, finish);
@@ -334,7 +365,7 @@
     tools.addEventListener('click', event => {
       const button = event.target.closest('button');
       if (!button) return;
-      commitStroke();
+      settle();
       if (button.hasAttribute('data-notebook-undo')) {
         if (back.length) {
           forward.push(strokes);
@@ -369,7 +400,7 @@
     }
 
     files.querySelector('[data-notebook-image]').addEventListener('click', () => {
-      commitStroke();
+      settle();
       if (!strokes.length) {
         showStatus('Diese Seite ist leer.');
         return;
@@ -404,7 +435,7 @@
     });
 
     files.querySelector('[data-notebook-save]').addEventListener('click', () => {
-      commitStroke();
+      settle();
       try {
         const identity = fit.keyOf(store.profile);
         const pages = {};
@@ -464,7 +495,7 @@
           return [keyFor(identity, id), restored];
         });
 
-        commitStroke();
+        settle();
         let added = 0;
         let savedOnRetry = 0;
         let full = 0;
@@ -503,16 +534,16 @@
       dialog.scrollTop = 0;
     });
     page.addEventListener('change', () => {
-      commitStroke();
+      settle();
       switchPage();
     });
     dialog.querySelector('.fit-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
-      commitStroke();
+      settle();
       scroll = undefined;
     });
     window.addEventListener('storage', event => {
-      if (dialog.open && !active && (event.key === key || event.key === null)) switchPage(false);
+      if (dialog.open && !active && !base && (event.key === key || event.key === null)) switchPage(false);
     });
 
     if (!ink || !('PointerEvent' in window)) {
@@ -524,7 +555,7 @@
     return {
       syncProfile() {
         if (!dialog.open || key === pageKey()) return;
-        commitStroke();
+        settle();
         switchPage(false);
       }
     };

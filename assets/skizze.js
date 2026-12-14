@@ -93,6 +93,7 @@
     }
 
     canvas.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' && !element.querySelector('[data-sketch-touch]').checked) return;
       if (activePointer !== null || event.button !== 0) return;
       if (strokes.length >= maxStrokes) {
         feedback.textContent = 'Das Skizzenfeld ist voll. Nimm einen Strich zurück oder nutze dein Heft.';
@@ -114,12 +115,16 @@
       if (Math.hypot(point[0] - last[0], point[1] - last[1]) < 2) return;
       if (stroke.length < maxPoints) stroke.push(point);
       else stroke[stroke.length - 1] = point;
-      paint();
+      ink.beginPath();
+      ink.moveTo(...last);
+      ink.lineTo(...point);
+      ink.stroke();
     });
 
     function finish(event) {
       if (activePointer !== event.pointerId) return;
       activePointer = null;
+      paint();
       save();
     }
 

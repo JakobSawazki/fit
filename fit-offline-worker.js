@@ -1,7 +1,7 @@
 'use strict';
 
 const cachePrefix = 'fiT-offline:' + new URL(self.registration.scope).pathname + ':';
-const cacheName = cachePrefix + '1.9.0';
+const cacheName = cachePrefix + '1.9.1';
 const resources = [
   "arbeitsvorlagen.html",
   "index.html",
@@ -22,7 +22,7 @@ const resources = [
   "assets/fit-logo.webp",
   "assets/fit-marker.js?v=1.6.0",
   "assets/fit-motivation.webp",
-  "assets/fit-notebook.js?v=1.7.3",
+  "assets/fit-notebook.js?v=1.9.1",
   "assets/fit-offline.js?v=1.8.0",
   "assets/fit-ordnen.webp",
   "assets/fit-plan.webp",
@@ -30,7 +30,7 @@ const resources = [
   "assets/fit-start.webp",
   "assets/fit-theme.js?v=1.4.0",
   "assets/fit-ui.js?v=1.8.3",
-  "assets/fit-version.js?v=1.9.0",
+  "assets/fit-version.js?v=1.9.1",
   "assets/fit.css?v=1.9.0",
   "assets/fortschritt.js?v=1.7.4",
   "assets/kurztest.js",
@@ -38,7 +38,7 @@ const resources = [
   "assets/lernen.css",
   "assets/lernplan.js",
   "assets/site.css",
-  "assets/skizze.js"
+  "assets/skizze.js?v=1.9.1"
 ];
 const scope = new URL(self.registration.scope);
 const allowed = new Set(resources.map(path => new URL(path, scope).href));

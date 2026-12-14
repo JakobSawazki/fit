@@ -25,7 +25,8 @@
       { version: '1.8.3', text: 'Fotorealistisches FiT-Logo mit offenem Notizbuch und Bleistift in der Kopfzeile.' },
       { version: '1.8.4', text: 'Das FiT-Notizbuch ist auch als Symbol im Browser-Tab zu sehen.' },
       { version: '1.8.5', text: 'Neues Startbild zum selbstständigen Lernen und Dranbleiben.' },
-      { version: '1.9.0', text: 'Gebürstetes Metall in Kopfzeile und Lernbereichen sowie Lichtreflexe auf interaktiven Schaltflächen.' }
+      { version: '1.9.0', text: 'Gebürstetes Metall in Kopfzeile und Lernbereichen sowie Lichtreflexe auf interaktiven Schaltflächen.' },
+      { version: '1.9.1', text: 'Flüssiger schreiben im Notizbuch. Fingerberührungen auf dem Papier sind standardmäßig ausgeschaltet.' }
     ];
     button.textContent = 'Version ' + versions.at(-1).version;
     const history = document.createElement('dialog');

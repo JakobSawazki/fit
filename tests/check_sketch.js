@@ -31,10 +31,11 @@ function board(storage) {
   });
   const undo = element();
   const clear = element();
-  const controls = { canvas, '[data-sketch-undo]': undo, '[data-sketch-clear]': clear,
+  const touch = element();
+  const controls = { '[data-sketch-touch]': touch, canvas, '[data-sketch-undo]': undo, '[data-sketch-clear]': clear,
     '[data-sketch-feedback]': element() };
   const drawing = window.FitSketch.create({ querySelector: selector => controls[selector] }, storage, 'start');
-  return { drawing, canvas, undo, clear };
+  return { touch, drawing, canvas, undo, clear };
 }
 
 const values = new Map();
@@ -61,6 +62,9 @@ assert.deepEqual(JSON.parse(values.get(key)), [[[40, 40], [80, 60]]]);
 const reopened = board(storage);
 reopened.drawing.open('AB@2BFW1');
 assert.equal(reopened.undo.disabled, false);
+reopened.canvas.fire('pointerdown', pointer(2, 'touch', 45, 50));
+assert.equal(reopened.undo.disabled, false);
+reopened.touch.checked = true;
 reopened.canvas.fire('pointerdown', pointer(3, 'touch', 45, 50));
 reopened.canvas.fire('pointerup', pointer(3, 'touch', 45, 50));
 assert.equal(JSON.parse(values.get(key)).length, 2);
