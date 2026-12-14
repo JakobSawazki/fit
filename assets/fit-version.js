@@ -27,7 +27,8 @@
       { version: '1.8.5', text: 'Neues Startbild zum selbstständigen Lernen und Dranbleiben.' },
       { version: '1.9.0', text: 'Gebürstetes Metall in Kopfzeile und Lernbereichen sowie Lichtreflexe auf interaktiven Schaltflächen.' },
       { version: '1.9.1', text: 'Flüssiger schreiben im Notizbuch. Fingerberührungen auf dem Papier sind standardmäßig ausgeschaltet.' },
-      { version: '1.10.0', text: 'Eigene Einschätzung zu neun Kriterien vorbereiten und im Lerngespräch vergleichen.' }
+      { version: '1.10.0', text: 'Eigene Einschätzung zu neun Kriterien vorbereiten und im Lerngespräch vergleichen.' },
+      { version: '1.10.1', text: 'Die eigene Selbsteinschätzung als PDF auf dem Tablet speichern.' }
     ];
     button.textContent = 'Version ' + versions.at(-1).version;
     const history = document.createElement('dialog');

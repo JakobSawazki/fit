@@ -9,8 +9,8 @@
   <script src="assets/fit-theme.js?v=1.4.0"></script>
   <link rel="stylesheet" href="assets/fit.css?v=1.9.0">
   <link rel="stylesheet" href="assets/lehrkraft.css?v=1.7.2">
-  <script defer src="assets/fit-version.js?v=1.10.0"></script>
-  <script defer src="assets/lehrkraft.js?v=1.10.0"></script>
+  <script defer src="assets/fit-version.js?v=1.10.1"></script>
+  <script defer src="assets/lehrkraft.js?v=1.10.1"></script>
 
   <link rel="icon" href="assets/fit-favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
 </head>
@@ -99,6 +99,10 @@
     </form>
     <section class="fit-panel" data-review-overview hidden aria-labelledby="review-overview-title">
       <h2 id="review-overview-title" tabindex="-1">Gemeinsam besprechen</h2>
+      <div data-self-export hidden>
+        <button type="button" class="fit-primary">Meine Selbsteinschätzung als PDF speichern</button>
+        <p>Die PDF enthält nur deine neun Antworten und das Datum. Du kannst sie in deinem persönlichen OneNote als Datei oder Ausdruck einfügen.</p>
+      </div>
       <div data-review-summary></div>
       <div class="fit-inline-actions"><button class="fit-primary" type="button" data-review-edit>Weiter bearbeiten</button><button class="fit-secondary" type="button" data-review-end>Gespräch beenden</button></div>
       <button class="fit-secondary" type="button" data-compare hidden>Gemeinsam mit der Lehrkraft vergleichen</button>
@@ -110,6 +114,6 @@
     <p>Die Eingaben zu diesem Gespräch werden geleert.</p>
     <div class="fit-dialog-actions"><button type="button" class="fit-secondary" data-review-cancel>Zurück</button><button type="button" class="fit-primary" data-review-clear>Eingaben leeren</button></div>
   </dialog>
-  <footer class="fit-footer fit-width"><button type="button" class="fit-version-button" data-fit-versions>Version 1.10.0</button><a href="https://jakobsawazki.github.io/sawazki-electronics/">Designed by Sawazki Electronics</a></footer>
+  <footer class="fit-footer fit-width"><button type="button" class="fit-version-button" data-fit-versions>Version 1.10.1</button><a href="https://jakobsawazki.github.io/sawazki-electronics/">Designed by Sawazki Electronics</a></footer>
 </body>
 </html>

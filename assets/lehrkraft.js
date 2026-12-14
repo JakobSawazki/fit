@@ -40,6 +40,24 @@
   }
 
   if (pupil) {
+    const exportBox = overview.querySelector('[data-self-export]');
+    exportBox.hidden = false;
+    exportBox.querySelector('button').addEventListener('click', () => {
+      if (ready.disabled) return;
+      const sections = groups.map(group => ({
+        title: group.querySelector('legend').textContent,
+        rows: [...group.querySelectorAll('[data-review-rating]')].map(input => rowFor(answers.get(input)))
+      }));
+      const today = new Date();
+      const date = today.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(selfAssessmentPdf(sections, date));
+      link.download = 'FiT-Selbsteinschaetzung-' + date.split('.').reverse().join('-') + '.pdf';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    });
     document.title = 'Meine Selbsteinschätzung · FiT';
     document.querySelector('.fit-kicker').textContent = 'Mein Lerngespräch';
     document.querySelector('h1').textContent = 'Meine Selbsteinschätzung';
@@ -78,6 +96,57 @@
       editTitle.textContent = 'Einschätzung der Lehrkraft';
       newButton.click();
     });
+  }
+
+  // Single A4 page. Fixed German labels use WinAnsi hex strings so all PDF offsets count ASCII bytes.
+  function selfAssessmentPdf(sections, date) {
+    const green = '0.06 0.29 0.23';
+    const ink = '0.09 0.19 0.16';
+    const ops = [];
+    function rect(x, top, w, h, color) {
+      ops.push(`${color} rg ${x} ${842 - top - h} ${w} ${h} re f`);
+    }
+    function text(x, top, size, value, bold = false, color = ink) {
+      const hex = Array.from(value, c => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
+      ops.push(`${color} rg BT /${bold ? 'B' : 'R'} ${size} Tf ${x} ${842 - top} Td <${hex}> Tj ET`);
+    }
+    rect(0, 0, 595, 113, green);
+    text(36, 39, 13, 'FiT   /   MEIN LERNGESPRÄCH', true, '0.74 0.94 0.82');
+    text(488, 39, 12, date, false, '1 1 1');
+    text(36, 83, 27, 'Meine Selbsteinschätzung', true, '1 1 1');
+    let y = 132;
+    for (const section of sections) {
+      rect(36, y, 523, 31, '0.87 0.94 0.90');
+      text(46, y + 21, 14, section.title, true, green);
+      y += 31;
+      for (const [statement, answer] of section.rows) {
+        text(46, y + 20, 12, statement);
+        text(46, y + 38, 12, answer, true, green);
+        rect(36, y + 49, 523, 0.5, '0.78 0.85 0.81');
+        y += 50;
+      }
+      y += 15;
+    }
+    text(36, 754, 13, 'Für das Gespräch', true, green);
+    text(36, 775, 12, 'Welches Beispiel aus meinem Portfolio zeigt, was mir schon gut gelingt?');
+    rect(36, 805, 523, 0.6, '0.65 0.76 0.70');
+    const stream = ops.join('\n') + '\n';
+    const objects = [
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>',
+      ...['Helvetica', 'Helvetica-Bold'].map(font => `<< /Type /Font /Subtype /Type1 /BaseFont /${font} /Encoding /WinAnsiEncoding >>`),
+      `<< /Length ${stream.length} >>\nstream\n${stream}endstream`
+    ];
+    let pdf = '%PDF-1.4\n';
+    const offsets = ['0000000000 65535 f '];
+    objects.forEach((obj, index) => {
+      offsets.push(String(pdf.length).padStart(10, '0') + ' 00000 n ');
+      pdf += `${index + 1} 0 obj\n${obj}\nendobj\n`;
+    });
+    const startXref = pdf.length;
+    pdf += `xref\n0 ${offsets.length}\n${offsets.join('\n')}\ntrailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${startXref}\n%%EOF\n`;
+    return new Blob([pdf], { type: 'application/pdf' });
   }
 
   function setView(view) {
