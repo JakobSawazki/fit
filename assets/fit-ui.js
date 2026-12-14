@@ -18,6 +18,7 @@
     locked: 'Gesperrt', ready: 'Als Nächstes', started: 'In Arbeit', completed: 'Abgeschlossen'
   };
   const icons = {
+    clipboard: '<rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 14l3 3 5-6"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>',
     save: '<path d="M4 3h12.5L21 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M7 3v6h10V3.5M14 5v2M6.5 21v-8h11v8M9 16h6"/>',
     load: '<path d="M3 19V6a2 2 0 0 1 2-2h4l2.5 2.5H18a2 2 0 0 1 2 2V10M3 19l3-9h16l-3 9a1.5 1.5 0 0 1-1.4 1H4a1 1 0 0 1-1-1Z"/>',
@@ -38,6 +39,7 @@
           <div class="fit-nav-list" id="fit-nav-list" hidden></div>
         </div>
       </nav>
+      <a class="fit-secondary fit-self-link" href="${prefix}lehrkraft.html?selbst" aria-label="Meine Selbsteinschätzung" title="Meine Selbsteinschätzung">${icon('clipboard')}<span>Selbsteinschätzung</span></a>
       <div class="fit-tools">
         <button type="button" class="fit-icon-button" data-fit-save aria-label="Fortschritt speichern" title="Fortschritt speichern">${icon('save')}<span>Speichern</span></button>
         <button type="button" class="fit-icon-button" data-fit-load aria-label="Fortschritt laden" title="Fortschritt laden">${icon('load')}<span>Laden</span></button>

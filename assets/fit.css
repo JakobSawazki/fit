@@ -284,7 +284,7 @@ a.fit-card-body:hover { background: var(--fit-mint); }
 .fit-chapter-aside li { padding: .28rem 0; font-size: 1rem; color: var(--fit-muted); }
 .fit-chapter-aside li[data-block-status="erledigt"] { color: var(--fit-green-dark); }
 .fit-chapter-aside li[aria-current] { color: var(--fit-green-dark); font-weight: 750; }
-.fit-chapter-aside li[data-block-status="erledigt"]::after { content: " ✓"; }
+.fit-chapter-aside li[data-block-status="erledigt"]::after { content: " Ã¢Å“â€œ"; }
 .fit-footer { align-items: center; color: var(--fit-muted); }
 .fit-reference .fit-footer a { color: var(--fit-green); }
 .fit-version-button {
@@ -708,4 +708,21 @@ mark[data-fit-mark] { color: #172a22; background: var(--marker-swatch); border-r
       transform: translateY(0);
     }
   }
+}
+
+.fit-home-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+.fit-home-links a { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+.fit-bar:has(.fit-self-link) { flex-wrap: wrap; padding-block: .35rem; }
+.fit-bar .fit-self-link { min-width: 44px; min-height: 44px; gap: .45rem; }
+@media (min-width: 47rem) and (max-width: 66rem) {
+  .fit-bar:has(.fit-self-link) { gap: .3rem; }
+  .fit-bar:has(.fit-self-link) .fit-tools .fit-icon-button span { display: none; }
+}
+@media (max-width: 46.99rem) {
+  .fit-bar .fit-self-link span { display: none; }
+  .fit-bar .fit-self-link { padding: .5rem; }
+}
+@media (max-width: 37rem) {
+  .fit-home-links a { width: 100%; }
+  .fit-bar .fit-self-link { margin-left: auto; }
 }
