@@ -617,96 +617,99 @@ mark[data-fit-mark] { color: #172a22; background: var(--marker-swatch); border-r
 .fit-profile-context button { min-height: 44px; }
 @media print { .fit-profile-context { display: none; } }
 
-/* Brushed finish for frames, controls and navigation. */
+/* Reading surfaces and touch controls */
+@media screen {
+  .fit-page, .fit-reference, .fit-profile-dialog {
+    font-family: var(--fit-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .fit-page :is(h1,h2,h3), .fit-reference :is(h1,h2,h3) {
+    letter-spacing: -.025em;
+    line-height: 1.15;
+    text-wrap: balance;
+    hyphens: auto;
+  }
+  .fit-page .fit-hero h1 { font-size: clamp(2.4rem, 5vw, 4.25rem); }
+  .fit-page .fit-chapter-head h1, .fit-reference h1 { font-size: clamp(1.85rem, 4.4vw, 3rem); }
+  .fit-page .fit-panel h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+  .fit-hero-copy > p:not(.fit-kicker) { font-size: 1.125rem; line-height: 1.55; }
+  .fit-chapter .fit-panel, .fit-reference .lesson { line-height: 1.65; }
+  .fit-reference .lesson :is(p,li), .fit-review-note { text-wrap: pretty; }
+  .fit-reference .lesson p { max-width: 65ch; }
+  .fit-top .fit-icon-button span, .fit-marker-hint, .fit-notebook .fit-notebook-hint,
+  .fit-notebook .fit-notebook-status, .fit-display-swatch small { font-size: .9375rem; }
+  .fit-bar:not(:has(.fit-tools)) { flex-wrap: wrap; padding-block: .4rem; }
+  .fit-top .fit-tools { flex-wrap: wrap; gap: .25rem; }
+  .fit-top .fit-tools button, .fit-marker-button, .fit-profile-dialog .fit-close,
+  .fit-notebook-tools button, .fit-brand { min-width: 44px; min-height: 44px; }
+  .fit-primary, .fit-secondary, .fit-reference button.action {
+    min-height: 46px; border-radius: .8rem; font-weight: 650;
+  }
+  .fit-review .fit-review-group { padding: clamp(.85rem, 3vw, 1.6rem); }
+  .fit-review .fit-review-item { padding-block: .8rem; line-height: 1.4; }
+  .fit-review .fit-review-item + .fit-review-item { margin: 0; border-top: 1px solid var(--fit-line); }
+  .fit-review .fit-review-item select { min-width: 0; border-radius: .7rem; }
+  .fit-review .fit-review-groups { gap: 1.4rem; }
+  .fit-review .fit-inline-actions, .fit-home-links { gap: .75rem; }
+  .fit-review button { max-width: 100%; margin-block: .25rem; }
+  .fit-review .fit-review-item { grid-template-columns: minmax(0,1fr) minmax(16rem,.85fr); }
+  @media (max-width: 46rem) {
+    .fit-review .fit-review-item { grid-template-columns: minmax(0,1fr); }
+    .fit-review .fit-review-item span { font-weight: 600; }
+    .fit-review button { width: 100%; }
+  }
+  @media (max-width: 48rem) {
+    .fit-top .fit-tools { justify-content: center; margin-inline: auto; }
+    .fit-top .fit-profile { margin: 0; }
+  }
+}
 @media screen and (forced-colors: none) {
   :root {
-    --fit-metal-edge: color-mix(in srgb, var(--fit-green) 28%, var(--fit-line));
-    --fit-metal-grain: repeating-linear-gradient(0deg, #fff4 0 1px, #19382c12 1px 2px, transparent 2px 4px);
-    --fit-metal-face: linear-gradient(132deg, color-mix(in srgb, var(--fit-paper) 72%, white), var(--fit-paper) 38%, var(--fit-mint) 78%, var(--fit-paper));
-    --fit-metal-control: linear-gradient(168deg, var(--fit-paper), var(--fit-mint) 51%, color-mix(in srgb, var(--fit-mint) 86%, var(--fit-green)));
-    --fit-metal-primary: linear-gradient(153deg, color-mix(in srgb, var(--fit-green) 94%, white), var(--fit-green-dark));
-    --fit-metal-reflection: linear-gradient(112deg, transparent 37%, #c1ffdd24 49%, #ffffff36 51%, transparent 62%);
-    --fit-metal-rim: inset 0 1px #fff8, inset 0 -1px #1a3e3426;
-    --fit-metal-depth: 0 3px 8px #17372b1c;
-    --fit-metal-glow: 0 5px 15px #326f4b39;
+    --fit-bg: #f3f5f6; --fit-paper: #fff; --fit-muted: #465651;
+    --fit-green: #006447; --fit-mint: #e1f3eb; --fit-line: #d7e1dc;
+    --fit-shadow: 0 3px 14px #14352909;
   }
-
   :root[data-theme="dark"] {
-    --fit-metal-grain: repeating-linear-gradient(0deg, #effef00a 0 1px, #0002 1px 2px, transparent 2px 4px);
-    --fit-metal-face: linear-gradient(132deg, color-mix(in srgb, var(--fit-paper) 86%, var(--fit-green)), var(--fit-paper) 38%, var(--fit-mint) 78%, var(--fit-paper));
-    --fit-metal-control: linear-gradient(165deg, color-mix(in srgb, var(--fit-mint) 81%, var(--fit-green)), var(--fit-mint) 52%, var(--fit-paper));
-    --fit-metal-primary: linear-gradient(153deg, var(--fit-green-dark), var(--fit-green) 57%, color-mix(in srgb, var(--fit-green) 92%, var(--fit-paper)));
-    --fit-metal-rim: inset 0 1px #edfff533, inset 0 -1px #0005;
-    --fit-metal-depth: 0 3px 8px #0005;
-    --fit-metal-glow: 0 5px 15px #77dba343;
+    --fit-bg: #101514; --fit-paper: #1c2322; --fit-muted: #c1cfca;
+    --fit-green: #91e8c1; --fit-mint: #203d34; --fit-line: #40534c;
+    --fit-shadow: 0 3px 14px #0002;
   }
-
-  :is(.fit-top, .fit-nav-list, .fit-hero, .fit-chapter-head, .fit-marker, .fit-notebook-header) {
-    background-image: var(--fit-metal-grain), var(--fit-metal-face);
-    border-color: var(--fit-metal-edge);
-    box-shadow: var(--fit-metal-rim), var(--fit-metal-depth);
+  .fit-reference {
+    --bg: var(--fit-bg); --paper: var(--fit-paper); --ink: var(--fit-ink);
+    --brand: var(--fit-green); --sub: var(--fit-muted); --line: var(--fit-line);
+    --soft: var(--fit-mint); --mintink: var(--fit-green-dark);
   }
-
-  :is(.fit-card, .fit-panel, .fit-summary, .fit-profile-context, .fit-profile-dialog, .fit-resources a) {
-    border-color: var(--fit-metal-edge);
-    box-shadow: var(--fit-metal-rim), var(--fit-metal-depth);
+  .fit-reference .brand-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .fit-reference .hero { background: #103c32; border-color: #80d7ae; }
+  .fit-reference .hero p { color: #eefaf4; }
+  .fit-reference :is(.num,.pill) { color: var(--fit-green-dark); }
+  .fit-reference :is(.grid .card, details) { background: var(--fit-bg); }
+  .fit-top, .fit-notebook-header {
+    background-color: var(--fit-paper);
+    background-image: repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 4px),
+      linear-gradient(125deg,transparent 30%,color-mix(in srgb,var(--fit-mint) 48%,transparent));
+    box-shadow: var(--fit-shadow);
   }
-  .fit-card.is-locked { box-shadow: var(--fit-metal-rim); }
-  .fit-block.is-current { box-shadow: inset 0 3px #7ca28c, var(--fit-metal-depth); }
-  .fit-hero-photo, .fit-chapter-photo { border-inline-start: 1px solid var(--fit-metal-edge); }
-
-  :is(.fit-top button, .fit-secondary, .fit-version-button, .fit-marker-button, .fit-notebook-tools button,
-      .fit-profile-dialog .fit-close, .fit-reference button.action) {
-    --fit-button-face: var(--fit-metal-control);
+  .fit-hero, .fit-chapter-head, .fit-review .fit-review-group { background: var(--fit-paper); }
+  :is(.fit-hero,.fit-chapter-head,.fit-card,.fit-panel,.fit-resources a,.fit-profile-dialog) {
+    border-radius: 1.2rem; box-shadow: var(--fit-shadow);
   }
-  :is(.fit-page .fit-primary, .fit-primary, .fit-reference button.action:not(.secondary)) {
-    --fit-button-face: var(--fit-metal-primary);
+  .fit-page .fit-secondary, .fit-top .fit-secondary { color: var(--fit-green-dark); }
+  .fit-top button[aria-expanded="true"], .fit-top button[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 2px var(--fit-green);
   }
-  :is(.fit-top button, .fit-page .fit-primary, .fit-primary, .fit-secondary, .fit-version-button,
-      .fit-marker-button, .fit-notebook-tools button, .fit-profile-dialog .fit-close, .fit-reference button.action):not(:disabled) {
-    background-image: var(--fit-metal-reflection), var(--fit-metal-grain), var(--fit-button-face);
-    background-size: 245% 100%, 100% 100%, 100% 100%;
-    background-position: 100% 0, 0 0, 0 0;
-    background-repeat: no-repeat;
-    border-color: var(--fit-metal-edge);
-    box-shadow: var(--fit-metal-rim), var(--fit-metal-depth);
-  }
-
-  :is(.fit-marker-button, .fit-notebook-tools button, .fit-top button)[aria-pressed="true"]:not(:disabled),
-  .fit-top button[aria-expanded="true"]:not(:disabled) {
-    border-color: var(--fit-green);
-    box-shadow: inset 0 0 0 2px var(--fit-green), var(--fit-metal-depth);
-  }
-
   @media (hover: hover) and (pointer: fine) {
-    :is(.fit-top button, .fit-page .fit-primary, .fit-primary, .fit-secondary, .fit-version-button,
-        .fit-marker-button, .fit-notebook-tools button, .fit-profile-dialog .fit-close, .fit-reference button.action):not(:disabled):hover {
-      background-position: 0 0, 0 0, 0 0;
-      border-color: var(--fit-green);
-      box-shadow: var(--fit-metal-rim), var(--fit-metal-glow);
-    }
-    :is(.fit-marker-button, .fit-notebook-tools button, .fit-top button)[aria-pressed="true"]:not(:disabled):hover,
-    .fit-top button[aria-expanded="true"]:not(:disabled):hover {
-      box-shadow: inset 0 0 0 2px var(--fit-green), var(--fit-metal-glow);
-    }
-    .fit-resources a:hover, a.fit-card-body:hover {
-      box-shadow: var(--fit-metal-rim), var(--fit-metal-glow);
+    :is(.fit-top button,.fit-primary,.fit-secondary,.fit-resources a,a.fit-card-body,.fit-marker-button,.fit-notebook-tools button):not(:disabled):hover {
+      box-shadow: 0 0 0 2px var(--fit-green), 0 5px 14px #154c3626;
     }
   }
-
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-    :is(.fit-top button, .fit-page .fit-primary, .fit-primary, .fit-secondary, .fit-version-button,
-        .fit-marker-button, .fit-notebook-tools button, .fit-profile-dialog .fit-close, .fit-reference button.action):not(:disabled) {
-      transition: background-position .42s ease, box-shadow .22s ease, border-color .22s ease, transform .2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.fit-top button,.fit-primary,.fit-secondary,.fit-resources a,a.fit-card-body) {
+      transition: box-shadow .18s ease, transform .15s ease;
     }
-    :is(.fit-top button, .fit-page .fit-primary, .fit-primary, .fit-secondary, .fit-version-button,
-        .fit-marker-button, .fit-notebook-tools button, .fit-profile-dialog .fit-close, .fit-reference button.action):not(:disabled):hover {
-      transform: translateY(-2px);
-    }
-    :is(.fit-top button, .fit-page .fit-primary, .fit-primary, .fit-secondary, .fit-version-button,
-        .fit-marker-button, .fit-notebook-tools button, .fit-profile-dialog .fit-close, .fit-reference button.action):not(:disabled):active {
-      transform: translateY(0);
-    }
+    :is(.fit-top button,.fit-primary,.fit-secondary,.fit-resources a):active { transform: scale(.98); }
   }
 }
 

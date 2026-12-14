@@ -68,7 +68,7 @@
       for (const input of copy.querySelectorAll('select')) {
         const index = answers.size;
         input.previousElementSibling.textContent = statements[index];
-        input.replaceChildren(new Option('Auswählen', ''), ...['Fast immer', 'Manchmal', 'Selten oder nie', 'Kann ich noch nicht einschätzen'].map(text => new Option(text)));
+        input.replaceChildren(new Option('Auswählen', ''), ...['Fast immer', 'Manchmal', 'Selten oder nie'].map(text => new Option(text)), new Option('Noch unsicher', 'Kann ich noch nicht einschätzen'));
         answers.set(ratings[index], input);
         const hint = document.createElement('small');
         ratings[index].previousElementSibling.append(document.createElement('br'), hint);

@@ -29,7 +29,8 @@
       { version: '1.9.1', text: 'Flüssiger schreiben im Notizbuch. Fingerberührungen auf dem Papier sind standardmäßig ausgeschaltet.' },
       { version: '1.10.0', text: 'Eigene Einschätzung zu neun Kriterien vorbereiten und im Lerngespräch vergleichen.' },
       { version: '1.10.1', text: 'Die eigene Selbsteinschätzung als PDF auf dem Tablet speichern.' },
-      { version: '1.10.2', text: 'Direkt zur Selbsteinschätzung über die Startseite oder das Klemmbrett in der Kopfzeile.' }
+      { version: '1.10.2', text: 'Direkt zur Selbsteinschätzung über die Startseite oder das Klemmbrett in der Kopfzeile.' },
+      { version: '1.11.0', text: 'Ruhige Leseflächen, größere Schrift und mehr Platz zum Tippen auf dem Tablet.' }
     ];
     button.textContent = 'Version ' + versions.at(-1).version;
     const history = document.createElement('dialog');
